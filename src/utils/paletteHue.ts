@@ -2,7 +2,7 @@ import { toHexColor } from './colorUtils'
 
 /**
  * Snaps an arbitrary CSS color (a custom vault color) to the nearest hue in
- * the Tolaria palette, so custom colors render with the same chip, icon and
+ * the Bodhi palette, so custom colors render with the same chip, icon and
  * fill steps as the named hues (TOL-406).
  */
 export type PaletteHueKey = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'pink' | 'gray'

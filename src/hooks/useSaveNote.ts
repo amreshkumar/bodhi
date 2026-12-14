@@ -28,7 +28,7 @@ export async function persistContent(
 	} else if (isTauri()) {
 		await invoke("save_note_content", { path, content });
 	} else if (savesToRemoteVault()) {
-		// Tolaria remote (TOL-422): the server, or the offline outbox without a network.
+		// Bodhi remote (TOL-422): the server, or the offline outbox without a network.
 		await saveRemoteNoteContent({ path, content });
 	} else {
 		await mockInvoke("save_note_content", { path, content });

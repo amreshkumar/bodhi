@@ -1,4 +1,4 @@
-//! Parser for the subset of Obsidian Bases filter expressions that Tolaria can
+//! Parser for the subset of Obsidian Bases filter expressions that Bodhi can
 //! evaluate with its saved View filter model.
 //!
 //! An expression either converts to a [`FilterNode`] or is rejected as a whole;
@@ -17,7 +17,7 @@ pub(super) type ParseResult<T> = Result<T, ()>;
 /// exhaust the stack.
 const MAX_NESTING: usize = 32;
 
-/// Converts one Bases filter expression into a Tolaria filter node.
+/// Converts one Bases filter expression into a Bodhi filter node.
 pub(super) fn parse_base_expression(source: &str) -> ParseResult<FilterNode> {
     let tokens = tokenize(source)?;
     let mut parser = Parser {

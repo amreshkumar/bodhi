@@ -60,7 +60,7 @@ function writeAppConfig({ xdgRoot, vaultDir }) {
     crash_reporting_enabled: false,
     telemetry_consent: false,
   }
-  for (const namespace of ['com.tolaria.app', 'com.tolaria.app.dev']) {
+  for (const namespace of ['com.amreshkumar.bodhi', 'com.amreshkumar.bodhi.dev']) {
     const configDir = ensureDir({ dir: path.join(xdgRoot, 'config', namespace) })
     writeFile({ file: path.join(configDir, 'vaults.json'), content: JSON.stringify({ active_vault: vaultDir, vaults: [{ label: 'Perf Vault', path: vaultDir }] }) })
     writeFile({ file: path.join(configDir, 'last-vault.txt'), content: vaultDir })
@@ -229,7 +229,7 @@ class LaunchedApp {
   async fitWindow() {
     const { width, height } = this.scenario.windowSize
     const scale = this.scenario.scale
-    const windowId = this.xdotool(['search', '--onlyvisible', '--name', 'Tolaria']).split(/\s+/).find(Boolean)
+    const windowId = this.xdotool(['search', '--onlyvisible', '--name', 'Bodhi']).split(/\s+/).find(Boolean)
     this.xdotool(['windowmove', windowId, '0', '0', 'windowsize', windowId, String(width * scale), String(height * scale), 'windowfocus', windowId])
     await waitFor(async () => {
       const [innerWidth, innerHeight] = await this.js('return [window.innerWidth, window.innerHeight]')

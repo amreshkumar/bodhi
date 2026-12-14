@@ -84,7 +84,7 @@ describe('createVaultFolder', () => {
   })
 })
 
-describe('createVaultFolder on a Tolaria remote', () => {
+describe('createVaultFolder on a Bodhi remote', () => {
   const sent: Array<{ url: string; body: unknown }> = []
   let answer: () => Response
 

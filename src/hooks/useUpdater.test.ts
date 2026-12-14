@@ -391,7 +391,7 @@ describe("useUpdater", () => {
 		});
 
 		expect(mockOpenExternalUrl).toHaveBeenCalledWith(
-			"https://tolaria.md/releases/",
+			"https://amreshkumar.github.io/bodhi/releases/",
 		);
 	});
 

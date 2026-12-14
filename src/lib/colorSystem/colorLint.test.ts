@@ -37,7 +37,7 @@ describe('color lint', () => {
     ])
   })
 
-  it('flags Tailwind palette colors that bypass the Tolaria palette', () => {
+  it('flags Tailwind palette colors that bypass the Bodhi palette', () => {
     expect(rules('className="text-emerald-700 bg-white border-slate-200"')).toEqual([
       'tailwind-raw-palette:text-emerald-700',
       'tailwind-raw-palette:bg-white',

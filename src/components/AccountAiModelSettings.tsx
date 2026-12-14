@@ -15,7 +15,7 @@ import { Input } from './ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select'
 
 /**
- * Tolaria Web's AI settings (TOL-423): the provider, model and key the hosted front uses for
+ * Bodhi Web's AI settings (TOL-423): the provider, model and key the hosted front uses for
  * this account. The key field is cleared as soon as it is saved; the page only ever learns the
  * key's last characters back.
  */

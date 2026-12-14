@@ -5,7 +5,7 @@ import { performFilenameRename, performMoveNoteToFolder, performRename } from '.
 /**
  * Title and filename renames pick their backend through createVaultBackend (TOL-22). Native
  * desktop QA is not possible on the Linux agent boxes, so these pin the Tauri payloads, which
- * must stay what the desktop sent before, and the request the web sends to a Tolaria remote.
+ * must stay what the desktop sent before, and the request the web sends to a Bodhi remote.
  */
 
 const { tauriInvoke } = vi.hoisted(() => ({ tauriInvoke: vi.fn() }))
@@ -90,7 +90,7 @@ describe('moves and folder renames on the desktop (TOL-227)', () => {
   })
 })
 
-describe('moves and folder renames on the web with a Tolaria remote (TOL-227)', () => {
+describe('moves and folder renames on the web with a Bodhi remote (TOL-227)', () => {
   function serveRemote(answer: unknown) {
     Object.assign(window as RemoteWindow, { TOLARIA_REMOTE_URL: 'https://remote.test', TOLARIA_REMOTE_TOKEN: 'web-token-0123456789' })
     const fetchMock = vi.fn(async () => Response.json(answer))
@@ -121,7 +121,7 @@ describe('moves and folder renames on the web with a Tolaria remote (TOL-227)', 
   })
 })
 
-describe('renames on the web with a Tolaria remote', () => {
+describe('renames on the web with a Bodhi remote', () => {
   it('asks the server to rewrite the links and reports the notes it rewrote', async () => {
     Object.assign(window as RemoteWindow, { TOLARIA_REMOTE_URL: 'https://remote.test', TOLARIA_REMOTE_TOKEN: 'web-token-0123456789' })
     const fetchMock = vi.fn(async () => Response.json({ from: 'welcome.md', path: 'hello.md', rewritten: ['projects/alpha.md'] }))

@@ -4,8 +4,8 @@ use std::path::Path;
 use super::command::git_output_result;
 use super::run_git;
 
-pub(crate) const FALLBACK_AUTHOR_NAME: &str = "Tolaria";
-pub(crate) const FALLBACK_AUTHOR_EMAIL: &str = "vault@tolaria.default";
+pub(crate) const FALLBACK_AUTHOR_NAME: &str = "Bodhi";
+pub(crate) const FALLBACK_AUTHOR_EMAIL: &str = "vault@bodhi.default";
 pub(crate) const LEGACY_FALLBACK_EMAIL: &str = "vault@tolaria.md";
 
 const SOURCE_FALLBACK: &str = "fallback";

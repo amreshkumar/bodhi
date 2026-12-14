@@ -514,7 +514,7 @@ for (const diagramCase of MEASURED_MERMAID_DIAGRAM_CASES) {
   })
 }
 
-test('fullscreen Mermaid diagrams keep the active Tolaria surface in dark mode', async ({ page }) => {
+test('fullscreen Mermaid diagrams keep the active Bodhi surface in dark mode', async ({ page }) => {
   await openNote(page, 'Mermaid Reported')
   await expectRenderedDiagramCount(page, 1)
   await switchToResolvedTheme(page, 'dark')

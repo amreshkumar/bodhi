@@ -2,7 +2,7 @@
 //!
 //! The reader never writes, renames or deletes a `.base` file. Each file becomes one
 //! View named after the file; its first `views` entry supplies the sort, the listed
-//! properties and the optional Tolaria-specific `tolaria` keys.
+//! properties and the optional Bodhi-specific `tolaria` keys.
 
 use serde::Serialize;
 use std::fs;
@@ -179,7 +179,7 @@ fn view_definition(name: &str, view: &YamlMap, filters: FilterGroup) -> ViewDefi
     }
 }
 
-/// The first Bases `sort` entry as a Tolaria sort string (`modified:desc`, `property:x:asc`).
+/// The first Bases `sort` entry as a Bodhi sort string (`modified:desc`, `property:x:asc`).
 fn view_sort(view: &YamlMap) -> Option<String> {
     let first = first_sort_entry(view)?;
     let option = sort_option(get_str(first, "property")?)?;
@@ -197,7 +197,7 @@ fn sort_direction(entry: &YamlMap) -> &'static str {
     }
 }
 
-/// Bases file fields that match a built-in Tolaria sort.
+/// Bases file fields that match a built-in Bodhi sort.
 const FILE_SORT_OPTIONS: [(&str, &str); 4] = [
     ("file.mtime", "modified"),
     ("file.ctime", "created"),

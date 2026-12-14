@@ -314,7 +314,7 @@ describe('handleRichEditorPaste', () => {
   })
 })
 
-describe('rich paste of remote images on a Tolaria remote (TOL-204)', () => {
+describe('rich paste of remote images on a Bodhi remote (TOL-204)', () => {
   const target = window as { TOLARIA_REMOTE_URL?: string; TOLARIA_REMOTE_TOKEN?: string }
 
   it('has the server import them and links their portable attachment paths', async () => {

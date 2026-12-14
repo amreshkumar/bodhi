@@ -73,7 +73,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('saving a note outside its live document on a Tolaria remote, online (TOL-422)', () => {
+describe('saving a note outside its live document on a Bodhi remote, online (TOL-422)', () => {
   it('writes it to the server at once, on the revision the editor loaded, never the browser mock', async () => {
     rememberLoadedNote({ path: 'sheet.md', revision: 'rev-1' })
 

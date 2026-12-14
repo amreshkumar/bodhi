@@ -313,7 +313,7 @@ describe("useFolderRename", () => {
 	});
 });
 
-describe("useFolderRename on a Tolaria remote (TOL-227)", () => {
+describe("useFolderRename on a Bodhi remote (TOL-227)", () => {
 	type RemoteWindow = { TOLARIA_REMOTE_URL?: string; TOLARIA_REMOTE_TOKEN?: string };
 
 	beforeEach(() => {

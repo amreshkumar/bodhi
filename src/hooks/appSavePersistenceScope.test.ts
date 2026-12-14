@@ -16,7 +16,7 @@ describe('persistenceScopeFor', () => {
     expect(persistenceScopeFor(['/a', '/b'], '/Users/me/Vault')).toEqual(['/a', '/b'])
   })
 
-  it('takes the whole vault on a Tolaria remote, whose note paths are vault-relative (TOL-422)', () => {
+  it('takes the whole vault on a Bodhi remote, whose note paths are vault-relative (TOL-422)', () => {
     const remote = window as RemoteWindow
     remote.TOLARIA_REMOTE_URL = 'https://server.test'
     remote.TOLARIA_REMOTE_TOKEN = 'token'

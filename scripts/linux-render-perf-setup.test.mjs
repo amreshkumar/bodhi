@@ -176,9 +176,9 @@ test('a failed measurement says what the window showed', () => {
     dialogs: ['Quick open'],
     editor: '\n',
     text: `Notes\n\n  Perf Typing Probe\n${'x'.repeat(900)}`,
-    title: 'Tolaria',
+    title: 'Bodhi',
   })
-  assert.match(summary, /^window "Tolaria"; dialogs: Quick open; editor: \(empty\); text: Notes Perf Typing Probe x+$/)
+  assert.match(summary, /^window "Bodhi"; dialogs: Quick open; editor: \(empty\); text: Notes Perf Typing Probe x+$/)
   assert.ok(summary.length < 400)
   assert.equal(screenSummary({ dialogs: [], editor: null, text: '', title: '' }), 'window ""; dialogs: none; editor: none; text: (empty)')
 })

@@ -203,7 +203,7 @@ describe('createRichEditorEmptyListNavigationExtension', () => {
     const linkedChild = {
       children: [],
       content: [{
-        content: [{ styles: {}, text: 'Tolaria', type: 'text' }],
+        content: [{ styles: {}, text: 'Bodhi', type: 'text' }],
         href: 'https://tolaria.app',
         type: 'link',
       }],

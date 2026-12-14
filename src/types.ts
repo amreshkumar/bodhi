@@ -349,7 +349,7 @@ export type FilterGroup = SavedViewFilterGroup;
 export type FilterNode = SavedViewFilterNode;
 export type ViewDefinition = SavedViewDefinition;
 
-/** Why Tolaria could only partly read an Obsidian `.base` View (ADR 0317). */
+/** Why Bodhi could only partly read an Obsidian `.base` View (ADR 0317). */
 export interface SavedViewWarning {
 	kind: "invalid_file" | "unsupported_filter" | "unsupported_formula";
 	expression: string;

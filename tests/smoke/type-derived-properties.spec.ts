@@ -157,7 +157,7 @@ test.describe("Type-derived instance properties", () => {
 		await expect(genresRow.getByTitle("Add genres")).toBeVisible();
 
 		await projectsRow.getByTitle("Add projects").click();
-		await projectsRow.getByPlaceholder("Projects...").fill("Tolaria");
+		await projectsRow.getByPlaceholder("Projects...").fill("Bodhi");
 		await projectsRow.getByPlaceholder("Projects...").press("Enter");
 		await expect
 			.poll(async () =>
@@ -171,7 +171,7 @@ test.describe("Type-derived instance properties", () => {
 					{ notePath: `${tempVaultDir}/dune.md` },
 				),
 			)
-			.toContain('Projects:\n  - "Tolaria"');
+			.toContain('Projects:\n  - "Bodhi"');
 
 		await startDatePlaceholder.click();
 		const startDateRow = page

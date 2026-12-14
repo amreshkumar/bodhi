@@ -104,7 +104,7 @@ function getBrokenGuidanceSummary(
   status: VaultAiGuidanceStatus,
 ): string | null {
   if (isMissingOrBroken(status.agentsState)) {
-    return 'Tolaria guidance missing or broken'
+    return 'Bodhi guidance missing or broken'
   }
   if (status.geminiState === 'missing') {
     return 'Gemini guidance can be created'
@@ -140,7 +140,7 @@ export function getVaultAiGuidanceSummary(
   if (brokenSummary) return brokenSummary
   const customSummary = getCustomGuidanceSummary(status)
   if (customSummary) return customSummary
-  return 'Tolaria guidance ready'
+  return 'Bodhi guidance ready'
 }
 
 export function buildVaultAiGuidanceRefreshKey(entries: VaultEntry[]): string {

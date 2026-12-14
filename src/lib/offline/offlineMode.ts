@@ -29,7 +29,7 @@ export class OfflineReadOnlyError extends Error {
   }
 }
 
-/** True on the web build talking to a Tolaria server; false on desktop and on demo data. */
+/** True on the web build talking to a Bodhi server; false on desktop and on demo data. */
 export function hasOfflineRead(): boolean {
   return resolvePlatformCapabilities(resolveBrowserBackendKind()).offlineRead
 }

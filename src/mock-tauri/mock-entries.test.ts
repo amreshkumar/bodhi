@@ -17,7 +17,7 @@ describe('mock entries', () => {
     expect((await loadMockEntries()).length).toBeGreaterThan(9000)
   })
 
-  it('skip the generated vault on a Tolaria remote, which never lists demo data (TOL-206)', async () => {
+  it('skip the generated vault on a Bodhi remote, which never lists demo data (TOL-206)', async () => {
     remoteGlobals.TOLARIA_REMOTE_URL = 'https://tolaria.example'
     remoteGlobals.TOLARIA_REMOTE_TOKEN = 'token-not-a-secret'
 

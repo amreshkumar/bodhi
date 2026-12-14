@@ -99,7 +99,7 @@ fn markdown_candidate(
     source: &Path,
     root: &Path,
 ) -> Option<std::path::PathBuf> {
-    // A leading slash is Tolaria's vault-root-relative Markdown syntax. If it
+    // A leading slash is Bodhi's vault-root-relative Markdown syntax. If it
     // also names a real absolute filesystem path outside the vault, treat it
     // as absolute instead of silently mapping it to an unrelated vault note.
     if root_relative

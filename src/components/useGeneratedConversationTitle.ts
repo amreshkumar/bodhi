@@ -8,7 +8,7 @@ import type { GenerateAiConversationTitleRequest } from '../utils/aiConversation
 import type { AiConversation } from './aiWorkspaceConversations'
 
 /**
- * Whether the title may come from a model call. Tolaria Web's model runs on the user's own key
+ * Whether the title may come from a model call. Bodhi Web's model runs on the user's own key
  * (TOL-423), so its chats are titled from the prompt instead of a second paid call.
  */
 function titleTargetReady(target: AiTarget, ready: boolean): boolean {

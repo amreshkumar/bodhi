@@ -1,4 +1,4 @@
-// Wire-level constants and shapes of the Tolaria remote protocol (docs/web/protocol.md).
+// Wire-level constants and shapes of the Bodhi remote protocol (docs/web/protocol.md).
 // No runtime dependencies and no Node or DOM APIs: the server and the web client import it as-is.
 
 /** `major.minor`. Minor versions only add; a different major is a different protocol. */

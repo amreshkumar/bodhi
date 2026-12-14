@@ -9,7 +9,7 @@ import type { AccountAiModel } from './accountAiApi'
 import type { AccountAiState } from './accountAiStore'
 
 /**
- * On Tolaria Web the AI target is always the account's model (TOL-423): coding agents, local
+ * On Bodhi Web the AI target is always the account's model (TOL-423): coding agents, local
  * models and desktop API keys do not exist there. It is laid over the settings the shell reads
  * and never saved into them, so the key's owner stays the hosted front.
  */
@@ -17,7 +17,7 @@ export const ACCOUNT_AI_PROVIDER_ID = 'account'
 /** The target shown before a model is saved: sending through it fails with "no key". */
 const UNSET_MODEL_ID = 'ai'
 const UNSET_MODEL_NAME = 'AI'
-const UNSET_PROVIDER_NAME = 'Tolaria'
+const UNSET_PROVIDER_NAME = 'Bodhi'
 
 export function accountAiProvider(model: AccountAiModel | null): AiModelProvider {
   return {

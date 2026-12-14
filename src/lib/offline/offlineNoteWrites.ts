@@ -10,7 +10,7 @@ import { startOfflineEditSync } from './offlineEditSync'
 import { isWebOffline } from './offlineMode'
 
 /**
- * Note saves on a Tolaria remote outside a live document (TOL-422): a sheet, a note whose
+ * Note saves on a Bodhi remote outside a live document (TOL-422): a sheet, a note whose
  * document is not open yet, or any note offline. Online the save is written at once on the
  * revision the editor loaded, so a version someone else saved since becomes a conflict copy
  * instead of being overwritten. Offline, or when the server cannot be reached, it waits in the
@@ -84,7 +84,7 @@ async function saveNow(save: NoteSave): Promise<void> {
   if (result.status === 'conflict') await afterConflict(save.path, result)
 }
 
-/** Saves a note body on a Tolaria remote, outside its live document. */
+/** Saves a note body on a Bodhi remote, outside its live document. */
 export function saveRemoteNoteContent(save: NoteSave): Promise<void> {
   assertVaultPath(save.path)
   return oneAtATime(save.path, () => saveNow(save))

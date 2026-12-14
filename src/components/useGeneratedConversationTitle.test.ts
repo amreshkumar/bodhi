@@ -40,7 +40,7 @@ describe('useGeneratedConversationTitle', () => {
     expect(titleRequestFor(target)).toMatchObject({ prompt: 'When is the launch?', targetReady: true })
   })
 
-  it('titles a Tolaria Web chat from its prompt, without a paid call on the user\'s key (TOL-423)', () => {
+  it('titles a Bodhi Web chat from its prompt, without a paid call on the user\'s key (TOL-423)', () => {
     const [target] = configuredModelTargets([accountAiProvider(null)])
     expect(titleRequestFor(target)).toMatchObject({ prompt: 'When is the launch?', targetReady: false })
   })

@@ -455,7 +455,7 @@ describe("useSettings", () => {
 	});
 });
 
-describe("useSettings on Tolaria Web (TOL-423)", () => {
+describe("useSettings on Bodhi Web (TOL-423)", () => {
 	type RemoteWindow = {
 		TOLARIA_REMOTE_URL?: string;
 		TOLARIA_REMOTE_TOKEN?: string;

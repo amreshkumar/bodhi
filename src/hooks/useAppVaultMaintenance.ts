@@ -25,7 +25,7 @@ export function useAppVaultMaintenance({
     }
   }, [refreshVaultAiGuidance, reloadVault, resolvedPath, setToastMessage])
 
-  const restoreVaultAiGuidance = useCallback(async (successToast: string | null = 'Tolaria AI guidance restored') => {
+  const restoreVaultAiGuidance = useCallback(async (successToast: string | null = 'Bodhi AI guidance restored') => {
     if (!resolvedPath) return
     try {
       const tauriInvoke = isTauri() ? invoke : mockInvoke
@@ -34,7 +34,7 @@ export function useAppVaultMaintenance({
       await refreshVaultAiGuidance()
       if (successToast) setToastMessage(successToast)
     } catch (err) {
-      setToastMessage(`Failed to restore Tolaria AI guidance: ${err}`)
+      setToastMessage(`Failed to restore Bodhi AI guidance: ${err}`)
     }
   }, [refreshVaultAiGuidance, reloadVault, resolvedPath, setToastMessage])
 

@@ -166,7 +166,7 @@ struct FcitxGtkModuleFileOverride {
 
 fn fcitx_immodules_cache_contents(module_path: &std::path::Path) -> String {
     format!(
-        r#"# Tolaria AppImage GTK input method modules
+        r#"# Bodhi AppImage GTK input method modules
 "{}"
 "fcitx" "Fcitx 5" "fcitx" "" "ja:ko:zh:*"
 "#,
@@ -360,7 +360,7 @@ pub(crate) fn apply_startup_env_overrides() {
 #[cfg(all(desktop, target_os = "linux"))]
 fn apply_fcitx_gtk_im_module_file() {
     let Some(cache_path) = fcitx_immodules_cache_file_path() else {
-        eprintln!("Tolaria AppImage fcitx GTK module skipped: failed to resolve cache directory");
+        eprintln!("Bodhi AppImage fcitx GTK module skipped: failed to resolve cache directory");
         return;
     };
     let Some(env_override) = fcitx_gtk_im_module_file_override_with(
@@ -375,12 +375,12 @@ fn apply_fcitx_gtk_im_module_file() {
     };
 
     if let Err(error) = std::fs::create_dir_all(parent) {
-        eprintln!("Tolaria AppImage fcitx GTK module skipped: failed to prepare cache ({error})");
+        eprintln!("Bodhi AppImage fcitx GTK module skipped: failed to prepare cache ({error})");
         return;
     }
 
     if let Err(error) = std::fs::write(&env_override.cache_path, env_override.cache_contents) {
-        eprintln!("Tolaria AppImage fcitx GTK module skipped: failed to write cache ({error})");
+        eprintln!("Bodhi AppImage fcitx GTK module skipped: failed to write cache ({error})");
         return;
     }
 
@@ -395,7 +395,7 @@ fn apply_colrv1_emoji_font_guard() {
         return;
     };
     let Some(config_path) = colrv1_fontconfig_file_path() else {
-        eprintln!("Tolaria AppImage COLRv1 font guard skipped: failed to resolve cache directory");
+        eprintln!("Bodhi AppImage COLRv1 font guard skipped: failed to resolve cache directory");
         return;
     };
     let Some(parent) = config_path.parent() else {
@@ -403,12 +403,12 @@ fn apply_colrv1_emoji_font_guard() {
     };
 
     if let Err(error) = std::fs::create_dir_all(parent) {
-        eprintln!("Tolaria AppImage COLRv1 font guard skipped: failed to prepare cache ({error})");
+        eprintln!("Bodhi AppImage COLRv1 font guard skipped: failed to prepare cache ({error})");
         return;
     }
 
     if let Err(error) = std::fs::write(&config_path, colrv1_emoji_fontconfig_contents(&font_path)) {
-        eprintln!("Tolaria AppImage COLRv1 font guard skipped: failed to write config ({error})");
+        eprintln!("Bodhi AppImage COLRv1 font guard skipped: failed to write config ({error})");
         return;
     }
 
@@ -438,11 +438,7 @@ fn colrv1_fontconfig_file_path() -> Option<std::path::PathBuf> {
     let cache_dir =
         dirs::cache_dir().or_else(|| dirs::home_dir().map(|home| home.join(".cache")))?;
 
-    Some(
-        cache_dir
-            .join("tolaria")
-            .join(TOLARIA_COLRV1_FONTCONFIG_FILE),
-    )
+    Some(cache_dir.join("bodhi").join(TOLARIA_COLRV1_FONTCONFIG_FILE))
 }
 
 #[cfg(all(desktop, target_os = "linux"))]
@@ -452,7 +448,7 @@ fn fcitx_immodules_cache_file_path() -> Option<std::path::PathBuf> {
 
     Some(
         cache_dir
-            .join("tolaria")
+            .join("bodhi")
             .join(TOLARIA_FCITX_IMMODULES_CACHE_FILE),
     )
 }
@@ -497,7 +493,7 @@ fn apply_wayland_client_preload() {
     let exe = match launched_appimage_path() {
         Ok(exe) => exe,
         Err(e) => {
-            eprintln!("Tolaria AppImage Wayland preload skipped: {e}");
+            eprintln!("Bodhi AppImage Wayland preload skipped: {e}");
             return;
         }
     };
@@ -507,7 +503,7 @@ fn apply_wayland_client_preload() {
         .env("LD_PRELOAD", preload_path)
         .env("TOLARIA_APPIMAGE_WAYLAND_PRELOAD_ATTEMPTED", "1")
         .exec();
-    eprintln!("Tolaria AppImage Wayland preload skipped: failed to re-exec ({error})");
+    eprintln!("Bodhi AppImage Wayland preload skipped: failed to re-exec ({error})");
 }
 
 #[cfg(test)]

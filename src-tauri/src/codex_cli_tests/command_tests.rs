@@ -149,11 +149,11 @@ fn build_codex_args_uses_resolved_mcp_node_and_ui_bridge_env() {
     let command_override = args
         .iter()
         .find(|arg| arg.starts_with("mcp_servers.tolaria.command="))
-        .expect("Codex should receive a transient Tolaria MCP command");
+        .expect("Codex should receive a transient Bodhi MCP command");
 
     assert!(
         !command_override.ends_with(r#""node""#),
-        "Codex MCP command should use Tolaria's resolved Node path, got {command_override}"
+        "Codex MCP command should use Bodhi's resolved Node path, got {command_override}"
     );
     assert!(
         command_override.contains('/'),

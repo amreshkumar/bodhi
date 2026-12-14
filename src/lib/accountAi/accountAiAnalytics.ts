@@ -1,7 +1,7 @@
 import { trackEvent } from '../telemetry'
 import type { AccountAiErrorCode, AccountAiProvider } from './accountAiApi'
 
-/** Adoption of Tolaria Web's AI chat (TOL-423): no key, model reply or note content is sent. */
+/** Adoption of Bodhi Web's AI chat (TOL-423): no key, model reply or note content is sent. */
 export function trackAccountAiKeySaved(provider: AccountAiProvider): void {
   trackEvent('account_ai_key_saved', { provider })
 }

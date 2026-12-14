@@ -75,7 +75,7 @@ const CONTRIBUTION_BUTTON_ACTIONS = [
 		url: UNBLOCKED_HOME_URL,
 	},
 	{
-		buttonLabel: "how I develop Tolaria",
+		buttonLabel: "how I develop Bodhi",
 		action: "sponsors_development_article",
 		url: TOLARIA_DEVELOPMENT_ARTICLE_URL,
 	},
@@ -126,16 +126,16 @@ function expectContributionActionsTracked() {
 }
 
 const CONTRIBUTION_PATH_TEXTS = [
-	"Contribute to Tolaria",
+	"Contribute to Bodhi",
 	"Pick the path that fits what you want to do! Any type of help is appreciated",
 	"Join Refactoring",
 	"Sponsors",
 	"Feature requests",
-	"Join the Tolaria Discord",
+	"Join the Bodhi Discord",
 	"Contribute code",
 	"Report a bug",
 	/Refactoring is my newsletter and community/i,
-	/Tolaria is supported by a panel of tools/i,
+	/Bodhi is supported by a panel of tools/i,
 	"Search on the board first, upvote existing ideas, and create new posts when genuinely new!",
 	"Chat with the team and other users, get help, and try alpha and mobile builds.",
 	"Small, focused PRs are welcome. Check the board first so you build the right things!",
@@ -193,7 +193,7 @@ describe("FeedbackDialog", () => {
 	it("lists the sponsor tools with their descriptions", async () => {
 		renderOpenFeedbackDialog();
 		expect(
-			screen.getByRole("button", { name: "how I develop Tolaria" }),
+			screen.getByRole("button", { name: "how I develop Bodhi" }),
 		).toBeInTheDocument();
 		for (const name of SPONSOR_BUTTON_NAMES) {
 			expect(screen.getByRole("button", { name })).toBeInTheDocument();
@@ -217,7 +217,7 @@ describe("FeedbackDialog", () => {
 			/>,
 		);
 
-		expect(screen.getByText("参与 Tolaria 贡献")).toBeInTheDocument();
+		expect(screen.getByText("参与 Bodhi 贡献")).toBeInTheDocument();
 		expect(screen.getByText("功能请求")).toBeInTheDocument();
 		expect(
 			screen.getByRole("button", { name: "打开产品看板" }),
@@ -225,7 +225,7 @@ describe("FeedbackDialog", () => {
 		expect(
 			screen.getByRole("button", { name: "复制诊断" }),
 		).toBeInTheDocument();
-		expect(screen.queryByText("Contribute to Tolaria")).not.toBeInTheDocument();
+		expect(screen.queryByText("Contribute to Bodhi")).not.toBeInTheDocument();
 		expect(screen.queryByText("Feature requests")).not.toBeInTheDocument();
 	});
 
@@ -289,7 +289,7 @@ describe("FeedbackDialog", () => {
 		});
 		await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
 		expect(writeText.mock.calls[0]?.[0]).toContain(
-			"Tolaria sanitized diagnostics",
+			"Bodhi sanitized diagnostics",
 		);
 		expect(writeText.mock.calls[0]?.[0]).toContain("Build: b281");
 		expect(writeText.mock.calls[0]?.[0]).toContain("Release channel: alpha");

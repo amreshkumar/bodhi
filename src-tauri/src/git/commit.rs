@@ -175,11 +175,11 @@ mod tests {
 
         assert_eq!(
             local_config_value(vault, "user.name").as_deref(),
-            Some("Tolaria")
+            Some("Bodhi")
         );
         assert_eq!(
             local_config_value(vault, "user.email").as_deref(),
-            Some("vault@tolaria.default")
+            Some("vault@bodhi.default")
         );
 
         let author = git_command()
@@ -189,7 +189,7 @@ mod tests {
             .unwrap();
         assert_eq!(
             String::from_utf8_lossy(&author.stdout).trim(),
-            "Tolaria <vault@tolaria.default>"
+            "Bodhi <vault@bodhi.default>"
         );
     }
 

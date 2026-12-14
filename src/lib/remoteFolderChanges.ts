@@ -3,7 +3,7 @@ import { isPortableName } from '../utils/portableName'
 import { hasRemoteVault } from './vaultBackend'
 
 /**
- * Folder creates and deletes made in one tab of a Tolaria remote, told to the other tabs of
+ * Folder creates and deletes made in one tab of a Bodhi remote, told to the other tabs of
  * the same origin so their folder tree, note list and tabs follow without a reload. The
  * server already made the change in one commit; this only says that it happened.
  */

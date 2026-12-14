@@ -2,11 +2,11 @@ import type { AiTarget } from '../aiTargets'
 import { isAccountAiProvider } from './accountAiTarget'
 
 /**
- * The system prompt for Tolaria Web's account model (TOL-423). It has no tools and cannot read
+ * The system prompt for Bodhi Web's account model (TOL-423). It has no tools and cannot read
  * the vault, so it answers from the notes in the context only, and names each note it used as a
  * wikilink the user can open.
  */
-const ACCOUNT_AI_PREAMBLE = `You are the AI assistant of Tolaria, a Markdown knowledge base, answering in chat mode.
+const ACCOUNT_AI_PREAMBLE = `You are the AI assistant of Bodhi, a Markdown knowledge base, answering in chat mode.
 
 You have no tools: you cannot search, open, read, create or edit notes. The notes you can see are the ones in the context below: the active note, the notes the user referenced, and the titles of other open or listed notes.
 Answer from those notes. When the answer depends on a note, say what it says and name it with [[Note Title]] wikilink syntax, using the note's exact title, so the user can click to open it.

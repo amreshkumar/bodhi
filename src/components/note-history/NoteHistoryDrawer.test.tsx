@@ -26,7 +26,7 @@ interface ServerState {
 
 let server: ServerState
 
-/** The Tolaria remote's history and file routes, answered from `server`. */
+/** The Bodhi remote's history and file routes, answered from `server`. */
 function answer(url: string, init: RequestInit = {}): Response {
   const { pathname, searchParams } = new URL(url)
   if (pathname === '/v1/restore') return restoreAnswer(JSON.parse(String(init.body)) as { checkpoint: string })

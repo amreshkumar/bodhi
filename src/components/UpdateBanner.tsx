@@ -18,7 +18,7 @@ import { openExternalUrl } from "../utils/url";
 import { Button } from "./ui/button";
 
 const COMMUNITY_BANNER_DISMISSED_KEY = "tolaria.community-banner.dismissed";
-const RELEASE_NOTES_URL = "https://tolaria.md/releases/";
+const RELEASE_NOTES_URL = "https://amreshkumar.github.io/bodhi/releases/";
 
 interface UpdateBannerProps {
 	status: UpdateStatus;
@@ -104,7 +104,7 @@ function renderAvailableContent(
 		<>
 			<Download size={14} style={iconStyle} />
 			<span>
-				<strong>Tolaria {status.displayVersion}</strong>{" "}
+				<strong>Bodhi {status.displayVersion}</strong>{" "}
 				{translate(locale, "update.available")}
 			</span>
 			<Button
@@ -195,7 +195,7 @@ function renderReadyContent(
 		<>
 			<RefreshCw size={14} style={readyIconStyle} />
 			<span>
-				<strong>Tolaria {status.displayVersion}</strong>{" "}
+				<strong>Bodhi {status.displayVersion}</strong>{" "}
 				{translate(locale, "update.readyRestart")}
 			</span>
 			<Button

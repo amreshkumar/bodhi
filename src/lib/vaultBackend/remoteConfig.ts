@@ -1,6 +1,6 @@
 import { currentVaultBasePath } from '../sharing/sharedVaultLocation'
 
-/** The Tolaria remote the web build talks to: where its `/v1` is, and the bearer credential. */
+/** The Bodhi remote the web build talks to: where its `/v1` is, and the bearer credential. */
 export interface RemoteVaultConfig {
   baseUrl: string
   token: string

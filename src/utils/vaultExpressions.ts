@@ -804,7 +804,7 @@ function resolveCell(reference: ReferenceExpression, context: VaultExpressionCon
 
   const build = buildWorkbook(
     resolved.content,
-    resolved.entry?.path ?? context.sourceEntry?.path ?? 'Tolaria',
+    resolved.entry?.path ?? context.sourceEntry?.path ?? 'Bodhi',
     sheetExternalFormulaContext({
       contentsByPath: context.contentsByPath,
       currentPath: resolved.entry?.path ?? context.sourceEntry?.path ?? '',

@@ -28,7 +28,7 @@ fn default_webkit_and_fcitx_overrides() -> Vec<StartupEnvOverride> {
 
 fn appimage_wayland_fcitx_env(key: &str, gtk_im_module: Option<&str>) -> Option<String> {
     match key {
-        "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+        "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
         "WAYLAND_DISPLAY" => Some("wayland-1".to_string()),
         "XMODIFIERS" => Some("@im=fcitx".to_string()),
         "GTK_IM_MODULE" => gtk_im_module.map(ToOwned::to_owned),
@@ -38,7 +38,7 @@ fn appimage_wayland_fcitx_env(key: &str, gtk_im_module: Option<&str>) -> Option<
 
 fn appimage_env(key: &str, extra: &[(&str, &str)]) -> Option<String> {
     if key == "APPIMAGE" {
-        return Some("/tmp/Tolaria.AppImage".to_string());
+        return Some("/tmp/Bodhi.AppImage".to_string());
     }
 
     extra
@@ -177,7 +177,7 @@ fn fcitx_module_file_override_points_gtk_to_bundled_appimage_module() {
     let env_override = fcitx_gtk_im_module_file_override_with(
         &mut |key| match key {
             "APPDIR" => Some(appdir.display().to_string()),
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             "GTK_IM_MODULE" => Some("fcitx".to_string()),
             "XDG_SESSION_TYPE" => Some("x11".to_string()),
             _ => None,
@@ -201,7 +201,7 @@ fn fcitx_module_file_override_preserves_explicit_module_cache() {
     let env_override = fcitx_gtk_im_module_file_override_with(
         &mut |key| match key {
             "APPDIR" => Some("/tmp/.mount_Tolaria".to_string()),
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             "GTK_IM_MODULE" => Some("fcitx".to_string()),
             "GTK_IM_MODULE_FILE" => Some("/tmp/custom-immodules.cache".to_string()),
             _ => None,
@@ -217,7 +217,7 @@ fn fcitx_module_file_override_preserves_explicit_module_cache() {
 fn colrv1_font_guard_targets_reported_appimage_emoji_font() {
     let font_path = colrv1_emoji_font_path_with(
         |key| match key {
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             _ => None,
         },
         || Some("/usr/share/fonts/google-noto-color-emoji-fonts/Noto-COLRv1.ttf".to_string()),
@@ -247,7 +247,7 @@ fn colrv1_font_guard_preserves_explicit_fontconfig_settings() {
 fn colrv1_font_guard_ignores_other_emoji_fonts() {
     let font_path = colrv1_emoji_font_path_with(
         |key| match key {
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             _ => None,
         },
         || Some("/usr/share/fonts/noto/NotoColorEmoji.ttf".to_string()),
@@ -269,7 +269,7 @@ fn colrv1_fontconfig_includes_system_fonts_and_rejects_matched_file() {
 fn wayland_preload_uses_first_available_system_library() {
     let preload_path = wayland_client_preload_path_with(
         |key| match key {
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             "XDG_SESSION_TYPE" => Some("wayland".to_string()),
             _ => None,
         },
@@ -286,7 +286,7 @@ fn wayland_preload_uses_first_available_system_library() {
 fn wayland_preload_prefers_fedora_lib64_over_usr_lib() {
     let preload_path = wayland_client_preload_path_with(
         |key| match key {
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             "XDG_SESSION_TYPE" => Some("wayland".to_string()),
             _ => None,
         },
@@ -337,7 +337,7 @@ fn wayland_preload_preserves_explicit_ld_preload() {
 fn wayland_preload_is_empty_for_x11_sessions() {
     let preload_path = wayland_client_preload_path_with(
         |key| match key {
-            "APPIMAGE" => Some("/tmp/Tolaria.AppImage".to_string()),
+            "APPIMAGE" => Some("/tmp/Bodhi.AppImage".to_string()),
             "XDG_SESSION_TYPE" => Some("x11".to_string()),
             _ => None,
         },

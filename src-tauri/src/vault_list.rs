@@ -211,7 +211,7 @@ mod tests {
         assert!(result.is_ok());
         let path = result.unwrap();
         let path = path.to_str().unwrap();
-        assert!(path.contains("com.tolaria.app") || path.contains("com.laputa.app"));
+        assert!(path.contains("com.amreshkumar.bodhi") || path.contains("com.laputa.app"));
     }
 
     #[test]
@@ -222,7 +222,7 @@ mod tests {
             .unwrap()
             .to_str()
             .unwrap()
-            .contains("com.tolaria.app"));
+            .contains("com.amreshkumar.bodhi"));
     }
 
     #[test]

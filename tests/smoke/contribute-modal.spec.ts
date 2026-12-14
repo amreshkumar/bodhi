@@ -35,7 +35,7 @@ const CONTRIBUTION_ACTIONS: ContributionAction[] = [
 	},
 	{
 		activation: "Enter",
-		label: "how I develop Tolaria",
+		label: "how I develop Bodhi",
 		url: "https://refactoring.fm/p/introducing-the-tolaria-alliance",
 	},
 	{
@@ -51,17 +51,17 @@ const CONTRIBUTION_ACTIONS: ContributionAction[] = [
 	{
 		activation: "Enter",
 		label: "Open PRs",
-		url: "https://github.com/refactoringhq/tolaria/pulls",
+		url: "https://github.com/amreshkumar/bodhi/pulls",
 	},
 	{
 		activation: "Space",
 		label: "Open Guide",
-		url: "https://github.com/refactoringhq/tolaria/blob/main/CONTRIBUTING.md",
+		url: "https://github.com/amreshkumar/bodhi/blob/main/CONTRIBUTING.md",
 	},
 	{
 		activation: "Enter",
 		label: "Open Issues",
-		url: "https://github.com/refactoringhq/tolaria/issues",
+		url: "https://github.com/amreshkumar/bodhi/issues",
 	},
 ];
 
@@ -119,7 +119,7 @@ test.describe("Contribute modal", () => {
 
 		await expect(page.getByTestId("feedback-dialog")).toBeVisible();
 		await expect(
-			page.getByRole("heading", { name: "Contribute to Tolaria" }),
+			page.getByRole("heading", { name: "Contribute to Bodhi" }),
 		).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: "Check out Refactoring" }),

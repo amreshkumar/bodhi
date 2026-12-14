@@ -9,7 +9,7 @@ export const OBSIDIAN_BASES_FLAG = 'obsidian_bases'
 const BASE_VIEW_EXTENSION = '.base'
 const WARNING_KINDS = new Set<SavedViewWarning['kind']>(['invalid_file', 'unsupported_filter', 'unsupported_formula'])
 
-/** `.base` Views are read-only: Tolaria never saves, reorders, renames or deletes them. */
+/** `.base` Views are read-only: Bodhi never saves, reorders, renames or deletes them. */
 export function isBaseViewFilename(filename: string): boolean {
   return filename.toLowerCase().endsWith(BASE_VIEW_EXTENSION)
 }

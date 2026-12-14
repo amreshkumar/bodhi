@@ -38,7 +38,7 @@ function clipboardWithBlockNoteHTML(tolariaData: string): TestClipboardData {
 }
 
 describe('rich editor block-selection clipboard helpers', () => {
-  it('writes Tolaria JSON, rich HTML, external HTML, and markdown formats', () => {
+  it('writes Bodhi JSON, rich HTML, external HTML, and markdown formats', () => {
     const clipboardData = new TestClipboardData()
     const editor: RichEditorBlockSelectionEditor = {
       document: [
@@ -57,13 +57,13 @@ describe('rich editor block-selection clipboard helpers', () => {
     expect(clipboardData.getData('text/plain')).toBe('Two')
   })
 
-  it('parses Tolaria blocks before falling back to HTML or markdown', () => {
+  it('parses Bodhi blocks before falling back to HTML or markdown', () => {
     const clipboardData = clipboardWithBlockNoteHTML(JSON.stringify([{ id: 'tolaria', type: 'paragraph' }]))
 
     expect(parseClipboardBlocks(parserEditor(), clipboardData)).toEqual([{ id: 'tolaria', type: 'paragraph' }])
   })
 
-  it('falls back from invalid Tolaria data to BlockNote HTML', () => {
+  it('falls back from invalid Bodhi data to BlockNote HTML', () => {
     const clipboardData = clipboardWithBlockNoteHTML('{')
 
     expect(parseClipboardBlocks(parserEditor(), clipboardData)).toEqual([{ id: 'html', type: 'paragraph' }])

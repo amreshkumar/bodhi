@@ -146,7 +146,7 @@ describe('useFolderActions', () => {
     expect(result.current.activeTabPath).toBeNull()
     expect(setToastMessage).toHaveBeenCalledWith('Deleted folder "projects"')
   })
-  describe('on a Tolaria remote (TOL-233)', () => {
+  describe('on a Bodhi remote (TOL-233)', () => {
     const remoteEntry = { ...folderEntry, path: 'projects/note.md' }
     let sent: Array<{ url: string; body: unknown }>
     let answer: () => Response

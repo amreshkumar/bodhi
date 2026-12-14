@@ -29,18 +29,18 @@ describe('notePathIdentity', () => {
   })
 
   it('joins vault paths without changing Windows verbatim roots', () => {
-    const vaultPath = String.raw`\\?\C:\Users\alex\Tolaria`
-    expect(joinVaultPath(vaultPath, 'note.md')).toBe(String.raw`\\?\C:\Users\alex\Tolaria/note.md`)
+    const vaultPath = String.raw`\\?\C:\Users\alex\Bodhi`
+    expect(joinVaultPath(vaultPath, 'note.md')).toBe(String.raw`\\?\C:\Users\alex\Bodhi/note.md`)
   })
 
   it('extracts filenames from slash or backslash paths', () => {
-    expect(notePathFilename(String.raw`C:\Users\alex\Tolaria\note.md`)).toBe('note.md')
+    expect(notePathFilename(String.raw`C:\Users\alex\Bodhi\note.md`)).toBe('note.md')
   })
 
   it('finds a note from a git path in a Windows vault (TOL-518)', () => {
-    const note = { path: String.raw`\\?\C:\Users\alex\Tolaria\projects\plan.md` }
-    const items = [{ path: String.raw`C:\Users\alex\Tolaria\plan.md` }, note]
-    expect(findByVaultRelativePath(items, 'C:\\Users\\alex\\Tolaria\\', 'projects/plan.md')).toBe(note)
-    expect(findByVaultRelativePath(items, String.raw`C:\Users\alex\Tolaria`, 'projects/missing.md')).toBeUndefined()
+    const note = { path: String.raw`\\?\C:\Users\alex\Bodhi\projects\plan.md` }
+    const items = [{ path: String.raw`C:\Users\alex\Bodhi\plan.md` }, note]
+    expect(findByVaultRelativePath(items, 'C:\\Users\\alex\\Bodhi\\', 'projects/plan.md')).toBe(note)
+    expect(findByVaultRelativePath(items, String.raw`C:\Users\alex\Bodhi`, 'projects/missing.md')).toBeUndefined()
   })
 })
