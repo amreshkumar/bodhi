@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails when an assembled GitHub Pages site would break tolaria.md: the root
+# Fails when an assembled GitHub Pages site would break the published site: the root
 # must be the landing page (not a VitePress page or a 404), and the docs,
 # release pages and updater manifests must all be present.
 # Usage: verify-pages-site.sh <site-dir> [landing-index.html]
@@ -12,7 +12,6 @@ site_dir=${1%/}
 landing_index=${2:-}
 required_files=(
   index.html
-  CNAME
   docs/index.html
   download/index.html
   stable/download/index.html

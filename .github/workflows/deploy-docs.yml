@@ -32,8 +32,9 @@ env:
 
 jobs:
   build:
-    # Bodhi fork: publishing targets upstream Tolaria (tolaria.md, its signing keys), so it only runs there.
-    if: github.repository == 'refactoringhq/tolaria'
+    # Publishing needs Bodhi's own signing and telemetry secrets; set the repo variable
+    # BODHI_RELEASES=true once they exist (see docs/RELEASING-BODHI.md).
+    if: vars.BODHI_RELEASES == 'true'
     name: Build VitePress site
     runs-on: ubuntu-24.04
 

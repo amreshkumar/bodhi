@@ -20,8 +20,9 @@ jobs:
   # Alpha builds use calendar semver and stay newer than the latest stable tag.
   # ─────────────────────────────────────────────────────────────
   version:
-    # Bodhi fork: publishing targets upstream Tolaria (tolaria.md, its signing keys), so it only runs there.
-    if: github.repository == 'refactoringhq/tolaria'
+    # Publishing needs Bodhi's own signing and telemetry secrets; set the repo variable
+    # BODHI_RELEASES=true once they exist (see docs/RELEASING-BODHI.md).
+    if: vars.BODHI_RELEASES == 'true'
     name: Compute alpha version
     runs-on: ubuntu-latest
     outputs:
@@ -139,7 +140,7 @@ jobs:
           TAG="${{ needs.version.outputs.tag }}"
           REPO="${GITHUB_REPOSITORY}"
           REPO_NAME="${REPO#*/}"
-          PAGES_URL="https://refactoringhq.github.io/${REPO_NAME}/"
+          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/"
 
           find_required() {
             for pattern in "$@"; do

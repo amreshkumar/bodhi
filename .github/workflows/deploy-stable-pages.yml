@@ -1,6 +1,6 @@
 name: Deploy stable pages
 
-# Publishes tolaria.md (docs, release pages and updater manifests) after each
+# Publishes the Bodhi Pages site (docs, release pages and updater manifests) after each
 # stable release and proves the live stable/latest.json carries the new
 # version. It runs on main because the github-pages environment only accepts
 # main, and it deploys directly instead of dispatching deploy-docs.yml with
@@ -19,8 +19,9 @@ permissions:
 jobs:
   deploy:
     name: Deploy docs and stable updater manifest
-    # Bodhi fork: publishing targets upstream Tolaria (tolaria.md, its signing keys), so it only runs there.
-    if: github.repository == 'refactoringhq/tolaria' && github.event.workflow_run.conclusion == 'success'
+    # Publishing needs Bodhi's own signing and telemetry secrets; set the repo variable
+    # BODHI_RELEASES=true once they exist (see docs/RELEASING-BODHI.md).
+    if: vars.BODHI_RELEASES == 'true' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -88,5 +89,5 @@ jobs:
 
       - name: Verify the live stable manifest
         run: |
-          bash scripts/verify-live-update-manifest.sh https://tolaria.md/stable/latest.json \
+          bash scripts/verify-live-update-manifest.sh "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/stable/latest.json" \
             "$RUNNER_TEMP/stable-latest.json" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
