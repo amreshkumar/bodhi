@@ -190,10 +190,7 @@ fn release_channel_endpoints_match_expected_paths() {
             .iter()
             .map(|endpoint| endpoint.as_str())
             .collect::<Vec<_>>(),
-        [
-            "https://tolaria.md/alpha/latest.json",
-            "https://refactoringhq.github.io/tolaria/alpha/latest.json"
-        ]
+        ["https://amreshkumar.github.io/bodhi/alpha/latest.json"]
     );
     assert_eq!(
         ReleaseChannel::Stable
@@ -202,7 +199,7 @@ fn release_channel_endpoints_match_expected_paths() {
             .iter()
             .map(|endpoint| endpoint.as_str())
             .collect::<Vec<_>>(),
-        ["https://refactoringhq.github.io/tolaria/stable/latest.json"]
+        ["https://amreshkumar.github.io/bodhi/stable/latest.json"]
     );
 }
 

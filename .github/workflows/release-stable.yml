@@ -15,6 +15,8 @@ jobs:
   # Phase 1: Compute the stable version string once
   # ─────────────────────────────────────────────────────────────
   version:
+    # Bodhi fork: publishing targets upstream Tolaria (tolaria.md, its signing keys), so it only runs there.
+    if: github.repository == 'refactoringhq/tolaria'
     name: Compute stable version
     runs-on: ubuntu-latest
     outputs:

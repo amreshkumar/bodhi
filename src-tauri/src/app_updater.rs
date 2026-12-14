@@ -8,8 +8,8 @@ use tauri_plugin_updater::UpdaterExt;
 mod timeout;
 use timeout::timeout_updater_check;
 
-const ALPHA_UPDATER_ENDPOINT: &str = "https://tolaria.md/alpha/latest.json";
-const RELEASES_BASE_URL: &str = "https://refactoringhq.github.io/tolaria";
+// Bodhi publishes its own update manifests; it must never pull upstream Tolaria builds.
+const RELEASES_BASE_URL: &str = "https://amreshkumar.github.io/bodhi";
 const POISONED_STABLE_RECOVERY_FLOOR: &str = "2026.8.19";
 const UPDATER_HTTP_TIMEOUT: Duration = Duration::from_secs(120);
 pub const SYSTEM_PACKAGE_UPDATE_MESSAGE: &str = "system-package-updates-use-package-manager";
@@ -94,23 +94,10 @@ impl ReleaseChannel {
     }
 
     fn updater_endpoints(self) -> Result<Vec<Url>, String> {
-        let endpoint = match self {
-            Self::Alpha => ALPHA_UPDATER_ENDPOINT.to_string(),
-            Self::Stable => format!("{}/{}/latest.json", RELEASES_BASE_URL, self.as_str()),
-        };
+        let endpoint = format!("{}/{}/latest.json", RELEASES_BASE_URL, self.as_str());
         Url::parse(&endpoint)
+            .map(|url| vec![url])
             .map_err(|e| format!("Invalid updater endpoint: {e}"))
-            .map(|primary| {
-                let mut endpoints = vec![primary];
-                if self == Self::Alpha {
-                    if let Ok(fallback) =
-                        Url::parse(&format!("{}/alpha/latest.json", RELEASES_BASE_URL))
-                    {
-                        endpoints.push(fallback);
-                    }
-                }
-                endpoints
-            })
     }
 }
 

@@ -19,7 +19,8 @@ permissions:
 jobs:
   deploy:
     name: Deploy docs and stable updater manifest
-    if: github.event.workflow_run.conclusion == 'success'
+    # Bodhi fork: publishing targets upstream Tolaria (tolaria.md, its signing keys), so it only runs there.
+    if: github.repository == 'refactoringhq/tolaria' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
