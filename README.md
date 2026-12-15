@@ -6,11 +6,18 @@ It runs on macOS, Windows and Linux, and is built with Tauri, React, TypeScript 
 
 ## Principles
 
-- **Files-first.** Notes are plain Markdown files. Your data belongs to you, not to the app.
-- **Git-first.** Every vault is a git repository, with full history and any remote you like.
-- **Offline-first.** No accounts and no cloud dependency.
+- **Files-first.** Notes are plain Markdown files. They're portable, work with any editor, and need no export step. Your data belongs to you, not to the app.
+- **Git-first.** Every vault is a git repository, so you get full version history, any git remote you like, and no dependency on a Bodhi server.
+- **Offline-first, zero lock-in.** No accounts, no subscriptions, no cloud dependency. Your vault works offline, and if you stop using Bodhi you lose nothing.
+- **Standards-based.** Notes are Markdown with YAML frontmatter. There are no proprietary formats, and everything works with standard tools.
+- **Types as lenses, not schemas.** Types help you navigate. They don't enforce required fields or validation.
+- **AI-first but not AI-only.** A vault of files works well with AI agents. Bodhi has setup paths for Claude Code, Codex CLI and Gemini CLI, and ships an AGENTS file for your agents, but you can use any tool you like.
 - **Keyboard-first.** The editor and command palette are built for people who prefer the keyboard.
-- **AI-friendly.** A vault of files works well with coding agents; Bodhi sets up Claude Code, Codex and others for you.
+- **Open source.** Bodhi is free and open source under the AGPL.
+
+## Getting started
+
+The user docs live in [`site/`](site/). Start with [Install](site/start/install.md), then [First launch](site/start/first-launch.md).
 
 ## Mobile (iPhone, iPad and Android)
 
@@ -71,6 +78,10 @@ pnpm tauri dev
 ## Releases
 
 Bodhi doesn't publish builds yet. [docs/RELEASING-BODHI.md](docs/RELEASING-BODHI.md) explains what's needed to turn releases on.
+
+## Security
+
+If you believe you have found a security issue, please report it privately as described in [SECURITY.md](./SECURITY.md).
 
 ## Credits
 
