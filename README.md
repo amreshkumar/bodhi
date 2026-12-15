@@ -12,6 +12,10 @@ It runs on macOS, Windows and Linux, and is built with Tauri, React, TypeScript 
 - **Keyboard-first.** The editor and command palette are built for people who prefer the keyboard.
 - **AI-friendly.** A vault of files works well with coding agents; Bodhi sets up Claude Code, Codex and others for you.
 
+## Mobile (iPhone, iPad and Android)
+
+The mobile app lives in `apps/mobile` (Expo and React Native). It has a native WYSIWYG Markdown editor, real git with auto-commit on save, and vaults shared with the desktop app. It isn't published yet. Bodhi still needs its own app store IDs, Expo project and signing before builds can ship.
+
 ## Local setup
 
 ### Prerequisites
