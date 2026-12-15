@@ -391,7 +391,7 @@ describe("useUpdater", () => {
 		});
 
 		expect(mockOpenExternalUrl).toHaveBeenCalledWith(
-			"https://amreshkumar.github.io/bodhi/releases/",
+			"https://amreshkumar.github.io/bodhi-releases/releases/",
 		);
 	});
 

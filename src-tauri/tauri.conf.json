@@ -85,7 +85,7 @@
     },
     "updater": {
       "endpoints": [
-        "https://amreshkumar.github.io/bodhi/stable/latest.json"
+        "https://amreshkumar.github.io/bodhi-releases/stable/latest.json"
       ],
       "windows": {
         "installMode": "passive"

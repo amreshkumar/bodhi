@@ -20,14 +20,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
 env:
+  BODHI_PUBLIC_REPO: ${{ vars.BODHI_PUBLIC_REPO || format('{0}/bodhi-releases', github.repository_owner) }}
   NODE_OPTIONS: --max-old-space-size=4096
 
 jobs:
@@ -58,9 +57,6 @@ jobs:
         with:
           bun-version: latest
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -70,20 +66,7 @@ jobs:
         run: |
           bash scripts/build-pages-site.sh site/.vitepress/dist
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: site/.vitepress/dist
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to the public releases repo's Pages
+        env:
+          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
+        run: bash scripts/publish-pages-site.sh site/.vitepress/dist

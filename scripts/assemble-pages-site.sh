@@ -10,8 +10,9 @@ usage() {
 
 site_dir=${1%/}
 alpha_tag=${2:-}
-repository=${GITHUB_REPOSITORY:-}
-[[ -n "$repository" ]] || { echo "GITHUB_REPOSITORY is required" >&2; exit 1; }
+# Releases live in the public releases repo; the source repo is private.
+repository=${BODHI_PUBLIC_REPO:-${GITHUB_REPOSITORY:-}}
+[[ -n "$repository" ]] || { echo "BODHI_PUBLIC_REPO or GITHUB_REPOSITORY is required" >&2; exit 1; }
 
 mkdir -p "$site_dir/alpha" "$site_dir/stable" "$site_dir/download" \
   "$site_dir/stable/download" "$site_dir/releases" "$site_dir/release-notes"

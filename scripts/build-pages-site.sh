@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Single entry point for every GitHub Pages publisher (deploy-docs.yml,
-# release.yml, CircleCI publish-docs). It builds the tolaria.md landing and
+# release.yml, deploy-stable-pages.yml). It builds the landing and
 # the VitePress docs, lays the landing over the docs root, then lets
 # assemble-pages-site.sh write the updater manifests (latest.json,
 # latest-canary.json, alpha/, stable/) and the download/release pages LAST so
 # nothing from the landing or docs can shadow them. Finally it verifies the
 # assembled site. Never deploy Pages without going through this script.
+# The site is served from the public releases repo's project Pages
+# (https://<owner>.github.io/<repo>/), so docs are built under that base path.
 set -euo pipefail
 
 usage() {
@@ -22,7 +24,9 @@ landing_dist="site/landing/dist"
 
 if [[ "${PAGES_SKIP_BUILD:-}" != "1" ]]; then
   pnpm --filter @tolaria/landing build:tolaria-md
-  VITEPRESS_BASE="${VITEPRESS_BASE:-/}" pnpm docs:build
+  default_base=/
+  [[ -n "${BODHI_PUBLIC_REPO:-}" ]] && default_base="/${BODHI_PUBLIC_REPO#*/}/"
+  VITEPRESS_BASE="${VITEPRESS_BASE:-$default_base}" pnpm docs:build
 fi
 
 [[ -f "$landing_dist/index.html" ]] || { echo "Landing build missing: $landing_dist/index.html" >&2; exit 1; }

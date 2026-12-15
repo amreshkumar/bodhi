@@ -15,9 +15,9 @@ The mobile app for iOS is currently in beta via TestFlight.
 
 Use the latest stable release unless you are intentionally testing pre-release builds:
 
-- <a href="https://amreshkumar.github.io/bodhi/download/" target="_self">Download the latest stable build</a>
-- [Browse all GitHub releases](https://github.com/amreshkumar/bodhi/releases)
-- <a href="https://amreshkumar.github.io/bodhi/releases/" target="_self">Read the release notes</a>
+- <a href="https://amreshkumar.github.io/bodhi-releases/download/" target="_self">Download the latest stable build</a>
+- [Browse all GitHub releases](https://github.com/amreshkumar/bodhi-releases/releases)
+- <a href="https://amreshkumar.github.io/bodhi-releases/releases/" target="_self">Read the release notes</a>
 
 ## Homebrew
 

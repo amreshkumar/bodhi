@@ -1330,7 +1330,7 @@ push to main
       → publish alpha/latest.json
       → refresh latest.json + latest-canary.json as compatibility aliases to alpha
       → preserve stable/latest.json
-      → commit the generated site to `gh-pages` for GitHub's managed Pages deployment
+      → push the generated site to the public releases repo's `gh-pages` branch
 ```
 
 Stable promotions trigger the `stable-release` workflow in `.circleci/config.yml`:
@@ -1353,17 +1353,17 @@ push vYYYY-MM-DD or stable-vYYYY.M.D tag
       → upload NSIS installer, optional MSI artifacts, and signed Windows updater bundles
   → release job:
       → generate stable-latest.json with macOS Apple Silicon, macOS Intel, Linux, and Windows updater URLs plus platform-specific manual download URLs
-      → publish GitHub release Bodhi YYYY.M.D
+      → publish GitHub release Bodhi YYYY.M.D in the public releases repo
   → publish-stable-docs job:
       → build the site with scripts/build-pages-site.sh: tolaria.md landing at /, VitePress docs, then the release pages and updater manifests, then verify-pages-site.sh
       → build static HTML release history page at /releases/
       → publish stable/latest.json
       → publish stable/download/ and download/ as permanent download pages that keep the browser page visible while the platform installer starts, default Linux visitors to AppImage, require an explicit Windows installer click with managed-device guidance, and expose RPM as a manual Linux option when the stable release includes one
       → preserve alpha/latest.json
-      → commit the generated site to `gh-pages` for GitHub's managed Pages deployment
+      → push the generated site to the public releases repo's `gh-pages` branch
 ```
 
-GitHub Pages is served from GitHub Actions deployments (`deploy-docs.yml` on docs/landing pushes, the `pages` job of `release.yml` after each Alpha, and `deploy-stable-pages.yml` after each successful Release (Stable)). The stable deploy runs on `main` through `workflow_run` because the `github-pages` environment only accepts `main`; it deploys directly with `actions/deploy-pages` and then `scripts/verify-live-update-manifest.sh` polls the live `https://amreshkumar.github.io/bodhi/stable/latest.json` with a cache-buster until it matches the release's `stable-latest.json`, failing the run otherwise (TOL-304: deploy-docs runs dispatched with `GITHUB_TOKEN` reported success while the previous site stayed live). Every Pages publisher, including the CircleCI jobs above, builds through `scripts/build-pages-site.sh`, which lays the landing over the docs and runs `assemble-pages-site.sh` last so the updater manifests always win; `scripts/verify-pages-site.test.sh` fails if a publisher bypasses it.
+Bodhi's source repo is private, so GitHub releases, their downloads and the Pages site live in a separate public repo, `bodhi-releases` (repo variable `BODHI_PUBLIC_REPO` overrides it). Release tags stay in the source repo because `release-version.mjs` and the release notes read them. The site is published by `deploy-docs.yml` on docs/landing pushes, the `pages` job of `release.yml` after each Alpha, and `deploy-stable-pages.yml` after each successful Release (Stable). Each one builds through `scripts/build-pages-site.sh`, which lays the landing over the docs (built under the `/bodhi-releases/` base path) and runs `assemble-pages-site.sh` last so the updater manifests always win, then pushes the result to the public repo's `gh-pages` branch with `scripts/publish-pages-site.sh` using the `BODHI_RELEASES_TOKEN` secret. The stable deploy then runs `scripts/verify-live-update-manifest.sh`, which polls the live `https://amreshkumar.github.io/bodhi-releases/stable/latest.json` with a cache-buster until it matches the release's `stable-latest.json`, failing the run otherwise (Pages deploys have reported success while the previous site stayed live). `scripts/verify-pages-site.test.sh` fails if a publisher bypasses either script or deploys the source repo's own Pages.
 
 Linux AppImage release jobs pin Tauri CLI 2.12.1 or newer so packaging uses the updated stock linuxdeploy and GTK plugins. `scripts/appimage-launcher-tools.mjs` owns the explicit host-library boundary: the CircleCI release job and the reusable GitHub Actions artifact workflow (`.github/workflows/release-build-artifacts.yml`) both export its linuxdeploy exclusion list for systemd/udev, D-Bus, Wayland, epoxy, and nghttp2 as `LINUXDEPLOY_EXCLUDED_LIBRARIES`, then run `validate-appimage-libraries`, which extracts every sealed AppImage and fails if any excluded family is present. The stricter `validate-appimages` command additionally requires the symlink-safe AppRun and fcitx payload that only the experimental output-plugin shim produces, so it is not a release gate for stock packaging. GTK and GLib remain bundled as one coherent application stack for older distributions. The experimental output-plugin shim remains available for local investigation, but release packaging does not pre-seed it because that path previously exited before sealing the AppImage. See [ADR-0184](./adr/0184-host-compatible-appimage-library-boundary.md).
 
