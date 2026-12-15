@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Abrir el Tablero de productos",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Contribuir con código",
-  "feedback.contributeCode.description": "Las PR pequeñas y específicas son bienvenidas. ¡Revisa primero el tablero para que desarrolles lo correcto!",
+  "feedback.contributeCode.description": "Las PR pequeñas y específicas son bienvenidas.",
   "feedback.contributeCode.cta": "PR abiertas",
   "feedback.contributeCode.linkLabel": "Solicitudes de extracción de GitHub",
   "feedback.contributingGuide.cta": "Abrir Guía",

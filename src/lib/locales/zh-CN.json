@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "打开产品看板",
   "feedback.featureRequests.linkLabel": "产品看板",
   "feedback.contributeCode.title": "贡献代码",
-  "feedback.contributeCode.description": "欢迎小而聚焦的 PR。请先查看看板，确保你构建的是正确的东西！",
+  "feedback.contributeCode.description": "欢迎小而聚焦的 PR。",
   "feedback.contributeCode.cta": "未完成的PR",
   "feedback.contributeCode.linkLabel": "GitHub Pull Requests",
   "feedback.contributingGuide.cta": "打开指南",

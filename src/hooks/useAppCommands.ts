@@ -42,7 +42,6 @@ interface AppCommandsConfig {
   onSave: () => void
   onOpenSettings: () => void
   onOpenFeedback?: () => void
-  onOpenDiscord?: () => void
   onOpenWorkspacePicker?: () => void
   onSyncNow?: () => void
   onDeleteNote: (path: string) => void
@@ -326,7 +325,6 @@ function createMenuEventHandlers(
     ...createMenuEventVaultHandlers(config, viewChanges),
     ...createMenuEventState(config),
     onOpenFeedback: config.onOpenFeedback,
-    onOpenDiscord: config.onOpenDiscord,
     onOpenWorkspacePicker: config.onOpenWorkspacePicker,
     onSyncNow: config.onSyncNow,
   }

@@ -22,11 +22,6 @@
       "route": { "kind": "handler", "handler": "onOpenFeedback" },
       "menuOwned": true
     },
-    "appDiscord": {
-      "id": "app-discord",
-      "route": { "kind": "handler", "handler": "onOpenDiscord" },
-      "menuOwned": true
-    },
     "fileNewNote": {
       "id": "file-new-note",
       "route": { "kind": "handler", "handler": "onCreateNote" },
@@ -591,8 +586,7 @@
     { "kind": "separator" },
     { "kind": "command", "command": "appSettings", "label": "Settings..." },
     { "kind": "separator" },
-    { "kind": "command", "command": "appContribute", "label": "Contribute…" },
-    { "kind": "command", "command": "appDiscord", "label": "Join Discord" }
+    { "kind": "command", "command": "appContribute", "label": "Contribute…" }
   ],
   "menuStateGroups": {
     "noteDependent": [

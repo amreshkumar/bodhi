@@ -10,46 +10,6 @@ interface ContributionAction {
 const CONTRIBUTION_ACTIONS: ContributionAction[] = [
 	{
 		activation: "Enter",
-		label: "Check out Refactoring",
-		url: "https://refactoring.fm/?utm_source=tolaria&utm_medium=app&utm_campaign=refactoring",
-	},
-	{
-		activation: "Enter",
-		label: "Open Codacy",
-		url: "https://codacy.com/tolaria?utm_source=tolaria&utm_medium=app&utm_campaign=refactoring",
-	},
-	{
-		activation: "Space",
-		label: "Open CodeScene",
-		url: "https://codescene.com/?utm_source=tolaria&utm_medium=app&utm_campaign=refactoring",
-	},
-	{
-		activation: "Enter",
-		label: "Open CircleCI",
-		url: "https://circleci.com/?utm_source=tolaria&utm_medium=app&utm_campaign=refactoring",
-	},
-	{
-		activation: "Space",
-		label: "Open Unblocked",
-		url: "https://getunblocked.com/?utm_source=tolaria&utm_medium=app&utm_campaign=refactoring",
-	},
-	{
-		activation: "Enter",
-		label: "how I develop Bodhi",
-		url: "https://refactoring.fm/p/introducing-the-tolaria-alliance",
-	},
-	{
-		activation: "Enter",
-		label: "Open Product Board",
-		url: "https://tolaria.canny.io/",
-	},
-	{
-		activation: "Space",
-		label: "Join Discord",
-		url: "https://discord.gg/tRBC2u428B",
-	},
-	{
-		activation: "Enter",
 		label: "Open PRs",
 		url: "https://github.com/amreshkumar/bodhi/pulls",
 	},
@@ -122,7 +82,7 @@ test.describe("Contribute modal", () => {
 			page.getByRole("heading", { name: "Contribute to Bodhi" }),
 		).toBeVisible();
 		await expect(
-			page.getByRole("button", { name: "Check out Refactoring" }),
+			page.getByRole("button", { name: "Open PRs" }),
 		).toBeFocused();
 
 		for (const [index, action] of CONTRIBUTION_ACTIONS.entries()) {

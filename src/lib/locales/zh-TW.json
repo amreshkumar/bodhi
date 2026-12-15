@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "開啟產品看板",
   "feedback.featureRequests.linkLabel": "產品看板",
   "feedback.contributeCode.title": "貢獻程式碼",
-  "feedback.contributeCode.description": "歡迎提交小型、重點明確的 PR。請先查看看板，以便建立正確的內容！",
+  "feedback.contributeCode.description": "歡迎提交小型、重點明確的 PR。",
   "feedback.contributeCode.cta": "未完成的 PR",
   "feedback.contributeCode.linkLabel": "GitHub 提取請求",
   "feedback.contributingGuide.cta": "開啟指南",
