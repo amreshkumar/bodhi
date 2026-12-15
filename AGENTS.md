@@ -46,6 +46,31 @@ Coverage is a release gate, not a vanity metric:
 
 CodeScene runs in CI and in the pre-push hook only when `CODESCENE_PAT` and `CODESCENE_PROJECT_ID` are set; Bodhi doesn't have a CodeScene project yet. Codacy's `pnpm codacy:gate` still runs in CI.
 
+### Proof in the pull request
+
+Every PR shows evidence for what it claims:
+
+- UI change: before/after screenshots, or a short clip for interactions.
+- Editor or serialization change: before/after `.md` round-trip files plus the regression test.
+- Bug fix: the regression test failing before the fix and passing after.
+- CI or infra change: a link to the green run.
+
+**Risky areas** also need a review of the diff by a fresh-context agent (a new session with no shared history) before merge, and you fix what it finds. Risky areas are note save/serialization, sync/Git, the updater, and release/CI workflows.
+
+### Keeping main green
+
+- Merge only when every CI job on the PR is green, with none pending.
+- **Broken code never stays on main.** If something merged turns out wrong (broken build, failing tests, a check showing the code wrong) and you can't fix it in one follow-up PR, `git revert` it first, then fix. Releases ship everything on main.
+- **Can't reproduce it? Ship the fix anyway.** If a state or flow can't be recreated in your setup, still ship your best fix with a regression test once everything you can run is green, and list exactly what you couldn't verify under "Not tested" in the PR. A reported bug is never "no change needed" just because it didn't reproduce.
+
+### Code health
+
+Leave every file you touch healthier than you found it (Boy Scout rule): smaller functions, less nesting, no new duplication. Don't add `// eslint-disable`, `#[allow(...)]`, `as any` or similar bypasses without Amresh's approval. When CodeScene or Codacy is available, a touched file's score must not drop and new code must add zero findings.
+
+### Product analytics
+
+Meaningful new features emit a PostHog event so you can see whether people find and use them. Skip it when there is no meaningful user action or the event would be noise, and say why in the PR. Use clear, stable event names, never send personal data or note content, and include only safe metadata. Name the events in the PR description.
+
 ### UI verification
 
 User-visible work is checked in the running app (`pnpm tauri dev`, or a Linux build under Xvfb with a throwaway copy of `demo-vault-v2/`). Write a Playwright test in `tests/smoke/` when a change touches vault open, note create/save/delete, search, wikilink navigation, git, or conflict resolution. Put screenshots in the PR for UI changes.
@@ -56,6 +81,15 @@ Every incident or revert adds a regression test. If it's a pattern, also add one
 
 - Desktop color tokens feed the mobile app (ADR 0213): after editing `src/index.css` or `src/styles/*.css`, regenerate `apps/mobile/src/ui/theme/desktopThemes.generated.json` (`node apps/mobile/scripts/generate-desktop-themes.ts`) and run `pnpm mobile:test`, or mobile-ota-quality turns main red.
 - Web Playwright in WebKit (also the iPhone/iPad projects): the offline service worker can stall every later load of a page (a cancelled worker-served body; a navigation just as the new worker takes over, sharing.spec.ts). A spec that is not about offline read and hits such a stall blocks the worker (`serviceWorkers: "block"`, as sync-pill, sharing and remote-note-editing do) instead of retrying.
+
+### Mobile (`apps/mobile`)
+
+The general coding, localization, analytics and testing rules apply. Read the mobile sections of `docs/ARCHITECTURE.md` and `docs/ABSTRACTIONS.md`; ADRs 0247, 0263 and 0272 cover OTA delivery and channel selection.
+
+- Reuse `apps/mobile/src/components/ui` native primitives and `apps/mobile/src/ui` wrappers, not desktop DOM controls. Keep phone/tablet behavior on the shared controller/repository boundary.
+- Run `pnpm mobile:lint`, `pnpm mobile:typecheck` and `pnpm mobile:test` as well as the normal check suite.
+- Verify native behavior separately on iPhone, iPad and Android; a browser check is not native acceptance.
+- QA only in disposable vaults and simulators. Native, configuration or dependency changes that alter the runtime need a new signed binary, not an OTA update.
 
 ### ADRs & docs
 
@@ -105,6 +139,20 @@ Use shadcn/ui components for user-facing interactive elements instead of raw HTM
 ---
 
 ## 3. Reference
+
+### Release notes
+
+Release notes live in `release-notes/<tag>.md` and are published to GitHub Releases and the Pages site.
+
+- Start every note with this frontmatter, so the notes stay organized when the repo is opened as a vault:
+  ```markdown
+  ---
+  type: Note
+  _organized: true
+  ---
+  ```
+- Then write for end users, not developers, under `## New Features`, `## Improvements` and `## Stability and Fixes`, with **bold** feature names.
+- The Pages build (`scripts/assemble-pages-site.sh`) strips the frontmatter; never show it in user-facing places.
 
 ### macOS / Tauri gotchas
 
