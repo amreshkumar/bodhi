@@ -52,7 +52,7 @@ jobs:
 
       - name: Download the released stable manifest
         env:
-          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.workflow_run.head_branch }}
         run: |
           if [[ ! "$TAG" =~ ^(v20|stable-v)[A-Za-z0-9._-]+$ ]]; then
@@ -64,7 +64,7 @@ jobs:
 
       - name: Build docs and release pages
         env:
-          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/build-pages-site.sh _site
 
       - name: Check the site carries the released stable manifest

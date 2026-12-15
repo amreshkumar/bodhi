@@ -10,7 +10,9 @@ assets on a private repo need sign-in, and Pages on a private repo needs a
 paid plan. Releases, their downloads and the Pages site (docs, release notes,
 updater feed) are published to a separate public repo,
 `<owner>/bodhi-releases`. Release tags stay in this repo, because version
-numbers and release notes are computed from them.
+numbers and release notes are computed from them. Each release also carries
+`bodhi-<tag>-source.tar.gz`, a `git archive` of the released commit, so
+everyone who gets a binary can get its matching source (AGPL).
 
 ## Before turning releases on
 
@@ -37,6 +39,8 @@ numbers and release notes are computed from them.
    access to that repo only and **Contents: read and write**. Add it here as
    the secret `BODHI_RELEASES_TOKEN`. The workflows use it to create releases,
    upload downloads and push the site to the public repo's `gh-pages` branch.
+   Only those steps get this token; builds and manifest downloads use the
+   workflow's own `GITHUB_TOKEN`, which can read the public repo.
 6. **Pages.** After the first publish creates `gh-pages`, set the public
    repo's Pages to deploy from the `gh-pages` branch. The site is served at
    `https://<owner>.github.io/bodhi-releases/`, which is where the app's

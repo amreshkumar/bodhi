@@ -243,6 +243,12 @@ jobs:
             }' > stable-latest.json
           echo "stable-latest.json:"; cat stable-latest.json
 
+      # AGPL: ship the matching source with every binary release.
+      - name: Archive the release source
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: git archive --format=tar.gz --prefix="bodhi-${TAG}/" -o "bodhi-${TAG}-source.tar.gz" HEAD
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
@@ -287,6 +293,7 @@ jobs:
             windows-x86_64-bundles/*/*.zip
             windows-x86_64-bundles/*/*.zip.sig
             stable-latest.json
+            bodhi-*-source.tar.gz
 
 
   # Phase 4 (GitHub Pages) runs in deploy-stable-pages.yml once this workflow

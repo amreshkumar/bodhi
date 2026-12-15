@@ -62,7 +62,7 @@ jobs:
 
       - name: Build docs and download pages
         env:
-          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bash scripts/build-pages-site.sh site/.vitepress/dist
 
