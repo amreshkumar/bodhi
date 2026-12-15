@@ -15,6 +15,8 @@ Bodhi is a desktop app for managing Markdown knowledge bases (Tauri + React + Ru
 
 - Check `docs/adr/` before structural choices, and `docs/ARCHITECTURE.md` and `docs/ABSTRACTIONS.md` for structure.
 - For UI work, study the existing components and design tokens first and reuse them.
+- For product and UI work, follow the shared skills in `.agents/skills/`: research comparables when the design is undecided, attach visual evidence, and review the work against the request. Claude Code finds the same skills through `.claude/skills/` links.
+- Read `REVIEW.md` before opening a PR and check the diff against its triggers.
 
 ### TDD (mandatory)
 
@@ -103,6 +105,8 @@ After any Tauri command, new component/hook, data model change, or new integrati
 
 Releases and the Pages site are off until the repo variable `BODHI_RELEASES` is `true`. See `docs/RELEASING-BODHI.md` for the secrets they need.
 
+Every workflow or job that publishes GitHub Pages (`deploy-docs.yml`, `release.yml`, `deploy-stable-pages.yml`) must build the site with `bash scripts/build-pages-site.sh <dir> [alpha-tag]`. That shared script puts the landing at `/` with the docs, release pages and updater manifests (`latest.json`, `latest-canary.json`, `alpha/`, `stable/`), then verifies them. Never call `assemble-pages-site.sh` directly or hand-roll a Pages artifact; `scripts/verify-pages-site.test.sh` enforces this.
+
 ## 2. Product Rules
 
 ### Demo vault hygiene (`demo-vault/`, `demo-vault-v2/`)
@@ -152,7 +156,7 @@ Release notes live in `release-notes/<tag>.md` and are published to GitHub Relea
   ---
   ```
 - Then write for end users, not developers, under `## New Features`, `## Improvements` and `## Stability and Fixes`, with **bold** feature names.
-- The Pages build (`scripts/assemble-pages-site.sh`) strips the frontmatter; never show it in user-facing places.
+- The Pages build (`scripts/build-pages-site.sh`) strips the frontmatter; never show it in user-facing places.
 
 ### macOS / Tauri gotchas
 

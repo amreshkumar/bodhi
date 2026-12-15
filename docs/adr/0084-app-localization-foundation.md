@@ -8,11 +8,11 @@ date: 2026-04-26
 
 ## Context
 
-Bodhi was effectively English-only. Users requested a general i18n foundation and Chinese-language support. We need a path that lets the UI adopt additional locales without pushing UI-language preferences into vault files or making every partially translated string a runtime failure.
+Tolaria was effectively English-only. Users requested a general i18n foundation and Chinese-language support. We need a path that lets the UI adopt additional locales without pushing UI-language preferences into vault files or making every partially translated string a runtime failure.
 
 ## Decision
 
-Bodhi owns a dependency-free frontend localization layer in `src/lib/i18n.ts`.
+Tolaria owns a dependency-free frontend localization layer in `src/lib/i18n.ts`.
 
 - English is the canonical fallback locale.
 - Simplified Chinese (`zh-Hans`) is the first additional locale.
@@ -23,7 +23,7 @@ Bodhi owns a dependency-free frontend localization layer in `src/lib/i18n.ts`.
 
 ## Alternatives considered
 
-- **Add an i18n dependency now**: useful long term, but unnecessary for the first locale and would add framework surface before we know Bodhi's locale workflow.
+- **Add an i18n dependency now**: useful long term, but unnecessary for the first locale and would add framework surface before we know Tolaria's locale workflow.
 - **Store language in the vault**: rejected because UI language is an installation preference, not content structure.
 - **Translate ad hoc strings inline**: rejected because it would make fallback behavior inconsistent and future locales expensive.
 

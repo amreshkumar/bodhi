@@ -1,14 +1,14 @@
 ---
 type: ADR
 id: "0185"
-title: "Bodhi Web target and VaultBackend seam"
+title: "Tolaria Web target and VaultBackend seam"
 status: active
 date: 2026-10-12
 ---
 
 ## Context
 
-Bodhi Web is the route to phones and tablets: the desktop React/BlockNote shell served as a web app against a remote that hosts the vault (plan of 8 Oct 2026, decisions of 10 and 12 Oct 2026). The AGPL web client, protocol, markdown/Yjs serialisation and file/sync server live in this repository under `apps/` and `packages/`; `src/` stays where it is and remains the shared shell.
+Tolaria Web is the route to phones and tablets: the desktop React/BlockNote shell served as a web app against a remote that hosts the vault (plan of 8 Oct 2026, decisions of 10 and 12 Oct 2026). The AGPL web client, protocol, markdown/Yjs serialisation and file/sync server live in this repository under `apps/` and `packages/`; `src/` stays where it is and remains the shared shell.
 
 The shell talks to the native side through about 160 scattered `isTauri() ? invoke(...) : mockInvoke(...)` branches (116 registered commands, 129 `isTauri()` call sites). There is no storage seam, so a remote backend has nowhere to plug in. Real-time collaboration on Yjs is in scope from the first web beta, which rules out a seam that models saving as whole-file last-write-wins.
 
@@ -16,7 +16,7 @@ The desktop release must not be affected: every push to `main` builds a desktop 
 
 ## Decision
 
-**Add Bodhi Web as a separate, additive build target under `apps/web` that reuses `src/` unchanged, and introduce `VaultBackend` as the single storage seam, with a file path that carries base revisions and a separate collaborative document channel.**
+**Add Tolaria Web as a separate, additive build target under `apps/web` that reuses `src/` unchanged, and introduce `VaultBackend` as the single storage seam, with a file path that carries base revisions and a separate collaborative document channel.**
 
 - `apps/web/vite.config.ts` builds the repo-root `index.html` and `src/` into `apps/web/dist` (`pnpm build:web`, `pnpm preview:web`). `pnpm build`, `dist/` and the Tauri bundle keep using the root `vite.config.ts`. `apps/web/playwright.config.ts` checks the bundle in Chromium, WebKit and iPhone/iPad emulation (`pnpm playwright:web`).
 - `src/lib/vaultBackend/` defines `VaultBackend`:

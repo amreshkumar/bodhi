@@ -8,7 +8,7 @@ Supersedes: ADR 0194's manual-only sync policy; ADR 0196's unconditional post-Gi
 
 The physical iPad review found Git undiscoverable and requested both automatic
 sync and user-authored manual commits. Installation preferences must not modify
-vault files. Native controls must retain Bodhi's desktop language and work
+vault files. Native controls must retain Tolaria's desktop language and work
 without depending on browser CSS.
 
 ## Decision

@@ -9,7 +9,7 @@ Platform: desktop
 
 ## Context
 
-Bodhi Desktop's colors grew one value at a time. Light mode used Notion-like warm grays for surfaces but a cool slate (`#718096`) for the gray accent; dark mode had its own hand-picked hex values; tinted fills were invented with `color-mix(… 10%, transparent)` or Tailwind opacity modifiers (`bg-primary/10`, `text-muted-foreground/40`). Chip labels reused the icon color on its own tint, so yellow, orange and the default status chip fell below 4.5:1, and dark mode drew dark text on a pale blue primary button. TOL-406 asks for one coherent system: a warm gray, a 50–950 scale per hue, readable chips and white text on primary and destructive buttons, in light and dark. Luca approved a warm tint, Tailwind-style naming and a full system; blue stays the brand primary.
+Tolaria Desktop's colors grew one value at a time. Light mode used Notion-like warm grays for surfaces but a cool slate (`#718096`) for the gray accent; dark mode had its own hand-picked hex values; tinted fills were invented with `color-mix(… 10%, transparent)` or Tailwind opacity modifiers (`bg-primary/10`, `text-muted-foreground/40`). Chip labels reused the icon color on its own tint, so yellow, orange and the default status chip fell below 4.5:1, and dark mode drew dark text on a pale blue primary button. TOL-406 asks for one coherent system: a warm gray, a 50–950 scale per hue, readable chips and white text on primary and destructive buttons, in light and dark. Luca approved a warm tint, Tailwind-style naming and a full system; blue stays the brand primary.
 
 ## Decision
 

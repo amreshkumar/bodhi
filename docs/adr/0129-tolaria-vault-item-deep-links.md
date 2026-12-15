@@ -1,25 +1,25 @@
 ---
 type: ADR
 id: "0129"
-title: "Bodhi vault item deep links"
+title: "Tolaria vault item deep links"
 status: active
 date: 2026-05-27
 ---
 
-# ADR-0129: Bodhi vault item deep links
+# ADR-0129: Tolaria vault item deep links
 
 ## Context
 
-Users need durable links they can paste into calendars, task managers, chats, and other apps to return to a Bodhi vault item. The link needs to identify a registered vault, preserve the file extension so non-Markdown files can be opened, and fail clearly when the vault or item is unavailable. Links must not create or import files implicitly.
+Users need durable links they can paste into calendars, task managers, chats, and other apps to return to a Tolaria vault item. The link needs to identify a registered vault, preserve the file extension so non-Markdown files can be opened, and fail clearly when the vault or item is unavailable. Links must not create or import files implicitly.
 
 Mounted workspaces make vault naming non-trivial. A readable slug is useful, but two vaults can share a label, alias, or folder name. URL parsing also cannot rely only on the browser URL implementation because dot-segment normalization can hide path traversal attempts before validation runs.
 
 ## Decision
 
-Bodhi deep links use this shape:
+Tolaria deep links use this shape:
 
 ```text
-bodhi://<vault-slug>/<relative-path-with-extension>
+tolaria://<vault-slug>/<relative-path-with-extension>
 ```
 
 The vault slug is generated from the registered workspace alias, then label, then path basename. When two vaults would share the same base slug, generated links append a stable short hash derived from the normalized vault path. A handwritten ambiguous base slug is rejected instead of picking an arbitrary vault.

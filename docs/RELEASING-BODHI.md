@@ -9,7 +9,7 @@ or every push to `main` will start a release that fails.
 
 1. **Updater signing key.** Run `pnpm tauri signer generate -w ~/.tauri/bodhi.key`
    on your own machine. Put the public key in `plugins.updater.pubkey` in
-   `src-tauri/tauri.conf.json` (it still holds upstream Bodhi's key), and add
+   `src-tauri/tauri.conf.json` (it still holds the upstream project's key), and add
    the private key and its password as the secrets `TAURI_SIGNING_PRIVATE_KEY`
    and `TAURI_KEY_PASSWORD`.
 2. **Telemetry.** The build checks for `VITE_SENTRY_DSN`, `SENTRY_DSN`,

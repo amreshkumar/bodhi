@@ -12,10 +12,10 @@ Desktop PDF export previously relied on the operating system print dialog's defa
 
 ## Decision
 
-The renderer asks for A4 or US Letter before export and applies a temporary `@page` size rule while preserving the 18 mm CSS print margin. On Linux, Bodhi creates the WebKitGTK print operation with matching GTK paper settings before opening the existing system dialog. On macOS and Windows, Bodhi keeps the existing system print call and supplies the same temporary page rule; native behavior on those platforms still needs verification.
+The renderer asks for A4 or US Letter before export and applies a temporary `@page` size rule while preserving the 18 mm CSS print margin. On Linux, Tolaria creates the WebKitGTK print operation with matching GTK paper settings before opening the existing system dialog. On macOS and Windows, Tolaria keeps the existing system print call and supplies the same temporary page rule; native behavior on those platforms still needs verification.
 
 ## Consequences
 
-- The Linux print dialog starts with the paper size chosen in Bodhi, and Save to File produces a PDF with the selected media dimensions.
+- The Linux print dialog starts with the paper size chosen in Tolaria, and Save to File produces a PDF with the selected media dimensions.
 - The native Linux print operation is configured through the GTK and WebKitGTK versions already used by Tauri.
 - The paper size choice is per export; it is not saved as a user preference.

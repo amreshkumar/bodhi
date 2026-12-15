@@ -1128,9 +1128,8 @@ Mobile attachment import stays behind the same boundary. `mobileAttachmentImport
 
 `apps/mobile/src/ui/mobileParityInventory.ts` is the executable mobile surface map,
 with desktop source references, parity contracts and assertions. Its coverage test
-guards unmapped visible implementation files. Work and outstanding acceptance live
-in the [Bodhi Mobile Linear project](https://linear.app/refactoringhq/project/tolaria-mobile-e4f418a855d6),
-not a parallel repository checklist. See [mobile development](GETTING-STARTED.md#react-native-mobile-development)
+guards unmapped visible implementation files. Track outstanding work in GitHub
+issues and pull requests, not a parallel repository checklist. See [mobile development](GETTING-STARTED.md#react-native-mobile-development)
 for setup and native QA. Browser screenshots are a fast parity check, never a
 substitute for native interaction, layout and persistence checks.
 
@@ -2156,7 +2155,7 @@ No indexing step required — search runs directly against the filesystem.
 ### Vault Switching
 
 `useVaultSwitcher` hook manages multiple vaults:
-- Persists vault list to `$XDG_CONFIG_HOME/com.tolaria.app/vaults.json`, defaulting to `$HOME/.config/com.tolaria.app/vaults.json` on Unix platforms. App config namespace policy is declared once in `mcp-server/app-config-policy.json` and consumed by both the Rust app helper and Node MCP server. The native helper probes the file target before use: when the XDG target is not writable by the current account, it writes to the platform config root and moves that root to the front of its read order so an older, unwritable XDG file cannot shadow the saved value.
+- Persists vault list to `$XDG_CONFIG_HOME/com.amreshkumar.bodhi/vaults.json`, defaulting to `$HOME/.config/com.amreshkumar.bodhi/vaults.json` on Unix platforms. App config namespace policy is declared once in `mcp-server/app-config-policy.json` and consumed by both the Rust app helper and Node MCP server. The native helper probes the file target before use: when the XDG target is not writable by the current account, it writes to the platform config root and moves that root to the front of its read order so an older, unwritable XDG file cannot shadow the saved value.
 - Switching closes all tabs and resets sidebar
 - Supports adding, removing, hiding/restoring vaults
 - MCP `attach_vault` and `clone_vault` write through the same registry, preserve the current active vault, update the calling MCP service immediately, and notify running renderers to reload mounted-workspace metadata. Attach never initializes Git; clone stages into a temporary sibling before atomic publication and delegates authentication to system Git.
@@ -2239,7 +2238,7 @@ Bodhi delegates remote auth to the user's system git setup:
 
 ## Settings
 
-App-level settings persist at `$XDG_CONFIG_HOME/com.tolaria.app/settings.json`, defaulting to `$HOME/.config/com.tolaria.app/settings.json` on Unix platforms. The native app falls back to the platform config directory when the current account cannot write the XDG target and then reads that writable location first. `settings.json` and `vaults.json` otherwise share the namespace and root policy in `mcp-server/app-config-policy.json`; see ADR-0145 and ADR-0177. The `hidden_defaults` field is reserved for hidden default-vault paths in `vaults.json`, not sidebar items in `settings.json`; settings loading removes that misplaced field without discarding other unknown settings.
+App-level settings persist at `$XDG_CONFIG_HOME/com.amreshkumar.bodhi/settings.json`, defaulting to `$HOME/.config/com.amreshkumar.bodhi/settings.json` on Unix platforms. The native app falls back to the platform config directory when the current account cannot write the XDG target and then reads that writable location first. `settings.json` and `vaults.json` otherwise share the namespace and root policy in `mcp-server/app-config-policy.json`; see ADR-0145 and ADR-0177. The `hidden_defaults` field is reserved for hidden default-vault paths in `vaults.json`, not sidebar items in `settings.json`; settings loading removes that misplaced field without discarding other unknown settings.
 
 ```typescript
 interface AiWorkspaceConversationSetting {

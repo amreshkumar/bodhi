@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-The mobile UI foundation is moving from static parity into real note actions. Desktop Bodhi already lets users copy a `tolaria://<vault-slug>/<relative-note-path>` URL for the active vault item, and the mobile More Actions sheet exposes the same command label.
+The mobile UI foundation is moving from static parity into real note actions. Desktop Tolaria already lets users copy a `tolaria://<vault-slug>/<relative-note-path>` URL for the active vault item, and the mobile More Actions sheet exposes the same command label.
 
 React Native does not provide a supported core clipboard API, and browser clipboard behavior is not a faithful proxy for the Expo app on iPad. The mobile app must stay compatible with Expo SDK 54 and Expo Go during this preview phase.
 
@@ -16,7 +16,7 @@ Use `expo-clipboard` as the SDK-54-compatible native clipboard adapter for mobil
 
 The mobile app keeps URL construction and clipboard access outside visual components:
 
-- `mobileDeepLinks.ts` builds desktop-shaped Bodhi URLs from `MobileWorkspaceSnapshot.source` and the selected note path.
+- `mobileDeepLinks.ts` builds desktop-shaped Tolaria URLs from `MobileWorkspaceSnapshot.source` and the selected note path.
 - `mobileClipboard.ts` writes through Expo Clipboard and records deterministic QA evidence for automated tests.
 - `useTabletWorkspaceController` owns the action callback that the More Actions sheet receives.
 

@@ -8,7 +8,7 @@ date: 2026-08-19
 
 ## Context
 
-ADR-0145 made the XDG config directory Bodhi's preferred Unix location and retained the platform config directory as a read fallback. That assumes the current desktop account can write the preferred target. A prior administrator launch, restore, or package action can leave `$HOME/.config` or a Bodhi config file owned by another account. In that state the app can still read settings, but every save fails. The first-launch telemetry dialog then appears inert because dismissing it depends on persisting the choice.
+ADR-0145 made the XDG config directory Tolaria's preferred Unix location and retained the platform config directory as a read fallback. That assumes the current desktop account can write the preferred target. A prior administrator launch, restore, or package action can leave `$HOME/.config` or a Tolaria config file owned by another account. In that state the app can still read settings, but every save fails. The first-launch telemetry dialog then appears inert because dismissing it depends on persisting the choice.
 
 Running the app as an administrator bypasses the filesystem ownership problem, but is not an acceptable operating requirement. It also does not repair the normal account's durable settings path.
 
@@ -31,13 +31,13 @@ This decision extends ADR-0145. It does not migrate, delete, change ownership, o
 
 - **Probe the preferred target and fall back to the platform config root** (chosen): preserves XDG for normal installations while recovering automatically from ownership or permission damage.
 - **Always switch macOS to Application Support**: follows the native convention but can strand newer XDG-backed settings and breaks the explicit portability decision in ADR-0145.
-- **Change ownership or permissions automatically**: mutates user filesystem security policy and may require elevation, so Bodhi must not do this silently.
+- **Change ownership or permissions automatically**: mutates user filesystem security policy and may require elevation, so Tolaria must not do this silently.
 - **Only show the backend error**: makes the failure understandable but leaves a normal user unable to finish onboarding when a writable per-user platform root is available.
 
 ## Consequences
 
-- A normal macOS account can complete first launch even when its Bodhi XDG target was created by an administrator.
+- A normal macOS account can complete first launch even when its Tolaria XDG target was created by an administrator.
 - Existing writable XDG installations keep the same paths and behavior.
-- A stale unwritable file may remain on disk; Bodhi intentionally does not alter its ownership or permissions.
+- A stale unwritable file may remain on disk; Tolaria intentionally does not alter its ownership or permissions.
 - The consent dialog no longer looks frozen when all candidate config locations fail.
 - Config consumers continue to use `src-tauri/src/app_config.rs`; they must not duplicate path or permission fallback logic.

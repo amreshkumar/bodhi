@@ -128,7 +128,7 @@ gtag('config', 'G-0NJ6E1GH9D');`,
     footer: {
       message: "Free and open source. Local-first, Git-first, and Markdown-based.",
       copyright:
-        "Bodhi is AGPL-3.0-or-later. The Bodhi name and logo remain covered by the project trademark policy.",
+        "Bodhi is AGPL-3.0-or-later. It is based on Tolaria, whose name and logo are covered by Tolaria's trademark policy.",
     },
   },
 });

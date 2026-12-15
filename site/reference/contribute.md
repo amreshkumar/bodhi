@@ -1,31 +1,10 @@
 # Contribute
 
-Bodhi is free and open source, and any kind of help is useful. Pick the path that matches what you want to do.
-
-## Newsletter
-
-[Refactoring](https://refactoring.fm/) is Luca's newsletter and community for engineers building better teams and software with AI. Subscribing is the best way to support Bodhi.
-
-## Sponsors
-
-Bodhi is supported by a panel of tools Luca uses every day to keep the project healthy, tested, and ready for AI-assisted development:
-
-- [Codacy](https://codacy.com/tolaria?utm_source=tolaria&utm_medium=website&utm_campaign=refactoring)
-- [CodeScene](https://codescene.com/?utm_source=tolaria&utm_medium=website&utm_campaign=refactoring)
-- [CircleCI](https://circleci.com/?utm_source=tolaria&utm_medium=website&utm_campaign=refactoring)
-- [Unblocked](https://getunblocked.com/?utm_source=tolaria&utm_medium=website&utm_campaign=refactoring)
-
-## Feature Requests
-
-Use the [product board](https://tolaria.canny.io/) for feature ideas. Search first, upvote existing ideas, and create a new post when the request is genuinely new.
-
-## Community
-
-Join the [Bodhi Discord server](https://discord.gg/tRBC2u428B) for questions, conversations, show and tell, tips, and development updates.
+Bodhi is free and open source, and help is welcome.
 
 ## Contribute Code
 
-Small, focused pull requests are welcome. Check the product board first so you build the right thing, then open a PR on [GitHub](https://github.com/amreshkumar/bodhi/pulls). The [contributing guide](https://github.com/amreshkumar/bodhi/blob/main/CONTRIBUTING.md) explains the local workflow.
+Small, focused pull requests are welcome. Open a PR on [GitHub](https://github.com/amreshkumar/bodhi/pulls). The [contributing guide](https://github.com/amreshkumar/bodhi/blob/main/CONTRIBUTING.md) explains the local workflow.
 
 ## Report A Bug
 

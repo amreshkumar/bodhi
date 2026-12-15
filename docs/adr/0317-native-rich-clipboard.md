@@ -24,4 +24,4 @@ The rich editor must copy selected note text and attachment images so other apps
 
 The desktop app gains a small clipboard dependency and a registered Tauri command that accepts only the HTML and plain-text payloads prepared by the editor. Rich copy is a native desktop action; mobile keeps its explicit unsupported command. Clipboard writes are asynchronous from the editor event and use the user-triggered Copy operation. The native backend requires real paste QA on Linux and separate owner QA on macOS and Windows.
 
-Re-evaluate if the dependency no longer supports all desktop targets, if clipboard format interoperability regresses, or if Bodhi replaces the desktop shell.
+Re-evaluate if the dependency no longer supports all desktop targets, if clipboard format interoperability regresses, or if Tolaria replaces the desktop shell.

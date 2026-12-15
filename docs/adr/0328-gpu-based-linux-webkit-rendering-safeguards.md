@@ -8,11 +8,11 @@ date: 2026-12-07
 
 ## Context
 
-ADR 0141 applies Linux WebKit rendering safeguards according to whether Bodhi starts as a native Wayland application or as a sealed AppImage. The safeguards avoid known startup failures, but disabling WebKit's accelerated renderer can make large windows lag. TOL-511 showed that an AMD Radeon system renders responsively with WebKit's defaults, so the safeguards should also account for the detected GPU vendor.
+ADR 0141 applies Linux WebKit rendering safeguards according to whether Tolaria starts as a native Wayland application or as a sealed AppImage. The safeguards avoid known startup failures, but disabling WebKit's accelerated renderer can make large windows lag. TOL-511 showed that an AMD Radeon system renders responsively with WebKit's defaults, so the safeguards should also account for the detected GPU vendor.
 
 ## Decision
 
-Bodhi uses WebKit's accelerated renderer by default when it detects an AMD or Intel GPU. For other or undetected GPU vendors, native Wayland launches set `WEBKIT_DISABLE_DMABUF_RENDERER=1` by default, while AppImage launches set both `WEBKIT_DISABLE_DMABUF_RENDERER=1` and `WEBKIT_DISABLE_COMPOSITING_MODE=1` by default. Setting `TOLARIA_WEBKIT_SAFE_RENDERING=1` restores the applicable launch-type safeguards on AMD and Intel systems. User-provided WebKit environment values take priority over Bodhi's defaults, per variable.
+Tolaria uses WebKit's accelerated renderer by default when it detects an AMD or Intel GPU. For other or undetected GPU vendors, native Wayland launches set `WEBKIT_DISABLE_DMABUF_RENDERER=1` by default, while AppImage launches set both `WEBKIT_DISABLE_DMABUF_RENDERER=1` and `WEBKIT_DISABLE_COMPOSITING_MODE=1` by default. Setting `TOLARIA_WEBKIT_SAFE_RENDERING=1` restores the applicable launch-type safeguards on AMD and Intel systems. User-provided WebKit environment values take priority over Tolaria's defaults, per variable.
 
 ## Alternatives considered
 
