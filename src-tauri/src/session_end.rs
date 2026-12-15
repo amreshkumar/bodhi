@@ -4,7 +4,7 @@
 //! Tauri's exit request, then keeps pumping window messages: the next one
 //! panics with "cannot move state from Destroyed" (TOL-371). tao 0.37 fixes
 //! this by exiting the process right after `LoopDestroyed`; Tauri 2 still ships
-//! tao 0.35, so Tolaria does the same here.
+//! tao 0.35, so Bodhi does the same here.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Manager, RunEvent};

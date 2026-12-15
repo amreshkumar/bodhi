@@ -22,7 +22,7 @@ function ChineseImeComposer({
 			value={value}
 			onChange={setValue}
 			onSend={onSend}
-			placeholder="Ask Tolaria"
+			placeholder="Ask Bodhi"
 		/>
 	);
 }

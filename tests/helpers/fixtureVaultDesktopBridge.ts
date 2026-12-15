@@ -3,7 +3,7 @@ export function installFixtureVaultDesktopBridgeInBrowser(): void {
 		window.__laputaTest?.dispatchBrowserMenuCommand ??
 		(() => {
 			throw new Error(
-				"Tolaria test bridge is missing dispatchBrowserMenuCommand",
+				"Bodhi test bridge is missing dispatchBrowserMenuCommand",
 			);
 		});
 

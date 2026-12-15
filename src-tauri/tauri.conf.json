@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Tolaria",
+  "productName": "Bodhi",
   "version": "0.1.0",
   "identifier": "com.amreshkumar.bodhi",
   "build": {
@@ -14,7 +14,7 @@
     "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "Tolaria",
+        "title": "Bodhi",
         "width": 1400,
         "height": 900,
         "minWidth": 480,
@@ -80,7 +80,7 @@
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["tolaria"]
+        "schemes": ["bodhi"]
       }
     },
     "updater": {

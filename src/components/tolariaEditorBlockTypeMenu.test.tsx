@@ -133,7 +133,7 @@ function createEditor() {
   }
 }
 
-describe('Tolaria block type menu interactions', () => {
+describe('Bodhi block type menu interactions', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     document.body.innerHTML = ''

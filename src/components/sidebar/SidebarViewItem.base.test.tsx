@@ -68,7 +68,7 @@ describe('SidebarViewItem with Obsidian .base Views', () => {
     expect(handlers.onUpdateViewDefinition).not.toHaveBeenCalled()
   })
 
-  it('shows a warning on a View whose filter Tolaria cannot evaluate', () => {
+  it('shows a warning on a View whose filter Bodhi cannot evaluate', () => {
     renderView(brokenBase)
 
     const warning = screen.getByTestId('view-warning')

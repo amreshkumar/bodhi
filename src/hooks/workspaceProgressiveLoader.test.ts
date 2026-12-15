@@ -39,7 +39,7 @@ describe('progressive workspace loads', () => {
     expect(await runProgressiveLoads()).toEqual(['/vault', '/other'])
   })
 
-  it('does not list the active vault a second time on a Tolaria remote (TOL-206)', async () => {
+  it('does not list the active vault a second time on a Bodhi remote (TOL-206)', async () => {
     remoteGlobals.TOLARIA_REMOTE_URL = 'https://tolaria.example'
     remoteGlobals.TOLARIA_REMOTE_TOKEN = 'token-not-a-secret'
 

@@ -1,9 +1,8 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { NoteListMultiSelectionCommands } from '../../components/note-list/multiSelectionCommands'
-import { CONTRIBUTION_ANALYTICS_EVENT, TOLARIA_DISCORD_INVITE_URL, TOLARIA_DOCS_URL } from '../../constants/feedback'
+import { TOLARIA_DOCS_URL } from '../../constants/feedback'
 import { areAiFeaturesEnabled } from '../../lib/aiFeatures'
 import type { AiTarget } from '../../lib/aiTargets'
-import { trackEvent } from '../../lib/telemetry'
 import type { VaultEntry } from '../../types'
 import { aiWorkspaceWindowContextForPath } from '../../utils/appOrchestration'
 import { INBOX_SELECTION } from '../../utils/organizationWorkflow'
@@ -58,11 +57,7 @@ function useMainAppFeedback() {
   const openDocs = useCallback(() => {
     void openExternalUrl(TOLARIA_DOCS_URL)
   }, [])
-  const openDiscord = useCallback((surface: 'sidebar' | 'native_menu') => {
-    trackEvent(CONTRIBUTION_ANALYTICS_EVENT, { action: 'discord', surface })
-    void openExternalUrl(TOLARIA_DISCORD_INVITE_URL)
-  }, [])
-  return { showFeedback, openFeedback, closeFeedback, openDocs, openDiscord }
+  return { showFeedback, openFeedback, closeFeedback, openDocs }
 }
 
 export function useMainAppStartup(ctx: MainAppShell, { getNotes }: MainAppLateNotes) {

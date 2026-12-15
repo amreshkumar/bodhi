@@ -1,4 +1,4 @@
-import { ArrowsClockwise, DiscordLogo, GearSix, MagnifyingGlass, Megaphone, NotePencil, type Icon } from '@phosphor-icons/react'
+import { ArrowsClockwise, GearSix, MagnifyingGlass, Megaphone, NotePencil, type Icon } from '@phosphor-icons/react'
 import { useEffect, useState, type MouseEventHandler } from 'react'
 import { ActionTooltip } from '@/components/ui/action-tooltip'
 import { Button } from '@/components/ui/button'
@@ -173,11 +173,10 @@ function SidebarSyncMenu(props: SidebarSyncMenuProps) {
   )
 }
 
-export function SidebarUtilities({ sync, onOpenSettings, onContribute, onDiscord }: {
+export function SidebarUtilities({ sync, onOpenSettings, onContribute }: {
   sync: SidebarSyncMenuProps
   onOpenSettings: () => void
   onContribute: () => void
-  onDiscord: () => void
 }) {
   const { locale } = sync
   return (
@@ -190,8 +189,6 @@ export function SidebarUtilities({ sync, onOpenSettings, onContribute, onDiscord
           rememberFeedbackDialogOpener(event.currentTarget)
           onContribute()
         }} testId="sidebar-contribute" />
-      <SidebarIconButton floating icon={DiscordLogo} label={translate(locale, 'feedback.community.title')}
-        onClick={onDiscord} testId="sidebar-discord" />
     </div>
   )
 }

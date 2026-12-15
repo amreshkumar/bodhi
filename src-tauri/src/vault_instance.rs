@@ -113,7 +113,7 @@ pub fn open_vault_in_new_window(
     }
 
     let executable = tauri::process::current_binary(&tauri::Env::default())
-        .map_err(|error| format!("Failed to locate Tolaria executable: {error}"))?;
+        .map_err(|error| format!("Failed to locate Bodhi executable: {error}"))?;
     let plan = launch_plan(
         &executable,
         &resolved_vault,
@@ -176,7 +176,7 @@ mod tests {
     #[test]
     fn packaged_macos_launches_through_launch_services_as_a_new_instance() {
         let plan = launch_plan(
-            Path::new("/Applications/Tolaria.app/Contents/MacOS/Tolaria"),
+            Path::new("/Applications/Bodhi.app/Contents/MacOS/Bodhi"),
             Path::new("/Users/luca/Work Vault"),
             Some("green"),
             "macos",
@@ -187,7 +187,7 @@ mod tests {
             plan.args,
             [
                 "-n",
-                "/Applications/Tolaria.app",
+                "/Applications/Bodhi.app",
                 "--args",
                 VAULT_INSTANCE_FLAG,
                 "/Users/luca/Work Vault",

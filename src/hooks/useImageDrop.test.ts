@@ -82,7 +82,7 @@ function createDragEvent(type: string, files: File[], opts?: { relatedTarget?: E
 }
 
 describe('uploadImageFile', () => {
-  it('stores the image on the Tolaria remote and returns its attachment path (TOL-204)', async () => {
+  it('stores the image on the Bodhi remote and returns its attachment path (TOL-204)', async () => {
     const target = window as { TOLARIA_REMOTE_URL?: string; TOLARIA_REMOTE_TOKEN?: string }
     target.TOLARIA_REMOTE_URL = 'https://vault.example'
     target.TOLARIA_REMOTE_TOKEN = 'token-for-tests'

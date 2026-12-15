@@ -12,7 +12,7 @@ import {
 } from './offlineCachePolicy'
 
 /**
- * The Tolaria web service worker (TOL-198), written against a minimal scope interface so it
+ * The Bodhi web service worker (TOL-198), written against a minimal scope interface so it
  * runs unchanged in the browser and in unit tests. Hand-written on purpose: no Workbox.
  *
  * - Shell: navigations are network-first with the cached shell as the offline fallback;

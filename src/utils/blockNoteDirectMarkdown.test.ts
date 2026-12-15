@@ -61,7 +61,7 @@ describe("BlockNote direct Markdown serialization", () => {
 		expect(blocksToMarkdownDirect(blocks).markdown).toBe(markdown);
 	});
 
-	it("serializes common Tolaria BlockNote blocks without the HTML exporter", () => {
+	it("serializes common Bodhi BlockNote blocks without the HTML exporter", () => {
 		const blocks = [
 			{
 				type: "paragraph",

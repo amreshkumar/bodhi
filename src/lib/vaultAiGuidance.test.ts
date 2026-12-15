@@ -91,7 +91,7 @@ describe('vaultAiGuidance helpers', () => {
 
     expect(vaultAiGuidanceNeedsRestore(restoreable)).toBe(true)
     expect(getVaultAiGuidanceSummary(restoreable)).toBe(
-      'Tolaria guidance missing or broken',
+      'Bodhi guidance missing or broken',
     )
     expect(vaultAiGuidanceUsesCustomFiles(custom)).toBe(true)
     expect(getVaultAiGuidanceSummary(custom)).toBe('Using custom AGENTS.md')
@@ -104,7 +104,7 @@ describe('vaultAiGuidance helpers', () => {
     })
     expect(vaultAiGuidanceNeedsRestore(missingClaudeShim)).toBe(false)
     expect(getVaultAiGuidanceSummary(missingClaudeShim)).toBe(
-      'Tolaria guidance ready',
+      'Bodhi guidance ready',
     )
     for (const agentsState of ['missing', 'broken'] as const) {
       const status = normalizeVaultAiGuidanceStatus({
@@ -116,7 +116,7 @@ describe('vaultAiGuidance helpers', () => {
 
       expect(vaultAiGuidanceNeedsRestore(status)).toBe(true)
       expect(getVaultAiGuidanceSummary(status)).toBe(
-        'Tolaria guidance missing or broken',
+        'Bodhi guidance missing or broken',
       )
     }
   })

@@ -13,7 +13,7 @@ import type { TranslationKey } from './i18n'
 
 export type AiModelProviderKind = 'open_ai' | 'anthropic' | 'open_ai_compatible' | 'ollama' | 'lm_studio' | 'open_router' | 'gemini'
 export type AiTargetKind = 'agent' | 'api_model'
-/** `account`: Tolaria Web, where the hosted front keeps the key on the user's account (ADR 0316). */
+/** `account`: Bodhi Web, where the hosted front keeps the key on the user's account (ADR 0316). */
 export type AiModelApiKeyStorage = 'none' | 'env' | 'local_file' | 'account'
 
 export interface AiModelCapabilities {

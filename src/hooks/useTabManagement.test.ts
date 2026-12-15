@@ -460,7 +460,7 @@ describe('useTabManagement (single-note model)', () => {
       const { result } = renderHook(() => useTabManagement())
       await selectNote(result, {
         path: '/team/tolaria-app.md',
-        title: 'Tolaria',
+        title: 'Bodhi',
         workspace: {
           id: 'team',
           label: 'Team',

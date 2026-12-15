@@ -39,12 +39,12 @@ describe('TableOfContentsPanel', () => {
 
   it('does not duplicate the note title when the first markdown H1 matches it', () => {
     const toc = buildTableOfContentsFromMarkdown(
-      'Introducing Tolaria',
-      '# Introducing Tolaria\n\n## Tolaria + Refactoring\n\n## Principles',
+      'Introducing Bodhi',
+      '# Introducing Bodhi\n\n## Bodhi + Refactoring\n\n## Principles',
     )
 
-    expect(toc.title).toBe('Introducing Tolaria')
-    expect(toc.children.map((item) => item.title)).toEqual(['Tolaria + Refactoring', 'Principles'])
+    expect(toc.title).toBe('Introducing Bodhi')
+    expect(toc.children.map((item) => item.title)).toEqual(['Bodhi + Refactoring', 'Principles'])
   })
 
   it('ignores heading-like frontmatter until an exact closing delimiter', () => {
@@ -105,21 +105,21 @@ describe('TableOfContentsPanel', () => {
       <TableOfContentsPanel
         editor={{
           document: [
-            { id: 'title-block', type: 'heading', props: { level: 1 }, content: [{ type: 'text', text: 'Introducing Tolaria' }] },
-            { id: 'section-block', type: 'heading', props: { level: 2 }, content: [{ type: 'text', text: 'Tolaria + Refactoring' }] },
+            { id: 'title-block', type: 'heading', props: { level: 1 }, content: [{ type: 'text', text: 'Introducing Bodhi' }] },
+            { id: 'section-block', type: 'heading', props: { level: 2 }, content: [{ type: 'text', text: 'Bodhi + Refactoring' }] },
           ],
           setTextCursorPosition,
         }}
-        entry={{ ...entry, title: 'Introducing Tolaria' } as VaultEntry}
-        sourceContent={'# Introducing Tolaria\n\n## Tolaria + Refactoring'}
+        entry={{ ...entry, title: 'Introducing Bodhi' } as VaultEntry}
+        sourceContent={'# Introducing Bodhi\n\n## Bodhi + Refactoring'}
         onClose={vi.fn()}
       />,
     )
 
-    fireEvent.click(await screen.findByRole('button', { name: /Introducing Tolaria/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Introducing Bodhi/ }))
     expect(setTextCursorPosition).toHaveBeenCalledWith('title-block', 'start')
 
-    fireEvent.click(await screen.findByRole('button', { name: /Tolaria \+ Refactoring/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Bodhi \+ Refactoring/ }))
     expect(setTextCursorPosition).toHaveBeenCalledWith('section-block', 'start')
   })
 

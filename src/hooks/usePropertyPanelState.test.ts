@@ -227,10 +227,10 @@ describe('usePropertyPanelState', () => {
     ])
 
     act(() => {
-      result.current.handleSaveList('Projects', ['Tolaria'])
+      result.current.handleSaveList('Projects', ['Bodhi'])
     })
 
-    expect(onUpdateProperty).toHaveBeenCalledWith('Projects', ['Tolaria'])
+    expect(onUpdateProperty).toHaveBeenCalledWith('Projects', ['Bodhi'])
   })
 
   it('saves scalar and list properties through the correct handlers', () => {

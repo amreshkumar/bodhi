@@ -6,17 +6,9 @@ import {
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
-	CIRCLECI_HOME_URL,
-	CODACY_HOME_URL,
-	CODESCENE_HOME_URL,
-	REFACTORING_HOME_URL,
-	TOLARIA_DEVELOPMENT_ARTICLE_URL,
-	TOLARIA_DISCORD_INVITE_URL,
 	TOLARIA_GITHUB_CONTRIBUTING_URL,
 	TOLARIA_GITHUB_ISSUES_URL,
 	TOLARIA_GITHUB_PULL_REQUESTS_URL,
-	TOLARIA_PRODUCT_BOARD_URL,
-	UNBLOCKED_HOME_URL,
 } from "../constants/feedback";
 import {
 	APP_COMMAND_EVENT_NAME,
@@ -49,46 +41,6 @@ function render(ui: Parameters<typeof rtlRender>[0]) {
 }
 
 const CONTRIBUTION_BUTTON_ACTIONS = [
-	{
-		buttonLabel: "Check out Refactoring",
-		action: "newsletter_refactoring",
-		url: REFACTORING_HOME_URL,
-	},
-	{
-		buttonLabel: "Open Codacy",
-		action: "sponsor_codacy",
-		url: CODACY_HOME_URL,
-	},
-	{
-		buttonLabel: "Open CodeScene",
-		action: "sponsor_codescene",
-		url: CODESCENE_HOME_URL,
-	},
-	{
-		buttonLabel: "Open CircleCI",
-		action: "sponsor_circleci",
-		url: CIRCLECI_HOME_URL,
-	},
-	{
-		buttonLabel: "Open Unblocked",
-		action: "sponsor_unblocked",
-		url: UNBLOCKED_HOME_URL,
-	},
-	{
-		buttonLabel: "how I develop Tolaria",
-		action: "sponsors_development_article",
-		url: TOLARIA_DEVELOPMENT_ARTICLE_URL,
-	},
-	{
-		buttonLabel: "Open Product Board",
-		action: "feature_requests",
-		url: TOLARIA_PRODUCT_BOARD_URL,
-	},
-	{
-		buttonLabel: "Join Discord",
-		action: "discord",
-		url: TOLARIA_DISCORD_INVITE_URL,
-	},
 	{
 		buttonLabel: "Open PRs",
 		action: "pull_requests",
@@ -126,27 +78,19 @@ function expectContributionActionsTracked() {
 }
 
 const CONTRIBUTION_PATH_TEXTS = [
-	"Contribute to Tolaria",
+	"Contribute to Bodhi",
 	"Pick the path that fits what you want to do! Any type of help is appreciated",
-	"Join Refactoring",
-	"Sponsors",
-	"Feature requests",
-	"Join the Tolaria Discord",
 	"Contribute code",
 	"Report a bug",
-	/Refactoring is my newsletter and community/i,
-	/Tolaria is supported by a panel of tools/i,
-	"Search on the board first, upvote existing ideas, and create new posts when genuinely new!",
-	"Chat with the team and other users, get help, and try alpha and mobile builds.",
-	"Small, focused PRs are welcome. Check the board first so you build the right things!",
+	"Small, focused PRs are welcome.",
 	"Explain how to reproduce, what you expected, vs what happened. Attach the diagnostics please!",
 ];
 
-const SPONSOR_BUTTON_NAMES = [
-	"Open Codacy",
-	"Open CodeScene",
-	"Open CircleCI",
-	"Open Unblocked",
+const REMOVED_UPSTREAM_TEXTS = [
+	"Join Refactoring",
+	"Sponsors",
+	"Feature requests",
+	"Join the Bodhi Discord",
 ];
 
 function renderOpenFeedbackDialog() {
@@ -190,20 +134,14 @@ describe("FeedbackDialog", () => {
 		).not.toBeInTheDocument();
 	});
 
-	it("lists the sponsor tools with their descriptions", async () => {
+	it("does not offer upstream community, newsletter or sponsor links", () => {
 		renderOpenFeedbackDialog();
-		expect(
-			screen.getByRole("button", { name: "how I develop Tolaria" }),
-		).toBeInTheDocument();
-		for (const name of SPONSOR_BUTTON_NAMES) {
-			expect(screen.getByRole("button", { name })).toBeInTheDocument();
+		for (const text of REMOVED_UPSTREAM_TEXTS) {
+			expect(screen.queryByText(text)).not.toBeInTheDocument();
 		}
-		fireEvent.focus(screen.getByRole("button", { name: "Open Codacy" }));
 		expect(
-			await screen.findAllByText(
-				"I use Codacy to ensure code security and quality",
-			),
-		).not.toHaveLength(0);
+			screen.queryByRole("button", { name: "Join Discord" }),
+		).not.toBeInTheDocument();
 	});
 
 	it("localizes the contribution dialog", () => {
@@ -217,16 +155,13 @@ describe("FeedbackDialog", () => {
 			/>,
 		);
 
-		expect(screen.getByText("参与 Tolaria 贡献")).toBeInTheDocument();
-		expect(screen.getByText("功能请求")).toBeInTheDocument();
-		expect(
-			screen.getByRole("button", { name: "打开产品看板" }),
-		).toBeInTheDocument();
+		expect(screen.getByText("参与 Bodhi 贡献")).toBeInTheDocument();
+		expect(screen.getByText("报告 Bug")).toBeInTheDocument();
 		expect(
 			screen.getByRole("button", { name: "复制诊断" }),
 		).toBeInTheDocument();
-		expect(screen.queryByText("Contribute to Tolaria")).not.toBeInTheDocument();
-		expect(screen.queryByText("Feature requests")).not.toBeInTheDocument();
+		expect(screen.queryByText("Contribute to Bodhi")).not.toBeInTheDocument();
+		expect(screen.queryByText("Report a bug")).not.toBeInTheDocument();
 	});
 
 	it("focuses the primary CTA when opened", async () => {
@@ -238,7 +173,7 @@ describe("FeedbackDialog", () => {
 				releaseChannel={null}
 			/>,
 		);
-		const cta = screen.getByRole("button", { name: "Check out Refactoring" });
+		const cta = screen.getByRole("button", { name: "Open PRs" });
 		await waitFor(() => expect(cta).toHaveFocus());
 	});
 
@@ -289,7 +224,7 @@ describe("FeedbackDialog", () => {
 		});
 		await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1));
 		expect(writeText.mock.calls[0]?.[0]).toContain(
-			"Tolaria sanitized diagnostics",
+			"Bodhi sanitized diagnostics",
 		);
 		expect(writeText.mock.calls[0]?.[0]).toContain("Build: b281");
 		expect(writeText.mock.calls[0]?.[0]).toContain("Release channel: alpha");
@@ -307,12 +242,12 @@ describe("FeedbackDialog", () => {
 				releaseChannel={null}
 			/>,
 		);
-		fireEvent.click(screen.getByRole("button", { name: "Open Product Board" }));
+		fireEvent.click(screen.getByRole("button", { name: "Open Issues" }));
 
 		expect(
-			await screen.findByText(/couldn’t open Product Board automatically/i),
+			await screen.findByText(/couldn’t open GitHub Issues automatically/i),
 		).toBeInTheDocument();
-		expect(screen.getByText(TOLARIA_PRODUCT_BOARD_URL)).toBeInTheDocument();
+		expect(screen.getByText(TOLARIA_GITHUB_ISSUES_URL)).toBeInTheDocument();
 	});
 
 	it("closes with Escape and the top-right Close control", () => {

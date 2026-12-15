@@ -313,13 +313,13 @@ fn validate_git_init_target(vault_path: &str) -> Result<(), String> {
         return Err(format!(
             "Choose a dedicated vault folder before initializing Git. '{}' looks like a broad personal folder; create or select a subfolder such as '{}' instead.",
             path.display(),
-            path.join("Tolaria").display()
+            path.join("Bodhi").display()
         ));
     }
 
     if crate::git::is_inside_work_tree(path) && !crate::git::has_direct_git_metadata(path) {
         return Err(
-            "This vault is already inside a Git work tree. Tolaria will use the parent repository instead of creating an embedded repository."
+            "This vault is already inside a Git work tree. Bodhi will use the parent repository instead of creating an embedded repository."
                 .to_string(),
         );
     }

@@ -174,7 +174,7 @@ test("tldraw whiteboard fences render as embedded canvases and remain Markdown-d
 	expect(rawAfterRichMode).not.toContain("@@TOLARIA_TLDRAW");
 });
 
-test("embedded tldraw whiteboards follow Tolaria theme changes", async ({
+test("embedded tldraw whiteboards follow Bodhi theme changes", async ({
 	page,
 }) => {
 	await openNote(page, "Whiteboard Embed");

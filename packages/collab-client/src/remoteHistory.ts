@@ -15,7 +15,7 @@ import {
 } from "./remoteHttp.ts";
 
 /**
- * A note's checkpoints on the Tolaria remote (protocol 1.11, TOL-421): list them, read one,
+ * A note's checkpoints on the Bodhi remote (protocol 1.11, TOL-421): list them, read one,
  * and restore one, which the server stores as a new checkpoint. Checkpoint ids are opaque.
  */
 export interface RemoteNoteHistory {

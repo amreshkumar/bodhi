@@ -61,7 +61,7 @@ describe('mockInvoke latency', () => {
     expect(await settlesWithoutTimers()).toBe(false)
   })
 
-  it('answers at once on a Tolaria remote, so startup is not held back (TOL-206)', async () => {
+  it('answers at once on a Bodhi remote, so startup is not held back (TOL-206)', async () => {
     remoteGlobals.TOLARIA_REMOTE_URL = 'https://tolaria.example'
     remoteGlobals.TOLARIA_REMOTE_TOKEN = 'token-not-a-secret'
 

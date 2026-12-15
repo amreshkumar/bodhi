@@ -1,20 +1,11 @@
-import { DiscordLogo } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
-import { ActionTooltip } from "@/components/ui/action-tooltip";
-import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import {
-	CONTRIBUTION_ANALYTICS_EVENT,
-	TOLARIA_DISCORD_INVITE_URL,
-} from "../constants/feedback";
 import type { McpStatus } from "../hooks/useMcpStatus";
 import { useTouchInput } from "../hooks/useTouchInput";
-import { type AppLocale, translate } from "../lib/i18n";
-import { trackEvent } from "../lib/telemetry";
+import type { AppLocale } from "../lib/i18n";
 import type { ThemeMode } from "../lib/themeMode";
 import type { GitRemoteStatus, SyncStatus } from "../types";
 import type { GitRepositoryOption } from "../utils/gitRepositories";
-import { openExternalUrl } from "../utils/url";
 import { SharingStatusButton } from "./sharing/SharingStatusButton";
 import { statusBarFooterLayout } from "./status-bar/footerLayout";
 import {
@@ -164,34 +155,6 @@ function StatusBarPrimaryFromFooter(options: StatusBarFooterProps) {
 	);
 }
 
-function StatusBarDiscordButton({ locale }: { locale: AppLocale }) {
-	return (
-		<ActionTooltip
-			copy={{ label: translate(locale, "feedback.community.title") }}
-			side="top"
-			align="end"
-		>
-			<Button
-				type="button"
-				variant="ghost"
-				size="icon-xs"
-				className="text-muted-foreground hover:bg-[var(--hover)] hover:text-foreground"
-				onClick={() => {
-					trackEvent(CONTRIBUTION_ANALYTICS_EVENT, {
-						action: "discord",
-						surface: "status_bar",
-					});
-					void openExternalUrl(TOLARIA_DISCORD_INVITE_URL);
-				}}
-				aria-label={translate(locale, "feedback.community.title")}
-				data-testid="status-discord"
-			>
-				<DiscordLogo size={14} weight="regular" />
-			</Button>
-		</ActionTooltip>
-	);
-}
-
 function StatusBarSecondaryFromFooter(options: StatusBarFooterProps) {
 	const {
 		noteCount,
@@ -231,7 +194,6 @@ function StatusBarSecondaryFromFooter(options: StatusBarFooterProps) {
 				stacked={stacked}
 				compact={compact}
 			/>
-			<StatusBarDiscordButton locale={locale} />
 		</div>
 	);
 }

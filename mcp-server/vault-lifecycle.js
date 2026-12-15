@@ -67,7 +67,7 @@ async function readRegistry(configPath) {
     }
   } catch (error) {
     if (error.code === 'ENOENT') return { vaults: [], active_vault: null, hidden_defaults: [] }
-    throw new Error(`Could not read Tolaria vault registry: ${error.message}`)
+    throw new Error(`Could not read Bodhi vault registry: ${error.message}`)
   }
 }
 

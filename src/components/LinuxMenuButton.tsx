@@ -35,7 +35,7 @@ function menuSections(locale: AppLocale): ReadonlyArray<MenuSection> {
   const t = createTranslator(locale)
   return [
     {
-      label: 'Tolaria',
+      label: 'Bodhi',
       items: [{
         kind: 'command',
         commandId: 'app-check-for-updates',

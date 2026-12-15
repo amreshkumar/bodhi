@@ -4,7 +4,7 @@ import { importRemoteImagesToVault, resolveRemoteAttachmentUrl, uploadRemoteImag
 const trackEvent = vi.hoisted(() => vi.fn())
 vi.mock('./telemetry', () => ({ trackEvent }))
 
-// TOL-204: images on a Tolaria remote are files under attachments/, read with the session token.
+// TOL-204: images on a Bodhi remote are files under attachments/, read with the session token.
 
 interface Call {
   method: string
@@ -86,7 +86,7 @@ describe('uploading an image to the remote', () => {
   it('needs a configured remote', async () => {
     configureRemote(false)
     const file = imageFile('a.png', [7])
-    await expect(uploadRemoteImage(file)).rejects.toThrow('No Tolaria remote')
+    await expect(uploadRemoteImage(file)).rejects.toThrow('No Bodhi remote')
   })
 })
 

@@ -1,5 +1,5 @@
 /**
- * Cache naming and request routing for the Tolaria web service worker (TOL-198).
+ * Cache naming and request routing for the Bodhi web service worker (TOL-198).
  *
  * Shell assets live in one versioned cache shared by every visitor of the origin: they are
  * the public static bundle. Vault data (`/v1/entries`, `/v1/files/*`) lives in one cache per

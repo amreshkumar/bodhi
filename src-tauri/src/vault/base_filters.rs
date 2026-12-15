@@ -1,5 +1,5 @@
 //! Converts the `filters` tree of an Obsidian Bases file (`and` / `or` / `not`
-//! groups of expression strings) into Tolaria's saved View filter model.
+//! groups of expression strings) into Bodhi's saved View filter model.
 
 use serde::Serialize;
 
@@ -11,9 +11,9 @@ use super::views::{FilterCondition, FilterGroup, FilterNode, FilterOp};
 pub enum BaseViewWarningKind {
     /// The `.base` file is not valid YAML or not a Bases document.
     InvalidFile,
-    /// A filter Tolaria cannot evaluate; it matches no notes.
+    /// A filter Bodhi cannot evaluate; it matches no notes.
     UnsupportedFilter,
-    /// A formula; Tolaria does not evaluate formulas.
+    /// A formula; Bodhi does not evaluate formulas.
     UnsupportedFormula,
 }
 
@@ -42,7 +42,7 @@ fn is_never_matches(node: &FilterNode) -> bool {
     matches!(node, FilterNode::Group(FilterGroup::Any(nodes)) if nodes.is_empty())
 }
 
-/// Logical negation of a filter node, or `None` when Tolaria has no exact inverse.
+/// Logical negation of a filter node, or `None` when Bodhi has no exact inverse.
 pub(super) fn negate_node(node: FilterNode) -> Option<FilterNode> {
     if is_never_matches(&node) {
         return None;
@@ -95,7 +95,7 @@ fn negate_all(nodes: Vec<FilterNode>) -> Option<Vec<FilterNode>> {
 }
 
 /// Converts one Bases filter (a string or an `and`/`or`/`not` mapping). Parts that
-/// Tolaria cannot evaluate are replaced by [`never_matches`] and reported in `warnings`.
+/// Bodhi cannot evaluate are replaced by [`never_matches`] and reported in `warnings`.
 pub(super) fn convert_base_filter(
     value: &serde_yaml::Value,
     warnings: &mut Vec<BaseViewWarning>,

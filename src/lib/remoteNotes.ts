@@ -5,7 +5,7 @@ import { assertVaultWritable, isWebOffline } from './offline/offlineMode'
 import { keepOfflineNewNote } from './offline/offlineNoteWrites'
 
 /**
- * Note lifecycle on a Tolaria remote (the web build with a server): the vault lives on the
+ * Note lifecycle on a Bodhi remote (the web build with a server): the vault lives on the
  * server, so notes are created, renamed and deleted through its file API, with
  * vault-relative paths. Desktop and the mock browser build never reach this module.
  */

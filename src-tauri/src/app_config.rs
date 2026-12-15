@@ -269,7 +269,9 @@ mod tests {
         let path = preferred_path_in(&config_dir, "settings.json");
         assert_eq!(
             path,
-            config_dir.join("com.tolaria.app").join("settings.json")
+            config_dir
+                .join("com.amreshkumar.bodhi")
+                .join("settings.json")
         );
     }
 
@@ -313,8 +315,8 @@ mod tests {
     #[test]
     fn declared_development_namespace_can_replace_current_namespace() {
         assert_eq!(
-            app_config_policy().current_namespace_for(Some("com.tolaria.app.dev")),
-            "com.tolaria.app.dev"
+            app_config_policy().current_namespace_for(Some("com.amreshkumar.bodhi.dev")),
+            "com.amreshkumar.bodhi.dev"
         );
     }
 
@@ -322,7 +324,7 @@ mod tests {
     fn unknown_requested_namespace_keeps_production_namespace() {
         assert_eq!(
             app_config_policy().current_namespace_for(Some("com.example.other")),
-            "com.tolaria.app"
+            "com.amreshkumar.bodhi"
         );
     }
 

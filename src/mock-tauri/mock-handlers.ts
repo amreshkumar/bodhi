@@ -624,7 +624,7 @@ export const mockHandlers = {
       ],
     },
   ]),
-  get_agent_docs_path: () => '/mock/Tolaria/resources/agent-docs',
+  get_agent_docs_path: () => '/mock/Bodhi/resources/agent-docs',
   get_vault_ai_guidance_status: () => ({ ...mockVaultAiGuidanceStatus }),
   restore_vault_ai_guidance: () => {
     mockVaultAiGuidanceStatus = {
@@ -728,7 +728,7 @@ export const mockHandlers = {
       tolaria: {
         type: 'stdio',
         command: 'node',
-        args: ['/mock/Tolaria/mcp-server/index.js'],
+        args: ['/mock/Bodhi/mcp-server/index.js'],
         env: {
           WS_UI_PORT: '9711',
         },
@@ -740,7 +740,7 @@ export const mockHandlers = {
     mcp: {
       tolaria: {
         type: 'local',
-        command: ['node', '/mock/Tolaria/mcp-server/index.js'],
+        command: ['node', '/mock/Bodhi/mcp-server/index.js'],
         enabled: true,
         environment: {
           WS_UI_PORT: '9711',

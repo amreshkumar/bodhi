@@ -8,7 +8,7 @@ use tauri_plugin_updater::UpdaterExt;
 mod timeout;
 use timeout::timeout_updater_check;
 
-// Bodhi publishes its own update manifests; it must never pull upstream Tolaria builds.
+// Bodhi publishes its own update manifests; it must never pull upstream Bodhi builds.
 const RELEASES_BASE_URL: &str = "https://amreshkumar.github.io/bodhi";
 const POISONED_STABLE_RECOVERY_FLOOR: &str = "2026.8.19";
 const UPDATER_HTTP_TIMEOUT: Duration = Duration::from_secs(120);

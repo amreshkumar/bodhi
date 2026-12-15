@@ -139,7 +139,7 @@ fn copilot_mcp_config_json(input: CopilotMcpConfigInput<'_>) -> Result<String, S
 
 fn format_copilot_error(stderr_output: &str, status: &str) -> String {
     if is_auth_or_setup_error(stderr_output) {
-        return "GitHub Copilot CLI is not ready. Run `copilot login` in your terminal, then run `copilot` from this vault folder and trust it before retrying in Tolaria.".into();
+        return "GitHub Copilot CLI is not ready. Run `copilot login` in your terminal, then run `copilot` from this vault folder and trust it before retrying in Bodhi.".into();
     }
 
     let stderr = stderr_output.trim();
@@ -185,7 +185,7 @@ mod tests {
         AgentStreamRequest {
             message: "Summarize".into(),
             model: None,
-            system_prompt: Some("Use Tolaria conventions".into()),
+            system_prompt: Some("Use Bodhi conventions".into()),
             vault_path,
             vault_paths: vec!["/team-vault".into()],
             permission_mode,

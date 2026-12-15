@@ -4,7 +4,7 @@ import { createVaultBackend, hasRemoteVault, remoteVaultConfig } from '../vaultB
 
 export type { RemoteNoteHistory }
 
-/** Note history lives on the Tolaria remote: null on the desktop and the mock browser build. */
+/** Note history lives on the Bodhi remote: null on the desktop and the mock browser build. */
 export function noteHistoryClient(): RemoteNoteHistory | null {
   const remote = hasRemoteVault() ? remoteVaultConfig() : null
   return remote ? createRemoteHistory(remote) : null

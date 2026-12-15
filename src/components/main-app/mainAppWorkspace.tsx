@@ -66,7 +66,6 @@ function renderSidebarChrome(ctx: MainAppContext, workspaceVaultMenu: WorkspaceV
     <WorkspaceSidebarUtilities
       onOpenSettings={ctx.handleOpenSettings}
       onContribute={ctx.openFeedback}
-      onDiscord={() => ctx.openDiscord('sidebar')}
       sidebarSync={ctx.sidebarSync}
       autoSync={ctx.autoSync}
       repositoryActions={ctx.gitSurfaces}

@@ -29,7 +29,7 @@ describe('index startup script', () => {
   it('does not ship a visible boot diagnostics element by default', () => {
     const html = indexHtml()
 
-    expect(html).not.toContain('Tolaria boot: HTML parsed')
+    expect(html).not.toContain('Bodhi boot: HTML parsed')
     expect(html).not.toContain('<pre id="tolaria-boot-diagnostics"')
   })
 

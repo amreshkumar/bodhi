@@ -162,7 +162,7 @@ window.__laputaTest = {
     }
 
     if (!window.__laputaTest?.dispatchBrowserMenuCommand) {
-      throw new Error('Tolaria test bridge is missing dispatchBrowserMenuCommand')
+      throw new Error('Bodhi test bridge is missing dispatchBrowserMenuCommand')
     }
 
     window.__laputaTest.dispatchBrowserMenuCommand(id)
@@ -226,7 +226,7 @@ function showFatalRenderError(
 ): void {
   const overlay = fatalRenderOverlay()
   overlay.textContent = [
-    'Tolaria render error',
+    'Bodhi render error',
     '',
     errorText(error),
     '',
@@ -275,7 +275,7 @@ function captureRecoverableReactRootError(
 
 function getRequiredRootElement(): HTMLElement {
   const root = document.getElementById('root')
-  if (!root) throw new Error('Tolaria root element is missing')
+  if (!root) throw new Error('Bodhi root element is missing')
   return root
 }
 

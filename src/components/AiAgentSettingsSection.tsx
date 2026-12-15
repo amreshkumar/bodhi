@@ -119,7 +119,7 @@ export function AiAgentSettingsSection(options: AiAgentSettingsSectionProps) {
   )
 }
 
-/** Tolaria Web has one target, the account's model; the desktop picks among agents and models. */
+/** Bodhi Web has one target, the account's model; the desktop picks among agents and models. */
 function AiTargetSettings(options: AiAgentSettingsSectionProps) {
   if (accountAiActive()) return <AccountAiModelSettings t={options.t} />
   return (

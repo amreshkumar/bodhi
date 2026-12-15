@@ -1,4 +1,4 @@
-//! Lowers parsed Bases operands (properties, calls, constants) to Tolaria filter nodes.
+//! Lowers parsed Bases operands (properties, calls, constants) to Bodhi filter nodes.
 
 use super::base_expression::ParseResult;
 use super::base_expression_tokens::CompareOp;
@@ -39,7 +39,7 @@ fn condition(field: String, op: FilterOp, value: Option<serde_yaml::Value>) -> F
     })
 }
 
-/// Maps a Bases property path (`status`, `note.status`, `file.name`) to a Tolaria filter field.
+/// Maps a Bases property path (`status`, `note.status`, `file.name`) to a Bodhi filter field.
 fn property_field(path: &[String]) -> ParseResult<String> {
     match path {
         [name] => Ok(name.clone()),
@@ -118,8 +118,8 @@ fn property_comparison(
     Ok(condition(field, filter_op, Some(literal_value(&literal))))
 }
 
-/// `==`/`!=` compare any constant; `<`/`>` only compare against a date, the way Tolaria's
-/// `before`/`after` operators do. Inclusive and numeric ordering have no Tolaria equivalent.
+/// `==`/`!=` compare any constant; `<`/`>` only compare against a date, the way Bodhi's
+/// `before`/`after` operators do. Inclusive and numeric ordering have no Bodhi equivalent.
 fn comparison_filter_op(op: CompareOp, literal: &Literal) -> ParseResult<FilterOp> {
     let is_date = matches!(literal, Literal::Date(_));
     match op {

@@ -20,7 +20,7 @@ export { contentRevision } from "./contentRevision";
 export * from "./types";
 export { type RemoteVaultConfig, remoteVaultConfig };
 
-/** True in the web build when a Tolaria remote serves the vault. */
+/** True in the web build when a Bodhi remote serves the vault. */
 export function hasRemoteVault(): boolean {
 	return !isTauri() && remoteVaultConfig() !== null;
 }
