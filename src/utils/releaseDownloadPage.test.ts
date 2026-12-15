@@ -186,7 +186,7 @@ describe('buildStableDownloadRedirectPage', () => {
 
     expect(html).toContain('Bodhi Stable Download Unavailable')
     expect(html).toContain('View release history')
-    expect(html).toContain('https://amreshkumar.github.io/bodhi/releases/')
+    expect(html).toContain('https://amreshkumar.github.io/bodhi-releases/releases/')
     expect(html).not.toContain('tolaria.md')
     expect(html).not.toContain('DOWNLOAD_TARGETS')
   })

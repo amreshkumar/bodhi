@@ -60,10 +60,10 @@ for file in latest.json latest-canary.json alpha/latest.json stable/latest.json 
   expect_failure "fails when $file is missing" "$site" "missing $file"
 done
 
-publishers=(.circleci/config.yml)
+publishers=()
 while IFS= read -r workflow; do
   publishers+=("$workflow")
-done < <(grep -lE 'actions/(deploy-pages|upload-pages-artifact)@' .github/workflows/*.yml .github/workflows/*.yaml 2>/dev/null || true)
+done < <(grep -lE 'actions/(deploy-pages|upload-pages-artifact)@|scripts/publish-pages-site\.sh' .github/workflows/*.yml .github/workflows/*.yaml 2>/dev/null || true)
 
 for expected in .github/workflows/deploy-docs.yml .github/workflows/release.yml .github/workflows/deploy-stable-pages.yml; do
   if [[ " ${publishers[*]} " == *" $expected "* ]]; then pass "$expected is a known Pages publisher"; else fail "$expected is a known Pages publisher"; fi
@@ -79,6 +79,23 @@ for publisher in "${publishers[@]}"; do
   fi
 done
 
+# Bodhi's source repo is private: Pages is served from the public releases
+# repo, so every publisher pushes there instead of deploying this repo's Pages.
+for publisher in "${publishers[@]}"; do
+  if grep -q 'bash scripts/publish-pages-site.sh ' "$publisher" \
+    && ! grep -qE 'actions/(deploy-pages|upload-pages-artifact)@' "$publisher"; then
+    pass "$publisher publishes to the public releases repo"
+  else
+    fail "$publisher must publish with scripts/publish-pages-site.sh, not this repo's Pages"
+  fi
+done
+
+if bash scripts/publish-pages-site.test.sh; then
+  pass "publish to the public releases repo"
+else
+  fail "publish to the public releases repo"
+fi
+
 # TOL-304: a Pages deploy from a run dispatched with GITHUB_TOKEN reported
 # success but never went live, so stable releases kept the old updater manifest.
 if grep -q 'gh workflow run deploy-docs' .github/workflows/release-stable.yml; then
@@ -88,7 +105,7 @@ else
 fi
 stable_pages=.github/workflows/deploy-stable-pages.yml
 if grep -q 'workflows: \["Release (Stable)"\]' "$stable_pages" 2>/dev/null \
-  && grep -q 'bash scripts/verify-live-update-manifest.sh "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#\*/}/stable/latest.json"' "$stable_pages"; then
+  && grep -q 'bash scripts/verify-live-update-manifest.sh "https://${BODHI_PUBLIC_REPO%%/\*}.github.io/${BODHI_PUBLIC_REPO#\*/}/stable/latest.json"' "$stable_pages"; then
   pass "stable releases deploy Pages and verify the live stable manifest"
 else
   fail "$stable_pages must deploy after Release (Stable) and verify the live stable/latest.json"

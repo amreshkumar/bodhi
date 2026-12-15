@@ -190,7 +190,7 @@ fn release_channel_endpoints_match_expected_paths() {
             .iter()
             .map(|endpoint| endpoint.as_str())
             .collect::<Vec<_>>(),
-        ["https://amreshkumar.github.io/bodhi/alpha/latest.json"]
+        ["https://amreshkumar.github.io/bodhi-releases/alpha/latest.json"]
     );
     assert_eq!(
         ReleaseChannel::Stable
@@ -199,7 +199,7 @@ fn release_channel_endpoints_match_expected_paths() {
             .iter()
             .map(|endpoint| endpoint.as_str())
             .collect::<Vec<_>>(),
-        ["https://amreshkumar.github.io/bodhi/stable/latest.json"]
+        ["https://amreshkumar.github.io/bodhi-releases/stable/latest.json"]
     );
 }
 

@@ -10,6 +10,10 @@ concurrency:
   group: release-stable-${{ github.ref }}
   cancel-in-progress: true
 
+# Releases and the Pages site live in a public repo; this repo is private.
+env:
+  BODHI_PUBLIC_REPO: ${{ vars.BODHI_PUBLIC_REPO || format('{0}/bodhi-releases', github.repository_owner) }}
+
 jobs:
   # ─────────────────────────────────────────────────────────────
   # Phase 1: Compute the stable version string once
@@ -156,9 +160,9 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           TAG: ${{ needs.version.outputs.tag }}
         run: |
-          REPO="${GITHUB_REPOSITORY}"
+          REPO="${BODHI_PUBLIC_REPO}"
           REPO_NAME="${REPO#*/}"
-          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/"
+          PAGES_URL="https://${REPO%%/*}.github.io/${REPO_NAME}/"
 
           find_required() {
             local patterns=("$@")
@@ -242,6 +246,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
         with:
+          repository: ${{ env.BODHI_PUBLIC_REPO }}
+          token: ${{ secrets.BODHI_RELEASES_TOKEN }}
           tag_name: ${{ needs.version.outputs.tag }}
           name: Bodhi ${{ needs.version.outputs.display_version }}
           body_path: release_notes.md

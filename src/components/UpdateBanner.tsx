@@ -11,7 +11,7 @@ import { type AppLocale, translate } from "../lib/i18n";
 import { openExternalUrl } from "../utils/url";
 import { Button } from "./ui/button";
 
-const RELEASE_NOTES_URL = "https://amreshkumar.github.io/bodhi/releases/";
+const RELEASE_NOTES_URL = "https://amreshkumar.github.io/bodhi-releases/releases/";
 
 interface UpdateBannerProps {
 	status: UpdateStatus;

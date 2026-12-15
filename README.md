@@ -77,7 +77,7 @@ pnpm tauri dev
 
 ## Releases
 
-Bodhi doesn't publish builds yet. [docs/RELEASING-BODHI.md](docs/RELEASING-BODHI.md) explains what's needed to turn releases on.
+Bodhi doesn't publish builds yet. When it does, downloads, release notes and docs will be at [amreshkumar.github.io/bodhi-releases](https://amreshkumar.github.io/bodhi-releases/), served from the public [bodhi-releases](https://github.com/amreshkumar/bodhi-releases) repo, since this repo is private. [docs/RELEASING-BODHI.md](docs/RELEASING-BODHI.md) explains what's needed to turn releases on.
 
 ## Security
 

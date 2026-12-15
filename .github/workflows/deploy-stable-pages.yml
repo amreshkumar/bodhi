@@ -2,10 +2,10 @@ name: Deploy stable pages
 
 # Publishes the Bodhi Pages site (docs, release pages and updater manifests) after each
 # stable release and proves the live stable/latest.json carries the new
-# version. It runs on main because the github-pages environment only accepts
-# main, and it deploys directly instead of dispatching deploy-docs.yml with
-# GITHUB_TOKEN: those deployments reported success while the previous site
-# stayed live (TOL-304). The final step fails the run if that happens again.
+# version. The site is pushed to the public releases repo's gh-pages branch
+# (this repo is private), and the final step fails the run if the live
+# manifest doesn't change: Pages deploys have reported success while the
+# previous site stayed live.
 on:
   workflow_run:
     workflows: ["Release (Stable)"]
@@ -13,8 +13,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+# Releases and the Pages site live in a public repo; this repo is private.
+env:
+  BODHI_PUBLIC_REPO: ${{ vars.BODHI_PUBLIC_REPO || format('{0}/bodhi-releases', github.repository_owner) }}
 
 jobs:
   deploy:
@@ -23,9 +25,6 @@ jobs:
     # BODHI_RELEASES=true once they exist (see docs/RELEASING-BODHI.md).
     if: vars.BODHI_RELEASES == 'true' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     concurrency:
       group: github-pages
       cancel-in-progress: false
@@ -48,27 +47,24 @@ jobs:
         with:
           bun-version: latest
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Download the released stable manifest
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
           TAG: ${{ github.event.workflow_run.head_branch }}
         run: |
           if [[ ! "$TAG" =~ ^(v20|stable-v)[A-Za-z0-9._-]+$ ]]; then
             echo "::error::Release (Stable) ran for an unexpected ref: $TAG" >&2
             exit 1
           fi
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+          gh release download "$TAG" --repo "$BODHI_PUBLIC_REPO" \
             --pattern stable-latest.json --output "$RUNNER_TEMP/stable-latest.json"
 
       - name: Build docs and release pages
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
         run: bash scripts/build-pages-site.sh _site
 
       - name: Check the site carries the released stable manifest
@@ -78,16 +74,12 @@ jobs:
             exit 1
           fi
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: ./_site
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to the public releases repo's Pages
+        env:
+          GH_TOKEN: ${{ secrets.BODHI_RELEASES_TOKEN }}
+        run: bash scripts/publish-pages-site.sh _site
 
       - name: Verify the live stable manifest
         run: |
-          bash scripts/verify-live-update-manifest.sh "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/stable/latest.json" \
+          bash scripts/verify-live-update-manifest.sh "https://${BODHI_PUBLIC_REPO%%/*}.github.io/${BODHI_PUBLIC_REPO#*/}/stable/latest.json" \
             "$RUNNER_TEMP/stable-latest.json" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"

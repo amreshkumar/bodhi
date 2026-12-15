@@ -5,7 +5,7 @@ import {
 } from "@phosphor-icons/react";
 import type { TranslationKey } from "../lib/i18n";
 
-export const TOLARIA_DOCS_URL = "https://amreshkumar.github.io/bodhi/";
+export const TOLARIA_DOCS_URL = "https://amreshkumar.github.io/bodhi-releases/";
 export const TOLARIA_FIRST_LAUNCH_DOCS_URL = `${TOLARIA_DOCS_URL}start/first-launch`;
 export const TOLARIA_GITHUB_CONTRIBUTING_URL =
 	"https://github.com/amreshkumar/bodhi/blob/main/CONTRIBUTING.md";

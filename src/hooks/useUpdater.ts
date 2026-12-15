@@ -17,7 +17,7 @@ import { isTauri } from "../mock-tauri";
 import { formatCalendarVersionForDisplay } from "../utils/calendarVersion";
 import { openExternalUrl } from "../utils/url";
 
-const RELEASE_NOTES_URL = "https://amreshkumar.github.io/bodhi/releases/";
+const RELEASE_NOTES_URL = "https://amreshkumar.github.io/bodhi-releases/releases/";
 const UPDATER_CHECK_TIMEOUT_MS = 120_000;
 
 function reportUpdaterFailure(

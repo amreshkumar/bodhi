@@ -105,7 +105,9 @@ After any Tauri command, new component/hook, data model change, or new integrati
 
 Releases and the Pages site are off until the repo variable `BODHI_RELEASES` is `true`. See `docs/RELEASING-BODHI.md` for the secrets they need.
 
-Every workflow or job that publishes GitHub Pages (`deploy-docs.yml`, `release.yml`, `deploy-stable-pages.yml`) must build the site with `bash scripts/build-pages-site.sh <dir> [alpha-tag]`. That shared script puts the landing at `/` with the docs, release pages and updater manifests (`latest.json`, `latest-canary.json`, `alpha/`, `stable/`), then verifies them. Never call `assemble-pages-site.sh` directly or hand-roll a Pages artifact; `scripts/verify-pages-site.test.sh` enforces this.
+This repo is private. Releases, downloads and the Pages site are published to the public repo `bodhi-releases` (repo variable `BODHI_PUBLIC_REPO` overrides the name) with the `BODHI_RELEASES_TOKEN` secret; release tags stay here. Never point the updater or download links back at this repo.
+
+Every workflow or job that publishes GitHub Pages (`deploy-docs.yml`, `release.yml`, `deploy-stable-pages.yml`) must build the site with `bash scripts/build-pages-site.sh <dir> [alpha-tag]`. That shared script puts the landing at `/` with the docs, release pages and updater manifests (`latest.json`, `latest-canary.json`, `alpha/`, `stable/`), then verifies them. Publish the result only with `bash scripts/publish-pages-site.sh <dir>`, which pushes it to the public repo's `gh-pages` branch. Never call `assemble-pages-site.sh` directly, hand-roll a Pages artifact or deploy this repo's own Pages; `scripts/verify-pages-site.test.sh` enforces this.
 
 ## 2. Product Rules
 
