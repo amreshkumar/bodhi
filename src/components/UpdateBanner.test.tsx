@@ -57,17 +57,17 @@ function renderBanner(
 }
 
 describe("UpdateBanner", () => {
-	it("shows the community banner when idle", () => {
+	it("shows nothing when idle", () => {
 		const status: UpdateStatus = { state: "idle" };
 		renderBanner(status);
-		expect(screen.getByTestId("community-banner")).toBeInTheDocument();
+		expect(screen.getByTestId("bottom-banner-stack")).toBeEmptyDOMElement();
+		expect(screen.queryByTestId("community-banner")).not.toBeInTheDocument();
 	});
 
-	it("keeps updater errors in the bottom stack with the community banner", () => {
+	it("keeps updater errors in the bottom stack", () => {
 		renderBanner({ state: "error", kind: "check" });
 		const stack = screen.getByTestId("bottom-banner-stack");
 		expect(stack).toContainElement(screen.getByTestId("update-banner"));
-		expect(stack).toContainElement(screen.getByTestId("community-banner"));
 		expect(stack).toHaveTextContent("Could not check for updates");
 	});
 
@@ -104,7 +104,7 @@ describe("UpdateBanner", () => {
 		const stack = screen.getByTestId("bottom-banner-stack");
 		const banners = Array.from(stack.children);
 		expect(banners.map((banner) => banner.getAttribute("data-testid"))).toEqual(
-			["update-banner", "community-banner"],
+			["update-banner"],
 		);
 		expect(stack).toHaveTextContent("Checking for updates");
 	});

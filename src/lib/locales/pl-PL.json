@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Otwórz tablicę produktu",
   "feedback.featureRequests.linkLabel": "Tablica produktów",
   "feedback.contributeCode.title": "Prześlij kod",
-  "feedback.contributeCode.description": "Mile widziane są małe, ukierunkowane PR-y. Najpierw sprawdź tablicę, żeby tworzyć właściwe rzeczy!",
+  "feedback.contributeCode.description": "Mile widziane są małe, ukierunkowane PR-y.",
   "feedback.contributeCode.cta": "Otwarte PR",
   "feedback.contributeCode.linkLabel": "Pull requesty na GitHubie",
   "feedback.contributingGuide.cta": "Otwórz przewodnik",

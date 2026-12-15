@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Apri Product Board",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Contribuisci con il codice",
-  "feedback.contributeCode.description": "Sono benvenute piccole PR mirate. Controlla prima la bacheca in modo da creare le cose giuste!",
+  "feedback.contributeCode.description": "Sono benvenute piccole PR mirate.",
   "feedback.contributeCode.cta": "PR aperte",
   "feedback.contributeCode.linkLabel": "Richieste di pull di GitHub",
   "feedback.contributingGuide.cta": "Apri la guida",

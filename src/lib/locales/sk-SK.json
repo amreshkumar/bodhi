@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Otvoriť nástenku produktu",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Prispieť kódom",
-  "feedback.contributeCode.description": "Malé, cielené PR sú vítané. Najprv skontrolujte nástenku, aby ste vytvorili tie správne veci!",
+  "feedback.contributeCode.description": "Malé, cielené PR sú vítané.",
   "feedback.contributeCode.cta": "Otvorené PR",
   "feedback.contributeCode.linkLabel": "Žiadosti o vytiahnutie na GitHub",
   "feedback.contributingGuide.cta": "Otvoriť príručku",

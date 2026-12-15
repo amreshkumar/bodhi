@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Mở Product Board",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Đóng góp mã",
-  "feedback.contributeCode.description": "Chúng tôi hoan nghênh các PR nhỏ, tập trung. Trước tiên, hãy kiểm tra bảng để bạn xây dựng đúng thứ!",
+  "feedback.contributeCode.description": "Chúng tôi hoan nghênh các PR nhỏ, tập trung.",
   "feedback.contributeCode.cta": "PR đang mở",
   "feedback.contributeCode.linkLabel": "Yêu cầu kéo GitHub",
   "feedback.contributingGuide.cta": "Mở Hướng dẫn",

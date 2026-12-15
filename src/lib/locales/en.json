@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Open Product Board",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Contribute code",
-  "feedback.contributeCode.description": "Small, focused PRs are welcome. Check the board first so you build the right things!",
+  "feedback.contributeCode.description": "Small, focused PRs are welcome.",
   "feedback.contributeCode.cta": "Open PRs",
   "feedback.contributeCode.linkLabel": "GitHub Pull Requests",
   "feedback.contributingGuide.cta": "Open Guide",

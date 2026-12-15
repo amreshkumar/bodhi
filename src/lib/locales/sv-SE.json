@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Öppna anslagstavlan",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Bidra med kod",
-  "feedback.contributeCode.description": "Små, fokuserade PR:er är välkomna. Kolla anslagstavlan först så att du bygger rätt saker!",
+  "feedback.contributeCode.description": "Små, fokuserade PR:er är välkomna.",
   "feedback.contributeCode.cta": "Öppna PR:er",
   "feedback.contributeCode.linkLabel": "GitHub Pull Requests",
   "feedback.contributingGuide.cta": "Öppna Guide",

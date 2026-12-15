@@ -28,13 +28,13 @@ describe('release workflow macOS artifact names', () => {
     const alphaVersion = githubExpression('needs.version.outputs.version')
     const stableVersion = shellVariable('VERSION')
 
-    expect(alphaWorkflow).toContain(`Tolaria_${alphaVersion}_macOS_Silicon.app.tar.gz`)
-    expect(alphaWorkflow).toContain(`Tolaria_${alphaVersion}_macOS_Intel.app.tar.gz`)
+    expect(alphaWorkflow).toContain(`Bodhi_${alphaVersion}_macOS_Silicon.app.tar.gz`)
+    expect(alphaWorkflow).toContain(`Bodhi_${alphaVersion}_macOS_Intel.app.tar.gz`)
     expect(stableWorkflow).toContain(`VERSION: ${alphaVersion}`)
-    expect(stableWorkflow).toContain(`Tolaria_${stableVersion}_macOS_Silicon.app.tar.gz`)
-    expect(stableWorkflow).toContain(`Tolaria_${stableVersion}_macOS_Intel.app.tar.gz`)
-    expect(stableWorkflow).toContain(`Tolaria_${stableVersion}_macOS_Silicon.dmg`)
-    expect(stableWorkflow).toContain(`Tolaria_${stableVersion}_macOS_Intel.dmg`)
+    expect(stableWorkflow).toContain(`Bodhi_${stableVersion}_macOS_Silicon.app.tar.gz`)
+    expect(stableWorkflow).toContain(`Bodhi_${stableVersion}_macOS_Intel.app.tar.gz`)
+    expect(stableWorkflow).toContain(`Bodhi_${stableVersion}_macOS_Silicon.dmg`)
+    expect(stableWorkflow).toContain(`Bodhi_${stableVersion}_macOS_Intel.dmg`)
   })
 
   it('passes the computed build version to Sentry release env for packaged apps', () => {

@@ -153,7 +153,7 @@
   "feedback.featureRequests.cta": "Product Board öffnen",
   "feedback.featureRequests.linkLabel": "Product Board",
   "feedback.contributeCode.title": "Code beisteuern",
-  "feedback.contributeCode.description": "Kleine, fokussierte PRs sind willkommen. Schau dir zuerst das Board an, damit du die richtigen Dinge baust!",
+  "feedback.contributeCode.description": "Kleine, fokussierte PRs sind willkommen.",
   "feedback.contributeCode.cta": "Offene PRs",
   "feedback.contributeCode.linkLabel": "GitHub-Pull-Requests",
   "feedback.contributingGuide.cta": "Leitfaden öffnen",
