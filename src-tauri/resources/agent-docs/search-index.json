@@ -13,7 +13,7 @@
     "section": "start",
     "headings": [
       "What You Choose",
-      "What Tolaria Creates",
+      "What Bodhi Creates",
       "First Commands To Try",
       "AI Setup Prompt"
     ]
@@ -31,7 +31,7 @@
     ]
   },
   {
-    "title": "Install Tolaria",
+    "title": "Install Bodhi",
     "path": "pages/start/install.md",
     "url": "/start/install",
     "section": "start",
@@ -102,7 +102,7 @@
     "url": "/concepts/git",
     "section": "concepts",
     "headings": [
-      "What Tolaria Uses Git For",
+      "What Bodhi Uses Git For",
       "History And Diffs",
       "Local Commits",
       "Remotes",
@@ -412,10 +412,6 @@
     "url": "/reference/contribute",
     "section": "reference",
     "headings": [
-      "Newsletter",
-      "Sponsors",
-      "Feature Requests",
-      "Community",
       "Contribute Code",
       "Report A Bug"
     ]
@@ -498,7 +494,7 @@
     "section": "reference",
     "headings": [
       "Basic Syntax",
-      "Tolaria Note References",
+      "Bodhi Note References",
       "Autocomplete Functions",
       "Logical",
       "Math and trigonometry",

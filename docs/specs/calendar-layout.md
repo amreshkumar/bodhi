@@ -18,7 +18,7 @@ The reference frames below are from [Fantastical's official calendar-view guide]
 ### Notion calendar view (database layout)
 
 - **Adopt:** a calendar is just another layout of the same database, picked from the layout menu; "Show calendar by" picks the date property; Month/Week toggle; "Today" plus `‹ ›` arrows in a toolbar above the grid; title "November 2026"; the card shows the page icon and the properties chosen for the layout; drag a card to another day to change the date; `+` on hover in a day to add a page with that date; a "No date" panel that lists pages without a date and lets you drag them onto a day; weekends can be hidden; date ranges render as one bar.
-- **Skip:** the separate "Open pages in" setting (Tolaria always uses the right-hand panel, same as Kanban); Notion's full-page date-range editor on drag edges (resizing a range is out of scope; moving a range keeps its length).
+- **Skip:** the separate "Open pages in" setting (Bodhi always uses the right-hand panel, same as Kanban); Notion's full-page date-range editor on drag edges (resizing a range is out of scope; moving a range keeps its length).
 
 ### Notion Calendar (Cron)
 
@@ -33,12 +33,12 @@ The reference frames below are from [Fantastical's official calendar-view guide]
 ### Fantastical (quarter and year views)
 
 - **Adopt:** quarter and year as navigational zoom levels for date-oriented work, with the same calendar controls.
-- **Skip:** time-of-day scheduling and event-specific controls; Tolaria notes only carry day-level dates.
+- **Skip:** time-of-day scheduling and event-specific controls; Bodhi notes only carry day-level dates.
 
 ### Google Calendar (month view)
 
 - **Adopt:** multi-day events as continuous bars that wrap at the end of a week row and continue on the next row (flat edge on the side that continues); a fixed number of rows per day with a `+N more` link that opens a popover listing every event of that day (cells never grow); days of the previous and next month shown muted to fill the first and last week; the first day of a month labelled "Nov 1"; the toolbar title follows the view ("November 2026", "Nov 16 – 22, 2026").
-- **Skip:** single-click on an empty day to create (it would clash with Tolaria's click-outside-to-close-the-panel); we use a `+` button that appears on a day when hovered or focused instead (a keyboard-reachable control rather than a click handler on the cell).
+- **Skip:** single-click on an empty day to create (it would clash with Bodhi's click-outside-to-close-the-panel); we use a `+` button that appears on a day when hovered or focused instead (a keyboard-reachable control rather than a click handler on the cell).
 
 ### Linear / Trello calendar power-ups
 

@@ -6,7 +6,7 @@
 
 **Go.** BlockNote's Yjs collaboration works against a small room server in `apps/server`, with the markdown file in git still the canonical form. The two things that could have sunk it did not:
 
-- The Tolaria markdown pipeline runs headless in Node, unchanged, on an unmounted BlockNote editor. The server builds and reads documents with the same code the desktop app opens and saves notes with.
+- The Bodhi markdown pipeline runs headless in Node, unchanged, on an unmounted BlockNote editor. The server builds and reads documents with the same code the desktop app opens and saves notes with.
 - Opening a note does not produce a git diff, and an edit changes only the lines that were edited, even though the serializer is not byte-stable (see "Round trip").
 
 | Acceptance criterion | State |
@@ -28,7 +28,7 @@ What is not done is listed under "Not built" and "Risks". The largest gap: the c
 | Room server | `apps/server/src/collab` | One room per `docId` on `GET /v1/collab/docs/<docId>`; snapshots; flush on a cadence; reconciliation; tickets; read-only access; changes checked against the editor's vocabulary before they are applied |
 | Vault write path | `Vault.update` in `apps/server/src/vault.ts` | Computes the new file content under the vault lock, after the pull |
 | Client | `packages/collab-client` | `CollabProvider` (websocket, reconnect, status), `createRemoteVaultBackend` (the `VaultBackend` seam), presence helpers |
-| Web UI | `apps/web/src/collab`, `apps/web/collab.html` | The Tolaria editor bound to a live document, presence avatars, live cursors and selections, sync status, conflict notice |
+| Web UI | `apps/web/src/collab`, `apps/web/collab.html` | The Bodhi editor bound to a live document, presence avatars, live cursors and selections, sync status, conflict notice |
 
 ### Document format `tolaria.blocknote/1`
 
@@ -70,7 +70,7 @@ Consequences: a raw HTML block stays in the file and is not shown in the collabo
 
 ## Convergence, presence, cursors (criterion 1)
 
-`apps/web/tests/collab.spec.ts`, project `collab` of `pnpm playwright:web`. It starts a Tolaria server on loopback with a throwaway vault seeded fresh for the run, and launches desktop Chromium, desktop WebKit and WebKit with the iPhone 15 viewport on one note:
+`apps/web/tests/collab.spec.ts`, project `collab` of `pnpm playwright:web`. It starts a Bodhi server on loopback with a throwaway vault seeded fresh for the run, and launches desktop Chromium, desktop WebKit and WebKit with the iPhone 15 viewport on one note:
 
 - each client shows three presence avatars, its own marked "(you)";
 - all three type at the same time, two of them in the same paragraph;

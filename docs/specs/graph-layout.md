@@ -4,15 +4,15 @@ Spec and benchmark for the Graph collection layout (TOL-382). Step 1 (TOL-385) b
 
 ## Benchmark notes (2026-11-19)
 
-This is a product interaction benchmark, not a pixel-copy exercise. Public product documentation and published demonstrations were reviewed before implementation. These references are behavioral evidence, not measurements of Tolaria or comparative frame-rate tests.
+This is a product interaction benchmark, not a pixel-copy exercise. Public product documentation and published demonstrations were reviewed before implementation. These references are behavioral evidence, not measurements of Bodhi or comparative frame-rate tests.
 
 | Reference | Adopt | Skip |
 | -- | -- | -- |
-| [Obsidian Graph view](https://obsidian.md/help/Plugins/Graph%2Bview) | Search, orphan toggle, groups/colors, local-neighbor emphasis, and a navigable note graph. Its global graph exposes filters and groups; its local graph has an explicit depth control. | A global-vault-only graph; Tolaria's graph belongs to the selected collection. |
-| [Logseq graph documentation](https://docs.logseq.com/#/graph) and [Graph View V2 announcement](https://discuss.logseq.com/t/whats-new-with-logseq-db-may-16th-2026/35020) | Treat links as paths between pages, make graph navigation support returning to note content, and keep graph access discoverable. The V2 follow-up calls out neighborhood focus and interaction polish. | Block-level nodes and a separate graph-only workflow; Tolaria's nodes remain notes and use the existing editor panel. The sources do not specify motion timings, so no timing comparison is claimed. |
-| [Heptabase whiteboard changelog](https://wiki.heptabase.com/changelog) and [performance troubleshooting](https://support.heptabase.com/en/articles/11430704-troubleshoot-performance-and-lag) | Search/focus should locate a card in a spatial canvas; calm panning and dragging matter on large workspaces. The changelog explicitly calls out large-whiteboard drag performance, and its troubleshooting guide identifies content complexity as a performance factor. | Manual card placement and whiteboards are a different product model from a generated relationship graph. Tolaria derives nodes and edges from note data and keeps positions session-only. |
-| [Kumu tour](https://www.help.kumu.io/tour) | Use explicit relationship semantics and progressive presentation of connected structures. | Manual map authoring and hand-positioned layouts; Tolaria derives its graph from note data and positions are session-only. |
-| [Sigma.js performance guide](https://www.sigmajs.org/how-to/technical/performance/) and [rendering layers](https://www.sigmajs.org/docs/advanced/layers/) | WebGL rendering and separate rendering layers support avoiding one DOM element per note and adding a small accessible overlay. Low-contrast edges can reduce aliasing visibility. | Main-thread SVG/DOM rendering for the tens-of-thousands target. Sigma's published capability is not a Tolaria benchmark result. |
+| [Obsidian Graph view](https://obsidian.md/help/Plugins/Graph%2Bview) | Search, orphan toggle, groups/colors, local-neighbor emphasis, and a navigable note graph. Its global graph exposes filters and groups; its local graph has an explicit depth control. | A global-vault-only graph; Bodhi's graph belongs to the selected collection. |
+| [Logseq graph documentation](https://docs.logseq.com/#/graph) and [Graph View V2 announcement](https://discuss.logseq.com/t/whats-new-with-logseq-db-may-16th-2026/35020) | Treat links as paths between pages, make graph navigation support returning to note content, and keep graph access discoverable. The V2 follow-up calls out neighborhood focus and interaction polish. | Block-level nodes and a separate graph-only workflow; Bodhi's nodes remain notes and use the existing editor panel. The sources do not specify motion timings, so no timing comparison is claimed. |
+| [Heptabase whiteboard changelog](https://wiki.heptabase.com/changelog) and [performance troubleshooting](https://support.heptabase.com/en/articles/11430704-troubleshoot-performance-and-lag) | Search/focus should locate a card in a spatial canvas; calm panning and dragging matter on large workspaces. The changelog explicitly calls out large-whiteboard drag performance, and its troubleshooting guide identifies content complexity as a performance factor. | Manual card placement and whiteboards are a different product model from a generated relationship graph. Bodhi derives nodes and edges from note data and keeps positions session-only. |
+| [Kumu tour](https://www.help.kumu.io/tour) | Use explicit relationship semantics and progressive presentation of connected structures. | Manual map authoring and hand-positioned layouts; Bodhi derives its graph from note data and positions are session-only. |
+| [Sigma.js performance guide](https://www.sigmajs.org/how-to/technical/performance/) and [rendering layers](https://www.sigmajs.org/docs/advanced/layers/) | WebGL rendering and separate rendering layers support avoiding one DOM element per note and adding a small accessible overlay. Low-contrast edges can reduce aliasing visibility. | Main-thread SVG/DOM rendering for the tens-of-thousands target. Sigma's published capability is not a Bodhi benchmark result. |
 
 This benchmark used public product documentation and videos, not live side-by-side interaction recordings. The linked references are the captures available for this pass; comparative frame-rate and motion-easing measurements remain unverified and must not be inferred from the renderer documentation.
 
@@ -74,7 +74,7 @@ Hover and focus share one rule: the note and its direct neighbours, and the link
 
 ### Measurements (Linux agent box, 2026-11-20)
 
-Linux Tolaria debug build under Xvfb with software WebGL (no GPU). Frame time is the interval between animation frames while xdotool drove the mouse.
+Linux Bodhi debug build under Xvfb with software WebGL (no GPU). Frame time is the interval between animation frames while xdotool drove the mouse.
 
 | Graph | Pan | Zoom | Hover | Drag | At rest |
 | -- | -- | -- | -- | -- | -- |
@@ -91,4 +91,4 @@ Panning the 1,033-note graph with labels hidden costs a median 55 ms, so most of
 - Right-click context menu on a node (open in new tab or window, reveal in list, pin).
 - Cmd-hover preview of the note.
 - Keyboard pan with the arrow keys (Shift for faster).
-- Tags and attachments as nodes and unresolved links as ghost nodes are Obsidian-specific and skipped until Tolaria has the same concepts.
+- Tags and attachments as nodes and unresolved links as ghost nodes are Obsidian-specific and skipped until Bodhi has the same concepts.

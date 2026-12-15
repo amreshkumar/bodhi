@@ -86,6 +86,11 @@ jobs:
           CODESCENE_PAT: ${{ secrets.CODESCENE_PAT }}
           CODESCENE_PROJECT_ID: ${{ secrets.CODESCENE_PROJECT_ID }}
         run: |
+          # Bodhi has no CodeScene project yet: skip, visibly, until the secrets exist.
+          if [ -z "$CODESCENE_PAT" ] || [ -z "$CODESCENE_PROJECT_ID" ]; then
+            echo "::notice::CodeScene secrets are not set; skipping the Code Health gate."
+            exit 0
+          fi
           HOTSPOT_THRESHOLD=$(grep '^HOTSPOT_THRESHOLD=' .codescene-thresholds | cut -d= -f2)
           AVERAGE_THRESHOLD=$(grep '^AVERAGE_THRESHOLD=' .codescene-thresholds | cut -d= -f2)
           API_RESPONSE=$(curl -sf \

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Tolaria docs layout: VitePress DefaultTheme.Layout plus the landing's identity.
-// - drop logo before the "Tolaria" wordmark (display font, styled in styles/theme.css)
+// Bodhi docs layout: VitePress DefaultTheme.Layout plus the landing's identity.
+// - drop logo before the "Bodhi" wordmark (display font, styled in styles/theme.css)
 // - GitHub star count + a primary Download button at the right of the nav (white on primary blue)
 // - a slim ASCII band above the doc when the page's frontmatter has `band:` or themeConfig.tolaria.bands lists the path
 // - html.tl-hero-page while a page carries `tolaria:` frontmatter (the docs home): the frosted nav floats over the
@@ -15,7 +15,7 @@ import drop from "./assets/tolaria-drop.svg"
 
 const { frontmatter, theme, page } = useData()
 const opts = computed(() => ({
-  github: "https://github.com/refactoringhq/tolaria",
+  github: "https://github.com/amreshkumar/bodhi",
   download: "/download/",
   stars: "9,946",
   ...(theme.value.tolaria ?? {}),
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
     </template>
     <template #nav-bar-content-after>
       <div class="tl-nav-actions">
-        <a class="tl-star" :href="opts.github" target="_blank" rel="noopener" :aria-label="`Tolaria on GitHub, ${stars} stars`">
+        <a class="tl-star" :href="opts.github" target="_blank" rel="noopener" :aria-label="`Bodhi on GitHub, ${stars} stars`">
           <PhIcon name="github-logo" :size="16" /><span>{{ stars }}</span>
         </a>
         <a class="tl-download" :href="downloadHref" target="_self">

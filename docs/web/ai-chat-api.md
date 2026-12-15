@@ -1,6 +1,6 @@
 # AI chat API of the hosted front (TOL-423)
 
-The browser side of Tolaria Web's AI chat ([ADR 0316](../adr/0316-web-ai-chat-through-the-account-model-key.md)). The hosted front (the Worker of `tolaria-cloud`) serves these routes on the page's own origin, authenticated by the session cookie like `/api/shares`. The web shell calls them from `src/lib/accountAi/accountAiApi.ts`; `apps/web/tests/aiFront.ts` is the stand-in the browser tests use.
+The browser side of Bodhi Web's AI chat ([ADR 0316](../adr/0316-web-ai-chat-through-the-account-model-key.md)). The hosted front (the Worker of `tolaria-cloud`) serves these routes on the page's own origin, authenticated by the session cookie like `/api/shares`. The web shell calls them from `src/lib/accountAi/accountAiApi.ts`; `apps/web/tests/aiFront.ts` is the stand-in the browser tests use.
 
 The front stores **one model key per account**, encrypted at rest, and never returns it. It makes every model call itself. The browser sends the key once, when the user saves it.
 

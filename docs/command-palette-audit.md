@@ -74,7 +74,7 @@ Other routes: **M** = menu bar, **K** = shortcut (Ctrl on Linux/Windows, Cmd on 
 | Restore Deleted Note | Restore from Git | M Note; UI Changes right-click | a deleted file is open | code ✓ |
 | Reveal in Finder | Reveal file | UI header / ⋯ menu, list right-click | note open | code ✓ |
 | Copy File Path | Copy path | UI header / ⋯ menu, list right-click | note open | code ✓ |
-| Copy deep link to current item | Copy a link that opens this note in Tolaria | UI ⋯ menu > Copy note link | note open | code ✓ |
+| Copy deep link to current item | Copy a link that opens this note in Bodhi | UI ⋯ menu > Copy note link | note open | code ✓ |
 | Export note as PDF | PDF export | M Note; UI ⋯ menu, list right-click | Markdown note open | code ✓ |
 | Open in Default App | Open attachment externally | UI file preview button | non-Markdown file open | code ✓ |
 | Set Note Icon / Remove Note Icon | Icon picker | UI title icon, Properties icon field | note open (remove: has icon) | code ✓ |
@@ -132,7 +132,7 @@ Other routes: **M** = menu bar, **K** = shortcut (Ctrl on Linux/Windows, Cmd on 
 | Reload Vault | Rescan | M Vault (only other route) | always | code ✓ |
 | Repair Vault | Restore config files | M Vault (only other route) | always | code ✓ |
 | Open AI Agents | Settings (AI section intended) | UI AI panel settings link | AI on | ⚠ lands on last section |
-| Restore Tolaria AI Guidance | Rewrite guidance files | UI "Restore" banner in AI panel | guidance missing | ✓ (listed) |
+| Restore Bodhi AI Guidance | Rewrite guidance files | UI "Restore" banner in AI panel | guidance missing | ✓ (listed) |
 | Switch AI Agent to ‹Agent› (≤7) | Default agent | UI agent picker in AI panel, Settings > AI Agents | installed, not current | code ✓ |
 | Switch Default AI Agent | Cycle agent | — | **never shown** | dead |
 
@@ -191,4 +191,4 @@ Search Notes; Go to All Notes/Archived/Changes/History/Inbox; Go Back/Forward; L
 
 Sources: code.visualstudio.com/api/ux-guidelines/command-palette, code.visualstudio.com/api/extension-guides/command, obsidian.md/help/plugins/command-palette, docs.obsidian.md/Plugins/User+interface/Commands, linear.app/changelog/2019-10-07-contextual-command-menu, notion.com/help/search, manual.raycast.com/search-bar.
 
-**What Tolaria should borrow:** one picker command per multi-value setting (language, AI agent, block type) instead of one command per value, and hide commands that can't do anything in the current context, as VS Code's `when` clauses and Linear's contextual menu do.
+**What Bodhi should borrow:** one picker command per multi-value setting (language, AI agent, block type) instead of one command per value, and hide commands that can't do anything in the current context, as VS Code's `when` clauses and Linear's contextual menu do.

@@ -1,4 +1,4 @@
-# Tolaria Web: licensing boundary
+# Bodhi Web: licensing boundary
 
 > **DRAFT for Luca's sign-off.** Nothing here is final until Luca approves it. No paid or proprietary code lands before that. No license headers or additional `LICENSE` files have been added.
 

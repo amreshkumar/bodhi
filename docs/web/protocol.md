@@ -1,6 +1,6 @@
-# Tolaria remote protocol, version 1.12
+# Bodhi remote protocol, version 1.12
 
-The HTTP protocol between a Tolaria client and a server that hosts one vault as a git repository. It is written so that anyone can implement a compatible server (self-hosting) or client. The reference implementation is `apps/server`; the wire types are in `packages/protocol/src/index.ts` and are the source of truth when this document and the code disagree.
+The HTTP protocol between a Bodhi client and a server that hosts one vault as a git repository. It is written so that anyone can implement a compatible server (self-hosting) or client. The reference implementation is `apps/server`; the wire types are in `packages/protocol/src/index.ts` and are the source of truth when this document and the code disagree.
 
 Status: spikes S3 (TOL-5) and S4 (TOL-8). The file API and the collaboration channel below are implemented and tested. Version 1.1 added the collaboration channel; it changed nothing in the file API of 1.0. Version 1.2 added the change feed (`GET /v1/changes`); it changed nothing in 1.1's file or collaboration API. Version 1.3 added remote image import (`POST /v1/attachments/imports`) and the `remote_unavailable` error code; it changed nothing else. Version 1.4 added the wikilink rewrite of `POST /v1/rename` (`rewriteLinks`, `title`, `oldTitle`); a rename without them works as in 1.0. Version 1.5 changed which side of a collaboration fork becomes the conflict copy: the live document keeps its edits and `meta.conflictCopy` names the copy of the incoming file (see "What the server does with a document"); nothing else changed. Version 1.6 added rate limits and websocket limits: the `rate_limited` error code with `Retry-After`, the `429` refusal of a websocket upgrade, and the `4408` close code of an idle connection (see "Limits"); a client within the limits sees no change. Version 1.7 added folder renames (`POST /v1/folders/rename`, capability `folders.rename`); nothing else changed. Version 1.8 added creating and deleting folders (`POST /v1/folders`, capability `folders.create`; `POST /v1/folders/delete`, capability `folders.delete`); nothing else changed. Version 1.9 added access tickets (capability `access.tickets`, see "Access tickets"): a front end that holds the token gives other users a role on the vault or on single notes, the `forbidden` error code, `POST /v1/access/revocations`, the `4403` close code, and `access` in `GET /v1/vault`; a client with the token sees no change. Version 1.10 added the optional `author` of an access ticket (capability `access.authors`): the commits a subject's changes cause name it in a `Co-authored-by` trailer; a ticket without it, and the token, see no change. Version 1.11 added note history (capabilities `history.read` and `history.restore`, `GET /v1/history/<path>` and `POST /v1/restore`); nothing else changed. Version 1.12 reserved the `link:` subject prefix for public-link visitors, whose tickets carry exactly one note grant (see "Public-link visitors"); every other ticket sees no change.
 
@@ -17,8 +17,8 @@ Status: spikes S3 (TOL-5) and S4 (TOL-8). The file API and the collaboration cha
 | Mechanism | Rule |
 |---|---|
 | Route prefix | `/v1`. A different major is a different prefix and a different protocol. |
-| `Tolaria-Protocol-Version` response header | Sent on every response, for example `1.1`. |
-| `Tolaria-Protocol-Version` request header | Optional. If present and its major is not the server's, the server answers `400 unsupported_protocol_version`. |
+| `Bodhi-Protocol-Version` response header | Sent on every response, for example `1.1`. |
+| `Bodhi-Protocol-Version` request header | Optional. If present and its major is not the server's, the server answers `400 unsupported_protocol_version`. |
 | Minor versions | Only add: new routes, new optional fields, new capabilities, new error codes. Clients must ignore fields and capabilities they do not know. |
 | Capabilities | `GET /v1/vault` lists what this server does. Clients check a capability before using a feature. |
 
@@ -203,7 +203,7 @@ Returns the bytes of the file.
 |---|---|
 | `ETag` | `"<etag>"` |
 | `Content-Type` | `text/markdown; charset=utf-8` for notes, `application/octet-stream` otherwise |
-| `Tolaria-Doc-Id` | The note's `docId` (notes only) |
+| `Bodhi-Doc-Id` | The note's `docId` (notes only) |
 
 `If-None-Match: "<etag>"` gets `304` with no body when the client's copy is current.
 

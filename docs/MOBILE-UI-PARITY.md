@@ -1,10 +1,10 @@
 # Mobile UI Parity
 
-Tolaria mobile UI work starts from fixture-driven desktop parity for note content and note identity. Navigation and other mobile chrome follow iOS or Android conventions. The goal is to keep documents and note types consistent across platforms while making the app shell feel native.
+Bodhi mobile UI work starts from fixture-driven desktop parity for note content and note identity. Navigation and other mobile chrome follow iOS or Android conventions. The goal is to keep documents and note types consistent across platforms while making the app shell feel native.
 
 ## Copy-First Rule
 
-Desktop Tolaria remains the visual source of truth for note content and type identity. React Native navigation, controls, sheets, menus, alerts, settings, sidebar chrome, and chrome typography follow the host platform: Liquid Glass on iOS and Material 3 on Android. Tablet split-pane layout and existing tablet contracts remain unless a later card changes them.
+Desktop Bodhi remains the visual source of truth for note content and type identity. React Native navigation, controls, sheets, menus, alerts, settings, sidebar chrome, and chrome typography follow the host platform: Liquid Glass on iOS and Material 3 on Android. Tablet split-pane layout and existing tablet contracts remain unless a later card changes them.
 
 The contract boundaries are:
 
@@ -159,7 +159,7 @@ The phone navigation matrix currently captures:
 | `long-title-list` | Phone note list pressure with long titles |
 | `property-heavy-editor` | Phone editor pressure with the property-heavy selected note |
 
-Run the full desktop/native Tolaria gate only before promotion or when desktop/native production files are intentionally changed:
+Run the full desktop/native Bodhi gate only before promotion or when desktop/native production files are intentionally changed:
 
 ```bash
 TOLARIA_MOBILE_FULL_GATE=1 git push
@@ -174,7 +174,7 @@ TOLARIA_MOBILE_FULL_GATE=1 git push
 | P0 | Editor shell | Native editor container | title, rich text preview, empty note | Preserve desktop editor theme and Markdown/document semantics; native controls follow platform design |
 | P0 | Properties panel | Native property rows | type, date, status, relationships, empty values | Use native platform treatment while preserving property values, type colors/icons, and relationship semantics |
 | P1 | Search and quick open | Native search overlay/sheet | empty query, results, no results, keyboard focus | Results can be scanned quickly; touch, Enter, Escape, and clamped ArrowUp/ArrowDown selection are deterministic |
-| P1 | Create note/type/status/property actions | Native modal/sheet controls | valid input, invalid input, type selection, typed property values, collision | Controls use Tolaria primitives; disabled/loading/error states are visible |
+| P1 | Create note/type/status/property actions | Native modal/sheet controls | valid input, invalid input, type selection, typed property values, collision | Controls use Bodhi primitives; disabled/loading/error states are visible |
 | P2 | Phone shell | Reduced navigation and panels | list-only, editor-only, properties sheet, back stack | Phone may deliberately reduce/reflow surfaces; content and type identity stay consistent while chrome follows the platform |
 
 ## Writable Interaction Boundary
@@ -196,16 +196,16 @@ Do not wire direct vault writes into presentation components. New mutations shou
 
 ## Mobile Primitive Layer
 
-Mobile UI follows the same ownership model as desktop shadcn/ui. RNR-derived primitives live locally in `apps/mobile/src/components/ui`, and Tolaria-specific wrappers/compositions live in `apps/mobile/src/ui`.
+Mobile UI follows the same ownership model as desktop shadcn/ui. RNR-derived primitives live locally in `apps/mobile/src/components/ui`, and Bodhi-specific wrappers/compositions live in `apps/mobile/src/ui`.
 
-Use the local primitive layer before adding new raw React Native controls. Product-specific surfaces can still use native `View`, `ScrollView`, and `Pressable` where they model Tolaria behavior, but text, buttons, badges/chips, and future shared controls should flow through the local RNR-backed components whenever practical.
+Use the local primitive layer before adding new raw React Native controls. Product-specific surfaces can still use native `View`, `ScrollView`, and `Pressable` where they model Bodhi behavior, but text, buttons, badges/chips, and future shared controls should flow through the local RNR-backed components whenever practical.
 
 ## Per-Surface Workflow
 
 1. Identify whether the surface is document/content identity or platform chrome.
 2. For content and type identity, reuse the desktop source and values in `desktopParity.ts`; for chrome, follow the iOS/Android platform contract.
 3. Add or update fixture data for the relevant states.
-4. Compose the screen from `apps/mobile/src/components/ui` primitives and `apps/mobile/src/ui` Tolaria wrappers.
+4. Compose the screen from `apps/mobile/src/components/ui` primitives and `apps/mobile/src/ui` Bodhi wrappers.
 5. Add parity assertions for measurable invariants before relying on screenshot review.
 6. Run the fast QA loop and inspect screenshots.
 7. Add interaction checks for taps, selection, scrolling, and state transitions.

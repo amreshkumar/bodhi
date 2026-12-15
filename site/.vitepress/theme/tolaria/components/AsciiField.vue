@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Tolaria ASCII field: a Vue port of the landing hero background (tolaria-landing ui/src/components/landing/HeroBg.tsx).
+// Bodhi ASCII field: a Vue port of the landing hero background (tolaria-landing ui/src/components/landing/HeroBg.tsx).
 // Fills its positioned parent (the "host"). Each cell's intensity = slow ambient noise + a "heat" field the pointer
 // paints (soft radius, ~800ms eased decay); intensity picks a character up the density ramp, hot cells scramble into
 // Markdown glyphs. Elements inside the host matching `calm` (default [data-calm]) get a quieter field behind them so

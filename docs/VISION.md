@@ -1,3 +1,5 @@
+> **Upstream document.** This is the product vision of Tolaria, the project Bodhi was forked from, kept as reference. It describes Luca Rossi's goals, not Bodhi's. Bodhi's own vision is still to be written.
+
 # Tolaria — Product Vision
 
 *Written by Brian based on conversations with Luca Rossi, Feb–Mar 2026.*
