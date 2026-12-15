@@ -9,7 +9,7 @@ date: 2026-12-10
 ## Context
 
 TOL-549 reports an unhandled `RangeError: Out of memory` on stable 2026.12.4.
-The minified stack (BlockNote's file paste/drop handler, then Tolaria's image
+The minified stack (BlockNote's file paste/drop handler, then Bodhi's image
 upload and its Tauri save) matches `uploadImageFile`. On desktop it turned the
 image into a string one byte at a time, base64-encoded it and sent it as a JSON
 argument to `save_image`. Measured in V8, that path peaks at about 35 times the

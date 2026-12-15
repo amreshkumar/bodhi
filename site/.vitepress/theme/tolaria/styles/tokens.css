@@ -1,4 +1,4 @@
-/* Refactoring / Tolaria brand tokens, copied (hex) from tolaria-landing ui/src/brand/shadcn.css + ui/src/accent.css
+/* Refactoring / Bodhi brand tokens, copied (hex) from tolaria-landing ui/src/brand/shadcn.css + ui/src/accent.css
  * (refactoringhq/brand@a36af44). Copied rather than imported so the docs build has no Tailwind dependency.
  * Re-copy when the brand changes; don't hand-tune values here. */
 :root {

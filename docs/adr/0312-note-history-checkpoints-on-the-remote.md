@@ -1,14 +1,14 @@
 ---
 type: ADR
 id: "0312"
-title: "Note history and restore through store-agnostic checkpoints on the Tolaria remote"
+title: "Note history and restore through store-agnostic checkpoints on the Bodhi remote"
 status: active
 date: 2026-11-25
 ---
 
 ## Context
 
-Every web save is already a git commit on the server (ADR 0309), but a Tolaria Web user had no way to see a note's earlier versions or get one back without a git client (TOL-421). Hosting will later keep checkpoints in Cloudflare Artifacts instead of the commit log, so whatever the web app learns to speak must not assume git.
+Every web save is already a git commit on the server (ADR 0309), but a Bodhi Web user had no way to see a note's earlier versions or get one back without a git client (TOL-421). Hosting will later keep checkpoints in Cloudflare Artifacts instead of the commit log, so whatever the web app learns to speak must not assume git.
 
 We looked at three history surfaces before choosing the interaction. Notion opens "Version history" from the page's `•••` menu: a list of versions with times and authors beside a preview, and "Restore version", which adds a new version. Google Docs shows a right-hand list of versions, highlights what changed, and "Restore this version" also becomes a new version. Obsidian Sync's version history is a list of timestamps with a preview, a toggle to show changes, and a Restore button. GitHub's file history lists commits per file and shows each diff, but restoring is left to git.
 

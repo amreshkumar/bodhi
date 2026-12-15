@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Tolaria previously split validation between GitHub Actions and CircleCI Chunk sidecars. The
+Bodhi previously split validation between GitHub Actions and CircleCI Chunk sidecars. The
 sidecars already provided the faster inner-loop execution model, while GitHub Actions repeated
 dependency setup and separately orchestrated frontend, Rust, Playwright, documentation, and
 four cross-platform release builds.
@@ -17,7 +17,7 @@ across alpha, stable, shared-artifact, documentation, and pull-request maintenan
 
 ## Decision
 
-CircleCI is the sole custom CI/CD orchestrator for Tolaria. A single `.circleci/config.yml` owns:
+CircleCI is the sole custom CI/CD orchestrator for Bodhi. A single `.circleci/config.yml` owns:
 
 - frontend, Rust, CodeScene, Codacy, coverage, and Playwright validation;
 - Linux build verification;

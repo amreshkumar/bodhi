@@ -8,7 +8,7 @@ date: 2026-12-04
 
 ## Context
 
-TOL-510 asks for two table operations in the desktop editor: align a column's text left, center or right, and move a column left or right. BlockNote already shows a drag handle above each column with a menu (delete, add left, add right), and cells carry a `textAlignment` prop, but BlockNote's Markdown parser drops GFM alignment markers and Tolaria's direct serializer always wrote `---`. So an aligned table lost its alignment on the next save.
+TOL-510 asks for two table operations in the desktop editor: align a column's text left, center or right, and move a column left or right. BlockNote already shows a drag handle above each column with a menu (delete, add left, add right), and cells carry a `textAlignment` prop, but BlockNote's Markdown parser drops GFM alignment markers and Bodhi's direct serializer always wrote `---`. So an aligned table lost its alignment on the next save.
 
 Comparables: Obsidian's table editor puts "Align left / center / right" and "Move column left / right" in the cell context menu; Notion keeps column actions in the column handle menu; Typora puts alignment buttons in a table toolbar and column moves in its Table menu. All of them store alignment per column, which is the only alignment GFM Markdown can store. ADR 0189 already gives mobile a Markdown-first alignment contract.
 

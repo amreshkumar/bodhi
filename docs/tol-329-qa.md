@@ -40,8 +40,8 @@ Duration  53.97s (transform 6.29s, setup 0ms, import 76.02s, tests 26.75s, envir
 - Worktree: `/Volumes/Jupiter/Workspace/tolaria-worktrees/tol329-native-qa @ 777277f4`
 - Metro: PID 48774, port 8083, localhost listening
 - Binary: `com.tolaria.mobile.dev 0.2.0(1)`
-- URL schemes: `tolaria://`, `com.tolaria.mobile.dev://` registered
-- Correct dev-client URL: `tolaria://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8083%2F...`
+- URL schemes: `bodhi://`, `com.tolaria.mobile.dev://` registered
+- Correct dev-client URL: `bodhi://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8083%2F...`
 
 ### Attempted Result
 Launched dev-client URL with `source=fixture&layoutProbe=1&phoneState=list` params → `MobileWorkspaceLoadFailure` error UI displayed.

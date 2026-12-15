@@ -9,7 +9,7 @@ supersedes: "0301 (saved View format only)"
 
 ## Context
 
-ADR 0301 stores each saved View as a YAML file in `views/*.yml`, with an optional `presentation` mapping for its layout. That format is Tolaria-only: a vault opened in Obsidian shows none of its Views. Obsidian Bases stores a saved view as a `.base` YAML file anywhere in the vault: file-level `filters` (expression strings in `and` / `or` / `not` groups), optional `formulas` and `properties`, and a list of `views`, each with a `type` (`table`, `cards`, …), a `name`, its own `filters`, `order` (visible columns) and `sort`.
+ADR 0301 stores each saved View as a YAML file in `views/*.yml`, with an optional `presentation` mapping for its layout. That format is Bodhi-only: a vault opened in Obsidian shows none of its Views. Obsidian Bases stores a saved view as a `.base` YAML file anywhere in the vault: file-level `filters` (expression strings in `and` / `or` / `not` groups), optional `formulas` and `properties`, and a list of `views`, each with a `type` (`table`, `cards`, …), a `name`, its own `filters`, `order` (visible columns) and `sort`.
 
 Luca wants saved Views to be Obsidian Bases compatible, with `.base` as the canonical format in the end (TOL-389, decided 2026-12-02: "let's move forward with the 255 and 389").
 
@@ -30,7 +30,7 @@ Both formats load into the same `ViewFile` / `ViewDefinition` model (`filters` g
 
 Each `.base` file is one View built from the file-level `filters`, the first `views` entry's `filters` (both must match), its first `sort` entry and its `order` list. Bases expressions convert as follows; anything else is unsupported:
 
-| Bases | Tolaria filter |
+| Bases | Bodhi filter |
 |---|---|
 | `and` / `or` groups, `&&` / `\|\|`, parentheses | `all` / `any` groups |
 | `not` group, `!expr` | the inverse operator, by De Morgan (no inverse for dates → unsupported) |
@@ -43,9 +43,9 @@ Each `.base` file is one View built from the file-level `filters`, the first `vi
 
 ### Unsupported parts
 
-An expression Tolaria cannot evaluate (for example `file.inFolder`, numeric `>`, `>=`, arithmetic, `formula.*`) matches no notes instead of being ignored, so a View never shows notes the file would have excluded. Each formula, unsupported filter and unreadable file is returned as a warning; the sidebar shows a warning icon on that View with the expressions in its tooltip. Other Views keep working.
+An expression Bodhi cannot evaluate (for example `file.inFolder`, numeric `>`, `>=`, arithmetic, `formula.*`) matches no notes instead of being ignored, so a View never shows notes the file would have excluded. Each formula, unsupported filter and unreadable file is returned as a warning; the sidebar shows a warning icon on that View with the expressions in its tooltip. Other Views keep working.
 
-### Tolaria-specific view keys
+### Bodhi-specific view keys
 
 Settings Obsidian has no place for live under a `tolaria` mapping inside a `views` entry, which Obsidian ignores:
 
@@ -77,5 +77,5 @@ views:
 ## Alternatives
 
 - **Keep YAML and export `.base`**: two formats to keep in sync forever. Rejected.
-- **`@type32/obsidian-bases-parser`**: covers the file structure, but Tolaria still has to map expressions onto its own filter model, and `serde_yaml` already parses the file in Rust where Views are scanned. Not used.
+- **`@type32/obsidian-bases-parser`**: covers the file structure, but Bodhi still has to map expressions onto its own filter model, and `serde_yaml` already parses the file in Rust where Views are scanned. Not used.
 - **Ignoring unsupported filters**: would show notes Obsidian hides. Rejected in favour of matching nothing plus a warning.

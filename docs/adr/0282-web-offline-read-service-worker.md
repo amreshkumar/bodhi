@@ -13,7 +13,7 @@ ADR 0281 made the web app open from an IndexedDB snapshot of the vault index. Wi
 Three constraints shaped the decision:
 
 - **No new dependency and no lockfile change.** Workbox and `vite-plugin-pwa` were ruled out.
-- **Cached vault data is personal.** The web build talks to a Tolaria server with a bearer token. A response cached for one account must never be served to another, and nothing may stay behind when an account signs out or is deleted.
+- **Cached vault data is personal.** The web build talks to a Bodhi server with a bearer token. A response cached for one account must never be served to another, and nothing may stay behind when an account signs out or is deleted.
 - **First paint stays under 1 s on WebKit, iPhone and iPad** (`apps/web/tests/cache-startup.spec.ts`). A page controlled by a service worker sends every subresource through the worker's fetch handler, and WebKit paid 60 to 90 ms per request. The shell made about 130 requests before first paint, 114 of them Phosphor icon chunks. Each icon is its own chunk because the icon picker loads every icon through `import.meta.glob`.
 
 ## Decision

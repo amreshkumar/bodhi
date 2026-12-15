@@ -1,4 +1,4 @@
-# Tolaria Web S2: testing the editor on a real iPad and iPhone
+# Bodhi Web S2: testing the editor on a real iPad and iPhone
 
 Spike S2 (TOL-6). The question is whether BlockNote is usable in Safari on iOS and iPadOS. Emulation in Playwright WebKit (see [s1-tauri-inventory.md](s1-tauri-inventory.md)) proves the bundle loads and accepts synthetic typing; it says nothing about the virtual keyboard, IME, selection handles or paste. Those need hands on a device.
 

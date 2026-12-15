@@ -32,7 +32,7 @@ probes take precedence over a remembered vault.
 ## Consequences
 
 - Standalone iPad builds can reopen the last explicitly selected vault.
-- Tolaria never treats a persisted URI as proof of filesystem permission.
+- Bodhi never treats a persisted URI as proof of filesystem permission.
 - Expo Go users must select the vault again after a restart.
 - QA routes remain deterministic even when the simulator has a remembered vault.
 - Multiple remembered vaults remain outside the launch scope.

@@ -1,14 +1,14 @@
 ---
 type: ADR
 id: "0311"
-title: "Discover saved views from Tolaria remote files"
+title: "Discover saved views from Bodhi remote files"
 status: active
 date: 2026-11-24
 ---
 
 ## Context
 
-Tolaria Web can list remote note entries and folders, but its `VaultBackend.chrome.listViews` operation was unavailable. The desktop stores each saved view as YAML in the vault's `views/` directory, so phone users could not reach saved views from the shared sidebar.
+Bodhi Web can list remote note entries and folders, but its `VaultBackend.chrome.listViews` operation was unavailable. The desktop stores each saved view as YAML in the vault's `views/` directory, so phone users could not reach saved views from the shared sidebar.
 
 ## Decision
 

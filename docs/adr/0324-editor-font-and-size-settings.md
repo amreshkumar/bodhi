@@ -8,7 +8,7 @@ date: 2026-12-04
 
 ## Context
 
-People asked how to change the editor font and font size (TOL-509). Tolaria only had whole-app zoom, which scales every surface together. Editor typography came from `src/theme.json` and was inlined as CSS custom properties (`--editor-font-family`, `--editor-font-size`, heading sizes) on the editor containers by `useEditorTheme`.
+People asked how to change the editor font and font size (TOL-509). Bodhi only had whole-app zoom, which scales every surface together. Editor typography came from `src/theme.json` and was inlined as CSS custom properties (`--editor-font-family`, `--editor-font-size`, heading sizes) on the editor containers by `useEditorTheme`.
 
 Comparable tools:
 
@@ -29,4 +29,4 @@ Comparable tools:
 - Rich-text notes follow the chosen font and size immediately after Save and after a restart.
 - Inline code keeps its monospace font; the raw Markdown editor keeps its own monospace font and size.
 - Mobile and web are not affected; they do not read these desktop settings.
-- Tolaria does not enumerate installed fonts; a mistyped custom name silently shows the default font.
+- Bodhi does not enumerate installed fonts; a mistyped custom name silently shows the default font.

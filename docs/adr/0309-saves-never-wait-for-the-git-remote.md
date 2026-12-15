@@ -8,7 +8,7 @@ date: 2026-11-24
 
 ## Context
 
-Tolaria Web must confirm a save in under 150 ms at p95 while the vault stays connected to GitHub (TOL-424), and a slow or unreachable GitHub must never fail a save. ADR 0280 moved the push to a debounce timer, but a save still waited for GitHub in three ways:
+Bodhi Web must confirm a save in under 150 ms at p95 while the vault stays connected to GitHub (TOL-424), and a slow or unreachable GitHub must never fail a save. ADR 0280 moved the push to a debounce timer, but a save still waited for GitHub in three ways:
 
 - every mutation fetched from the remote first (`GitSync.pull()` under the vault lock), about 0.5 s against GitHub from Hetzner and up to git's 30 s timeout when GitHub does not answer;
 - the background push and fetch held the vault lock for their whole network round trip, so a save made during a push waited 1–2 s;

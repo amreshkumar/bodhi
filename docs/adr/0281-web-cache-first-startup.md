@@ -8,9 +8,9 @@ date: 2026-10-23
 
 ## Context
 
-The Tolaria web app (apps/web) fetches the full vault index (`GET /v1/entries`) on every startup before rendering the note list. With a large vault (6,000+ notes), this blocks the UI for 1–2 seconds on a fast connection and longer on slower networks. Users see a blank screen or loading skeleton until the fetch completes.
+The Bodhi web app (apps/web) fetches the full vault index (`GET /v1/entries`) on every startup before rendering the note list. With a large vault (6,000+ notes), this blocks the UI for 1–2 seconds on a fast connection and longer on slower networks. Users see a blank screen or loading skeleton until the fetch completes.
 
-ADR 0185 established the web build as a first-class target using the VaultBackend abstraction. ADR 0280 added background fetch and debounced push to the Tolaria remote server, plus `GET /v1/entries?since=<head>` for delta updates (`EntriesDeltaResponse` with `changed[]` and `deleted[]`).
+ADR 0185 established the web build as a first-class target using the VaultBackend abstraction. ADR 0280 added background fetch and debounced push to the Bodhi remote server, plus `GET /v1/entries?since=<head>` for delta updates (`EntriesDeltaResponse` with `changed[]` and `deleted[]`).
 
 The product requirement is that the web app renders the note list instantly on repeat visits, the same way the desktop app does from its local git clone. The technical requirement is that startup feels instant (paint within 1 second) without long-running main-thread tasks that block interaction.
 

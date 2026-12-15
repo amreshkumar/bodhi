@@ -36,4 +36,4 @@ vault or Keychain migration is implied, and no existing installation is removed.
 This adds no new release service or dependency. CircleCI remains the orchestration
 owner (ADR 0172). Valid configuration does not prove signing, symbol upload,
 privacy compliance, native QA, or permission to release; those remain separate
-gates tracked in the Tolaria Mobile Linear project.
+gates tracked in the Bodhi Mobile Linear project.

@@ -1,11 +1,11 @@
-# Install Tolaria
+# Install Bodhi
 
 Source: start/install.md
 URL: /start/install
 
-# Install Tolaria
+# Install Bodhi
 
-Tolaria is available on desktop (macOS, Windows, Linux) and mobile (iPhone, iPad).
+Bodhi is available on desktop (macOS, Windows, Linux) and mobile (iPhone, iPad).
 
 Desktop builds are published through GitHub Releases and Homebrew. macOS is the primary day-to-day development target, with Windows and Linux builds supported through the release pipeline and fixed as platform issues are found.
 
@@ -15,9 +15,9 @@ The mobile app for iOS is currently in beta via TestFlight.
 
 Use the latest stable release unless you are intentionally testing pre-release builds:
 
-- <a href="https://tolaria.md/download/" target="_self">Download the latest stable build</a>
-- [Browse all GitHub releases](https://github.com/refactoringhq/tolaria/releases)
-- <a href="https://tolaria.md/releases/" target="_self">Read the release notes</a>
+- <a href="https://amreshkumar.github.io/bodhi/download/" target="_self">Download the latest stable build</a>
+- [Browse all GitHub releases](https://github.com/amreshkumar/bodhi/releases)
+- <a href="https://amreshkumar.github.io/bodhi/releases/" target="_self">Read the release notes</a>
 
 ## Homebrew
 
@@ -29,7 +29,7 @@ brew install --cask tolaria
 
 ## Mobile (iPhone and iPad)
 
-Tolaria for iOS is in **beta**. The mobile app brings Tolaria's core features to iPhone and iPad:
+Bodhi for iOS is in **beta**. The mobile app brings Bodhi's core features to iPhone and iPad:
 
 - **WYSIWYG Markdown editor** — Fast, native rich-text editing
 - **Real git integration** — Auto-commit on save, with merge support for multi-device workflows  
@@ -50,11 +50,11 @@ See [Supported Platforms](/reference/supported-platforms) for the current suppor
 
 ## Managed Windows Devices
 
-Do not disable SmartScreen or Windows Security to install Tolaria. On a managed Windows device, install Tolaria through your normal software approval path if policy blocks unsigned or unknown-publisher installers. After Authenticode provisioning is complete, validate that the downloaded installer has a valid Tolaria publisher signature before installing.
+Do not disable SmartScreen or Windows Security to install Bodhi. On a managed Windows device, install Bodhi through your normal software approval path if policy blocks unsigned or unknown-publisher installers. After Authenticode provisioning is complete, validate that the downloaded installer has a valid Bodhi publisher signature before installing.
 
 ## After Installing
 
-1. Open Tolaria.
+1. Open Bodhi.
 2. Choose the Getting Started vault if you want a guided sample.
 3. Or open an existing folder of Markdown files as a vault.
 4. Use the command palette with `Cmd+K` on macOS or `Ctrl+K` on Linux and Windows.

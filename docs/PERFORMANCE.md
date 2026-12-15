@@ -1,6 +1,6 @@
 # Performance Regression Harness
 
-Tolaria's core performance gate measures milestones a user can perceive in an isolated
+Bodhi's core performance gate measures milestones a user can perceive in an isolated
 Chromium session. It uses deterministic in-memory vault fixtures, one discarded warmup,
 five measured samples, median budgets, and p90 diagnostics. The gate never reads or
 modifies a real vault.
@@ -300,7 +300,7 @@ threshold never changes without measured numbers, and never rises just to make `
 `pnpm bench:web` (after `pnpm build:web`) measures the web app against a generated
 6,000-note vault: `apps/server/scripts/seed-test-remote.ts` writes 5,996 filler notes plus
 its four hand-written notes into a throwaway git remote under the system temp directory,
-a Tolaria server serves it on loopback, and one headless Chromium session drives the static
+a Bodhi server serves it on loopback, and one headless Chromium session drives the static
 bundle. It never reads a real vault. CircleCI runs it in the single-container `web-bench`
 job, in parallel with `web-gates`; the job fails when any measurement is over its budget.
 Every run prints the table in the job log and stores `big-vault.json` and `big-vault.md`

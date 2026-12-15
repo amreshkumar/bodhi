@@ -3,7 +3,7 @@ type: Note
 _organized: true
 ---
 
-# Tolaria Web Security Threat Model
+# Bodhi Web Security Threat Model
 
 **Scope:** This document covers the open-source components in the `refactoringhq/tolaria` repository:
 - `apps/server` - AGPL vault/sync server (file API, Yjs collaboration websocket, blob storage)
@@ -14,7 +14,7 @@ _organized: true
 
 ## Architecture Overview
 
-The Tolaria web architecture consists of:
+The Bodhi web architecture consists of:
 
 1. **Server** (`apps/server`): Node.js HTTP server that manages:
    - File API (REST-style vault operations)

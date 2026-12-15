@@ -1,4 +1,4 @@
-// Tolaria VitePress theme: the tolaria-landing look (Refactoring brand tokens, Inter / Inter Tight / Refactoring Sans,
+// Bodhi VitePress theme: the tolaria-landing look (Refactoring brand tokens, Inter / Inter Tight / Refactoring Sans,
 // primary blue with white text, frosted nav with the drop + wordmark, filled Phosphor icons, the ASCII field).
 // Extends vitepress/theme-without-fonts: the brand Inter comes from ./fonts, so VitePress's bundled Inter is not loaded twice.
 // Source of truth: refactoringhq/tolaria-landing packages/vitepress-theme. Copy, don't edit in place (see README).

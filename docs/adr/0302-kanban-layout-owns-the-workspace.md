@@ -9,7 +9,7 @@ Platform: desktop
 
 ## Context
 
-ADR 0301 registered List and Kanban as collection layouts. QA of the first Kanban showed that a board squeezed into the note-list column, a separate layout row and native selects did not feel like part of Tolaria. The board needs the whole workspace, the note editor has to stay one click away, and layout controls belong with the existing note-list actions.
+ADR 0301 registered List and Kanban as collection layouts. QA of the first Kanban showed that a board squeezed into the note-list column, a separate layout row and native selects did not feel like part of Bodhi. The board needs the whole workspace, the note editor has to stay one click away, and layout controls belong with the existing note-list actions.
 
 ## Decision
 
