@@ -1,0 +1,231 @@
+/*
+ * Android viewer: phone chrome on top of the shared shell's phone layout (TOL-193, TOL-417).
+ * Loaded after the shell's styles, only in the APK. Loosely follows Material 3: one 64px
+ * top app bar per screen, 48px touch targets, 16-20px side margins, 16px body text.
+ *
+ * The shell's Tailwind utilities live in cascade layers, where `!important` outranks unlayered
+ * rules. These rules sit in a layer named before all others (index.html declares it first), and
+ * for important declarations the first layer wins, so every declaration here is !important.
+ */
+
+@layer android-viewer {
+	:root {
+		--android-app-bar-height: 64px !important;
+		--android-touch-target: 48px !important;
+	}
+
+	/* Things a read-only phone viewer cannot use: desktop status bar, AI agents, promo banners. */
+	[data-testid="app-bottom-banner-stack"],
+	[data-testid="ai-workspace-floating-button"],
+	footer[data-testid="status-bar"],
+	/* Writes: the viewer never changes the vault. */
+	.app__note-list button[aria-label="Create new note"],
+	.breadcrumb-bar button[aria-label="Add to favorites"],
+	.breadcrumb-bar button[aria-label="Remove from favorites"],
+	.breadcrumb-bar button[aria-label="Set note as organized"],
+	.breadcrumb-bar [data-testid="breadcrumb-sync-button"],
+	.breadcrumb-bar [data-testid="breadcrumb-reveal-file"],
+	.breadcrumb-bar [data-testid="breadcrumb-copy-file-path"],
+	/* The sidebar's desktop header (collapse, history): Android's back gesture covers it. */
+	.app__sidebar
+	button:is(
+		[aria-label="Create view"],
+		[aria-label="Create new type"],
+		[aria-label="Create folder"]
+	),
+	html[data-phone-pane] .app__sidebar .sidebar-heading {
+		display: none !important;
+	}
+
+	/*
+	 * Edge to edge: the page draws under the status and navigation bars and pads itself by
+	 * their size (set from Android in main.ts). The padding takes the colour of the bar
+	 * beneath it, as Material's top app bar does.
+	 */
+	html[data-phone-pane] .app-shell {
+		padding-top: max(
+			env(safe-area-inset-top),
+			var(--android-inset-top, 0px)
+		) !important;
+		padding-bottom: max(
+			env(safe-area-inset-bottom),
+			var(--android-inset-bottom, 0px)
+		) !important;
+		background: var(--background) !important;
+	}
+
+	html[data-phone-pane="list"] .app-shell {
+		background: var(--surface-note-list) !important;
+	}
+
+	html[data-phone-pane="navigation"] .app-shell {
+		background: var(--surface-sidebar) !important;
+	}
+
+	/* In dark mode the shell lifts the document a step inside .app (src/index.css); match it. */
+	html.dark[data-phone-pane="note"] .app-shell {
+		background: var(--gray-800) !important;
+	}
+
+	/* Full-screen panes: no desktop card corners against the system bars. */
+	html[data-phone-pane] .app-shell :is(.app__note-list, .app__editor, .editor) {
+		border-radius: 0 !important;
+	}
+
+	/* ---- Top app bars: the navigation/back button sits inside the screen's own header. ---- */
+
+	/* Only the pane on screen: the hidden one keeps the shell's absolute positioning. */
+	html[data-phone-pane="list"] .app-shell .app__note-list,
+	html[data-phone-pane="note"] .app-shell .app__editor {
+		position: relative !important;
+	}
+
+	html[data-phone-pane]
+		.app-shell
+		:is(
+			.app__note-list > .app__phone-navigation-bar,
+			.app__editor > .app__phone-back-bar
+		) {
+		position: absolute !important;
+		top: 0 !important;
+		left: 0 !important;
+		z-index: 22 !important;
+		height: var(--android-app-bar-height) !important;
+		padding: 0 4px !important;
+		border: 0 !important;
+		background: transparent !important;
+	}
+
+	/* Note actions get full touch targets around the same icons. */
+	html[data-phone-pane]
+		.app-shell
+		.breadcrumb-bar__actions
+		[data-slot="button"] {
+		min-width: var(--android-touch-target) !important;
+		min-height: var(--android-touch-target) !important;
+	}
+
+	/* Icon-only buttons: the label stays for screen readers through aria-label. */
+	html[data-phone-pane]
+		.app-shell
+		:is(.app__note-list > .app__phone-navigation-bar, .app__phone-back-bar)
+		[data-slot="button"] {
+		width: var(--android-touch-target) !important;
+		height: var(--android-touch-target) !important;
+		padding: 0 !important;
+		font-size: 0 !important;
+		gap: 0 !important;
+		border-radius: 999px !important;
+	}
+
+	html[data-phone-pane]
+		.app-shell
+		:is(.app__phone-navigation-bar, .app__phone-back-bar)
+		svg {
+		width: 24px !important;
+		height: 24px !important;
+	}
+
+	/* In the drawer, "‹ Notes" stays labelled and reads as the drawer's title. */
+	html[data-phone-pane="navigation"]
+		.app-shell
+		.app__sidebar
+		.app__phone-navigation-bar {
+		flex-basis: var(--android-app-bar-height) !important;
+		padding: 0 8px !important;
+	}
+
+	html[data-phone-pane="navigation"]
+		.app-shell
+		.app__sidebar
+		.app__phone-navigation-bar
+		[data-slot="button"] {
+		min-height: var(--android-touch-target) !important;
+		font-size: 18px !important;
+		font-weight: 600 !important;
+		gap: 12px !important;
+	}
+
+	/* Note list header: one row, title left, actions right. */
+	html[data-phone-pane]
+		.app-shell
+		.app__note-list
+		:has(> div > .note-list-general-actions) {
+		min-height: var(--android-app-bar-height) !important;
+		height: var(--android-app-bar-height) !important;
+		flex-wrap: nowrap !important;
+		padding: 0 4px 0 56px !important;
+		background: var(--surface-note-list) !important;
+	}
+
+	html[data-phone-pane]
+		.app-shell
+		.app__note-list
+		:has(> div > .note-list-general-actions)
+		> div:first-child {
+		flex: 1 1 auto !important;
+		min-width: 0 !important;
+	}
+
+	html[data-phone-pane]
+		.app-shell
+		.app__note-list
+		:has(> .note-list-general-actions) {
+		width: auto !important;
+		margin-left: 0 !important;
+		gap: 0 !important;
+	}
+
+	html[data-phone-pane]
+		.app-shell
+		.app__note-list
+		:has(> div > .note-list-general-actions)
+		h3 {
+		font-size: 20px !important;
+		font-weight: 600 !important;
+	}
+
+	/* Note header: back, the note's type, then the actions. */
+	html[data-phone-pane] .app-shell .breadcrumb-bar {
+		min-height: var(--android-app-bar-height) !important;
+		padding: 0 4px 0 56px !important;
+		border-bottom: 1px solid var(--border-primary) !important;
+	}
+
+	/* The filename and its "›" repeat the note's title; the type alone gives context. */
+	html[data-phone-pane]
+		.app-shell
+		.breadcrumb-bar
+		span[aria-hidden="true"]:has(
+			+ div [data-testid="breadcrumb-filename-trigger"]
+		),
+	html[data-phone-pane]
+		.app-shell
+		.breadcrumb-bar
+		div:has(> div > [data-testid="breadcrumb-filename-trigger"]) {
+		display: none !important;
+	}
+
+	/* ---- Reading: a wider text column and body-size text. ---- */
+
+	html[data-phone-pane] .app-shell .editor-content-wrapper {
+		padding: 0 !important;
+	}
+
+	html[data-phone-pane] .app-shell .bn-editor {
+		/* BlockNote indents blocks 8px for its drag handles: 12 + 8 matches the 20px right margin. */
+		padding: 16px 20px 96px 12px !important;
+		font-size: 16px !important;
+		line-height: 1.6 !important;
+	}
+
+	html[data-phone-pane] .app-shell .bn-editor h1.bn-inline-content {
+		font-size: 28px !important;
+		line-height: 1.25 !important;
+	}
+
+	/* No hover-only drag handles on a touch screen. */
+	html[data-phone-pane] .bn-side-menu {
+		display: none !important;
+	}
+}

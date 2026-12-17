@@ -17,6 +17,9 @@ const assetsDir = `${repoRoot}apps/android/app/src/main/assets`;
 const shellDir = `${assetsDir}/www`;
 const demoDir = `${assetsDir}/demo-vault`;
 const BRIDGE_TAG = '<script src="/android-bridge.js"></script>';
+const STYLE_TAG = '<link rel="stylesheet" href="/android.css" />';
+// Names the phone styles' layer before the shell's, so their !important rules win (android.css).
+const LAYER_TAG = "<style>@layer android-viewer;</style>";
 // Web-only files: the offline worker, the collaboration spike page, source maps.
 const SKIPPED = [/service-worker\.js$/, /collab\.html$/, /\.map$/, /\/apps$/];
 
@@ -56,15 +59,20 @@ function bundleBridge() {
 function injectBridge() {
 	const indexPath = `${shellDir}/index.html`;
 	const html = readFileSync(indexPath, "utf8");
-	if (!html.includes('<meta charset="UTF-8" />'))
+	if (!html.includes('<meta charset="UTF-8" />') || !html.includes("</head>"))
 		throw new Error("index.html changed shape: cannot place the bridge");
-	writeFileSync(
-		indexPath,
-		html.replace(
-			'<meta charset="UTF-8" />',
-			`<meta charset="UTF-8" />\n    ${BRIDGE_TAG}`,
-		),
+	cpSync(
+		`${repoRoot}apps/android/bridge/android.css`,
+		`${shellDir}/android.css`,
 	);
+	// The phone styles go last in <head>, after the shell's own stylesheets.
+	const withBridge = html
+		.replace(
+			'<meta charset="UTF-8" />',
+			`<meta charset="UTF-8" />\n    ${LAYER_TAG}\n    ${BRIDGE_TAG}`,
+		)
+		.replace("</head>", `  ${STYLE_TAG}\n  </head>`);
+	writeFileSync(indexPath, withBridge);
 }
 
 function copyDemoVault() {

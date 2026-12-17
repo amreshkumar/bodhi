@@ -9,9 +9,16 @@ final class VaultBridge {
     private static final String TAG = "TolariaVault";
 
     private final VaultSource source;
+    private final SystemBars.PageInsets insets;
 
-    VaultBridge(VaultSource source) {
+    VaultBridge(VaultSource source, SystemBars.PageInsets insets) {
         this.source = source;
+        this.insets = insets;
+    }
+
+    @JavascriptInterface
+    public String systemInsets() {
+        return insets.json();
     }
 
     @JavascriptInterface

@@ -10,6 +10,8 @@ import {
 export interface NativeVaultBridge {
 	vaultName(): string;
 	listMarkdownFiles(): string;
+	/** `{"top": 24, "bottom": 48}` in CSS pixels; absent in older builds. */
+	systemInsets?(): string;
 }
 
 type Handler = (args?: Record<string, unknown>) => unknown;

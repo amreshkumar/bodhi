@@ -3,9 +3,16 @@ import {
 	type NativeVaultBridge,
 	vaultRootFor,
 } from "./androidBridge";
+import { followLinksOnTap } from "./linkTaps";
+import { keepKeyboardSuppressed } from "./readOnlyKeyboard";
+import { applySystemInsets, parseSystemInsets } from "./systemInsets";
 
 type Handlers = Record<string, unknown>;
-type AndroidWindow = Window & { TolariaAndroid?: NativeVaultBridge };
+type AndroidWindow = Window & {
+	TolariaAndroid?: NativeVaultBridge;
+	/** Android calls this when the system bars change size (rotation, gesture vs buttons). */
+	__tolariaAndroidInsets?: (json: string) => void;
+};
 
 /**
  * Runs before the shell's modules. The shell assigns its demo handlers to
@@ -39,6 +46,8 @@ function refuseDevApi(win: AndroidWindow): void {
 // Local CLI agents and Git cannot run on a phone, so their desktop prompts never apply here.
 const AI_ONBOARDING_KEY = "tolaria:ai-agents-onboarding-dismissed";
 const VAULT_CONFIG_PREFIX = "laputa:vault-config:";
+// Android apps follow the system's dark theme unless the user picks one in Settings.
+const THEME_STORAGE_KEY = "tolaria-theme";
 
 function withoutGitPrompt(raw: string | null): string {
 	const config = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
@@ -48,6 +57,8 @@ function withoutGitPrompt(raw: string | null): string {
 function skipDesktopOnboarding(win: AndroidWindow, vaultRoot: string): void {
 	try {
 		win.localStorage.setItem(AI_ONBOARDING_KEY, "1");
+		if (!win.localStorage.getItem(THEME_STORAGE_KEY))
+			win.localStorage.setItem(THEME_STORAGE_KEY, "system");
 		const configKey = `${VAULT_CONFIG_PREFIX}${vaultRoot}`;
 		win.localStorage.setItem(
 			configKey,
@@ -58,12 +69,29 @@ function skipDesktopOnboarding(win: AndroidWindow, vaultRoot: string): void {
 	}
 }
 
+function followSystemInsets(
+	win: AndroidWindow,
+	bridge: NativeVaultBridge,
+): void {
+	const root = win.document.documentElement;
+	applySystemInsets(root, parseSystemInsets(bridge.systemInsets?.()));
+	win.__tolariaAndroidInsets = (json) =>
+		applySystemInsets(root, parseSystemInsets(json));
+}
+
 export function installAndroidBridge(win: AndroidWindow): boolean {
 	const bridge = win.TolariaAndroid;
 	if (!bridge) return false;
 	installHandlers(win, createAndroidHandlers(bridge));
 	refuseDevApi(win);
 	skipDesktopOnboarding(win, vaultRootFor(bridge.vaultName()));
+	followSystemInsets(win, bridge);
+	followLinksOnTap(win);
+	win.addEventListener(
+		"DOMContentLoaded",
+		() => keepKeyboardSuppressed(win.document),
+		{ once: true },
+	);
 	return true;
 }
 

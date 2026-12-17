@@ -28,6 +28,15 @@ That runs two steps you can also run alone:
 | `VaultBridge` (`window.TolariaAndroid`) | Lists every `.md` file in the vault, with its text, for the page. |
 | `bridge/` (TypeScript) | Loaded before the shell: indexes those files with `@tolaria/vault-index` and answers the shell's vault commands (`list_vault`, `get_note_content`, `search_vault`, ...) in place of the demo data. |
 
+## Phone styling
+
+The shell already has a phone layout (list, note, drawer). The viewer adds a thin layer on top, loosely after Material 3, without touching `src/`:
+
+- `bridge/android.css`: 64dp app bars with 48dp icon buttons, one-row list header, 16px reading text, and hides desktop-only chrome (status bar, banners, AI button, create and Git actions). Its rules sit in the cascade layer `android-viewer`, declared before Tailwind's, and every declaration is `!important`: for important rules the earliest layer wins, and that is the only way to beat Tailwind's `!` utilities from outside the shell. Biome flags each `!important`; that is the deliberate tradeoff.
+- Edge to edge: the native side reports the status and navigation bar heights (`systemInsets()`), and the page pads itself with `--android-inset-top/bottom`, so the bars take the color of the pane under them.
+- Follows the system light or dark theme, and the system bar icons follow it too.
+- `readOnlyKeyboard.ts` keeps the keyboard closed when you tap a note; `linkTaps.ts` makes a plain tap follow a link (the shell otherwise needs Ctrl/Cmd+click).
+
 ## Not there yet
 
 Editing (changes stay in memory until the app closes), images and other attachments from the vault, Git and sync, and incremental reads for very large vaults.

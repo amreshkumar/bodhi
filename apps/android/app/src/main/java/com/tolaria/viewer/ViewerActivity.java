@@ -15,6 +15,7 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import androidx.activity.ComponentActivity;
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -25,12 +26,14 @@ public final class ViewerActivity extends ComponentActivity {
     /** After this many crashes in a row the viewer gives up rather than loop. */
     private static final int MAX_SHELL_RESTARTS = 2;
 
+    private final SystemBars.PageInsets pageInsets = new SystemBars.PageInsets();
     private VaultSource source;
     private int shellRestarts;
     private WebView webView;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         source = VaultChoice.sourceFor(this, getIntent());
         showShell(savedInstanceState);
@@ -45,8 +48,9 @@ public final class ViewerActivity extends ComponentActivity {
 
     private void showShell(@Nullable Bundle savedState) {
         webView = createWebView(source);
-        SystemBarPadding.apply(webView);
+        SystemBars.shareWithPage(webView, pageInsets);
         setContentView(webView);
+        SystemBars.matchTheme(getWindow(), webView);
         if (savedState == null || webView.restoreState(savedState) == null) {
             webView.loadUrl(ShellAssets.START_URL);
         }
@@ -72,7 +76,9 @@ public final class ViewerActivity extends ComponentActivity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        view.addJavascriptInterface(new VaultBridge(source), VaultBridge.JS_NAME);
+        // No white flash before the page paints, in either theme.
+        view.setBackgroundColor(getColor(R.color.surface));
+        view.addJavascriptInterface(new VaultBridge(source, pageInsets), VaultBridge.JS_NAME);
         view.setWebViewClient(new ShellClient(ShellAssets.loader(this)));
         return view;
     }
