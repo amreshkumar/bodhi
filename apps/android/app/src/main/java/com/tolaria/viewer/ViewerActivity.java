@@ -1,0 +1,125 @@
+package com.tolaria.viewer;
+
+import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.util.Log;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.webkit.WebViewAssetLoader;
+
+/** Hosts the shared Tolaria shell (the web build) and hands it the chosen vault. */
+public final class ViewerActivity extends ComponentActivity {
+    /** After this many crashes in a row the viewer gives up rather than loop. */
+    private static final int MAX_SHELL_RESTARTS = 2;
+
+    private VaultSource source;
+    private int shellRestarts;
+    private WebView webView;
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        source = VaultChoice.sourceFor(this, getIntent());
+        showShell(savedInstanceState);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (webView.canGoBack()) webView.goBack();
+                else finish();
+            }
+        });
+    }
+
+    private void showShell(@Nullable Bundle savedState) {
+        webView = createWebView(source);
+        SystemBarPadding.apply(webView);
+        setContentView(webView);
+        if (savedState == null || webView.restoreState(savedState) == null) {
+            webView.loadUrl(ShellAssets.START_URL);
+        }
+    }
+
+    /** A crashed page takes its WebView with it: start a fresh one instead of closing the app. */
+    private void replaceCrashedShell(WebView crashed) {
+        crashed.destroy();
+        if (++shellRestarts > MAX_SHELL_RESTARTS) {
+            Toast.makeText(this, R.string.shell_crashed, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        Log.w("TolariaViewer", "The page crashed; reloading the shell");
+        showShell(null);
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private WebView createWebView(VaultSource source) {
+        WebView view = new WebView(this);
+        WebSettings settings = view.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        view.addJavascriptInterface(new VaultBridge(source), VaultBridge.JS_NAME);
+        view.setWebViewClient(new ShellClient(ShellAssets.loader(this)));
+        return view;
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        webView.saveState(outState);
+    }
+
+    @Override
+    protected void onDestroy() {
+        webView.destroy();
+        super.onDestroy();
+    }
+
+    /** Serves the packed shell; links that leave it open in the browser. */
+    private final class ShellClient extends WebViewClient {
+        private final WebViewAssetLoader loader;
+
+        ShellClient(WebViewAssetLoader loader) {
+            this.loader = loader;
+        }
+
+        @Nullable
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            return loader.shouldInterceptRequest(request.getUrl());
+        }
+
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            if (view == webView) replaceCrashedShell(view);
+            else view.destroy();
+            return true;
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            Uri url = request.getUrl();
+            if (url.toString().startsWith(ShellAssets.ORIGIN)) return false;
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, url));
+            } catch (ActivityNotFoundException error) {
+                Log.w("TolariaViewer", "No app opens " + url.getScheme() + " links", error);
+            }
+            return true;
+        }
+    }
+}

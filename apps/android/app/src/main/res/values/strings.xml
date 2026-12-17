@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tolaria Viewer</string>
+    <string name="picker_title">Open a vault</string>
+    <string name="picker_body">Pick the folder that holds your Markdown notes. Tolaria shows them read-only: nothing in the folder is changed.</string>
+    <string name="open_folder">Open vault folder</string>
+    <string name="open_demo">Try the demo vault</string>
+    <string name="continue_vault">Continue with %1$s</string>
+    <string name="folder_unreadable">That folder could not be opened. Pick it again.</string>
+    <string name="shell_crashed">The viewer stopped unexpectedly. Update Android System WebView and try again.</string>
+</resources>

@@ -1,0 +1,31 @@
+package com.tolaria.viewer;
+
+import android.util.Log;
+import android.webkit.JavascriptInterface;
+
+/** `window.TolariaAndroid`: what apps/android/bridge/androidBridge.ts reads the vault through. */
+final class VaultBridge {
+    static final String JS_NAME = "TolariaAndroid";
+    private static final String TAG = "TolariaVault";
+
+    private final VaultSource source;
+
+    VaultBridge(VaultSource source) {
+        this.source = source;
+    }
+
+    @JavascriptInterface
+    public String vaultName() {
+        return source.name();
+    }
+
+    @JavascriptInterface
+    public String listMarkdownFiles() {
+        try {
+            return source.listMarkdownFiles().toString();
+        } catch (Exception error) {
+            Log.e(TAG, "Could not read the vault", error);
+            return "[]";
+        }
+    }
+}
