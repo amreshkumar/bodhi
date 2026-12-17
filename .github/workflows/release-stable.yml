@@ -15,6 +15,9 @@ jobs:
   # Phase 1: Compute the stable version string once
   # ─────────────────────────────────────────────────────────────
   version:
+    # Publishing needs Bodhi's own signing and telemetry secrets; set the repo variable
+    # BODHI_RELEASES=true once they exist (see docs/RELEASING-BODHI.md).
+    if: vars.BODHI_RELEASES == 'true'
     name: Compute stable version
     runs-on: ubuntu-latest
     outputs:
@@ -155,7 +158,7 @@ jobs:
         run: |
           REPO="${GITHUB_REPOSITORY}"
           REPO_NAME="${REPO#*/}"
-          PAGES_URL="https://refactoringhq.github.io/${REPO_NAME}/"
+          PAGES_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}/"
 
           find_required() {
             local patterns=("$@")

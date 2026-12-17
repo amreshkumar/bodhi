@@ -2,7 +2,7 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Tolaria",
   "version": "0.1.0",
-  "identifier": "club.refactoring.tolaria",
+  "identifier": "com.amreshkumar.bodhi",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5202",
@@ -85,7 +85,7 @@
     },
     "updater": {
       "endpoints": [
-        "https://refactoringhq.github.io/tolaria/stable/latest.json"
+        "https://amreshkumar.github.io/bodhi/stable/latest.json"
       ],
       "windows": {
         "installMode": "passive"

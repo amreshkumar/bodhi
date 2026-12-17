@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regression guard for the tolaria.md 404 (Release Alpha republished Pages
+# Regression guard for the Pages-root 404 (Release Alpha republished Pages
 # without the landing). Checks the site verifier and that every Pages
 # publisher goes through scripts/build-pages-site.sh.
 set -euo pipefail
@@ -20,7 +20,7 @@ make_site() {
   local dir="$work/$1"
   mkdir -p "$dir/docs" "$dir/download" "$dir/stable/download" "$dir/releases" "$dir/alpha"
   printf '%s\n' "$landing" > "$dir/index.html"
-  for file in CNAME docs/index.html download/index.html stable/download/index.html releases/index.html \
+  for file in docs/index.html download/index.html stable/download/index.html releases/index.html \
     latest.json latest-canary.json alpha/latest.json stable/latest.json; do
     echo '{}' > "$dir/$file"
   done
@@ -55,7 +55,7 @@ expect_failure "fails when root is a VitePress page" "$site" "VitePress page, no
 site=$(make_site other-root); echo '<title>Something else</title>' > "$site/index.html"
 expect_failure "fails when root differs from the landing build" "$site" "not the landing build"
 
-for file in latest.json latest-canary.json alpha/latest.json stable/latest.json CNAME docs/index.html; do
+for file in latest.json latest-canary.json alpha/latest.json stable/latest.json docs/index.html; do
   site=$(make_site "missing-${file//\//-}"); rm "$site/$file"
   expect_failure "fails when $file is missing" "$site" "missing $file"
 done
@@ -88,7 +88,7 @@ else
 fi
 stable_pages=.github/workflows/deploy-stable-pages.yml
 if grep -q 'workflows: \["Release (Stable)"\]' "$stable_pages" 2>/dev/null \
-  && grep -q 'bash scripts/verify-live-update-manifest.sh https://tolaria.md/stable/latest.json ' "$stable_pages"; then
+  && grep -q 'bash scripts/verify-live-update-manifest.sh "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#\*/}/stable/latest.json"' "$stable_pages"; then
   pass "stable releases deploy Pages and verify the live stable manifest"
 else
   fail "$stable_pages must deploy after Release (Stable) and verify the live stable/latest.json"
