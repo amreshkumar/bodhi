@@ -6,6 +6,7 @@
 
 export type BackAction =
 	| "close-overlay"
+	| "close-panel"
 	| "note-to-list"
 	| "drawer-to-list"
 	| "leave-app";
