@@ -10,6 +10,7 @@ final class VaultBridge {
 
     private final VaultSource source;
     private final SystemBars.PageInsets insets;
+    private volatile boolean darkTheme;
 
     VaultBridge(VaultSource source, SystemBars.PageInsets insets) {
         this.source = source;
@@ -19,6 +20,16 @@ final class VaultBridge {
     @JavascriptInterface
     public String systemInsets() {
         return insets.json();
+    }
+
+    /** The page follows this rather than the WebView's own colour-scheme answer (systemTheme.ts). */
+    @JavascriptInterface
+    public boolean isDarkTheme() {
+        return darkTheme;
+    }
+
+    void setDarkTheme(boolean dark) {
+        darkTheme = dark;
     }
 
     @JavascriptInterface

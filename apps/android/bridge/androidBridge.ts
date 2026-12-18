@@ -12,6 +12,8 @@ export interface NativeVaultBridge {
 	listMarkdownFiles(): string;
 	/** `{"top": 24, "bottom": 48}` in CSS pixels; absent in older builds. */
 	systemInsets?(): string;
+	/** The system night mode, which the page follows (systemTheme.ts). */
+	isDarkTheme?(): boolean;
 }
 
 type Handler = (args?: Record<string, unknown>) => unknown;

@@ -3,6 +3,7 @@ package com.tolaria.viewer;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -30,6 +31,7 @@ public final class ViewerActivity extends ComponentActivity {
     private VaultSource source;
     private int shellRestarts;
     private WebView webView;
+    private VaultBridge bridge;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -78,9 +80,25 @@ public final class ViewerActivity extends ComponentActivity {
         settings.setAllowContentAccess(false);
         // No white flash before the page paints, in either theme.
         view.setBackgroundColor(getColor(R.color.surface));
-        view.addJavascriptInterface(new VaultBridge(source, pageInsets), VaultBridge.JS_NAME);
+        bridge = new VaultBridge(source, pageInsets);
+        bridge.setDarkTheme(SystemBars.isDark(getResources().getConfiguration()));
+        view.addJavascriptInterface(bridge, VaultBridge.JS_NAME);
         view.setWebViewClient(new ShellClient(ShellAssets.loader(this)));
         return view;
+    }
+
+    /** The viewer stays open through a system theme change (uiMode in the manifest): pass it on. */
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        boolean dark = SystemBars.isDark(newConfig);
+        if (dark == bridge.isDarkTheme()) return;
+        bridge.setDarkTheme(dark);
+        SystemBars.matchTheme(getWindow(), webView);
+        webView.setBackgroundColor(getColor(R.color.surface));
+        getWindow().getDecorView().setBackgroundColor(getColor(R.color.surface));
+        webView.evaluateJavascript(
+            "window.__tolariaAndroidTheme && window.__tolariaAndroidTheme(" + dark + ")", null);
     }
 
     @Override

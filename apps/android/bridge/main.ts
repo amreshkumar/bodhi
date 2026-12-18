@@ -6,6 +6,7 @@ import {
 import { followLinksOnTap } from "./linkTaps";
 import { keepKeyboardSuppressed } from "./readOnlyKeyboard";
 import { applySystemInsets, parseSystemInsets } from "./systemInsets";
+import { followNativeTheme } from "./systemTheme";
 
 type Handlers = Record<string, unknown>;
 type AndroidWindow = Window & {
@@ -46,7 +47,8 @@ function refuseDevApi(win: AndroidWindow): void {
 // Local CLI agents and Git cannot run on a phone, so their desktop prompts never apply here.
 const AI_ONBOARDING_KEY = "tolaria:ai-agents-onboarding-dismissed";
 const VAULT_CONFIG_PREFIX = "laputa:vault-config:";
-// Android apps follow the system's dark theme unless the user picks one in Settings.
+// The viewer always follows the system theme: it has no Settings screen, and the first
+// release let the shell save "light" as if the user had chosen it.
 const THEME_STORAGE_KEY = "tolaria-theme";
 
 function withoutGitPrompt(raw: string | null): string {
@@ -57,8 +59,7 @@ function withoutGitPrompt(raw: string | null): string {
 function skipDesktopOnboarding(win: AndroidWindow, vaultRoot: string): void {
 	try {
 		win.localStorage.setItem(AI_ONBOARDING_KEY, "1");
-		if (!win.localStorage.getItem(THEME_STORAGE_KEY))
-			win.localStorage.setItem(THEME_STORAGE_KEY, "system");
+		win.localStorage.setItem(THEME_STORAGE_KEY, "system");
 		const configKey = `${VAULT_CONFIG_PREFIX}${vaultRoot}`;
 		win.localStorage.setItem(
 			configKey,
@@ -87,6 +88,7 @@ export function installAndroidBridge(win: AndroidWindow): boolean {
 	skipDesktopOnboarding(win, vaultRootFor(bridge.vaultName()));
 	followSystemInsets(win, bridge);
 	followLinksOnTap(win);
+	if (bridge.isDarkTheme) followNativeTheme(win, bridge.isDarkTheme());
 	win.addEventListener(
 		"DOMContentLoaded",
 		() => keepKeyboardSuppressed(win.document),

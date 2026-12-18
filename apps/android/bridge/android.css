@@ -38,6 +38,16 @@
 	}
 
 	/*
+	 * Hover and the keyboard highlight have no meaning on a touchscreen, and Android leaves its
+	 * emulated mouse where the last tap was, so the row under it would look selected for good.
+	 * Only the open note is marked.
+	 */
+	.app__note-list [role="option"][data-note-path][aria-selected="false"] {
+		background-color: transparent !important;
+		-webkit-tap-highlight-color: transparent !important;
+	}
+
+	/*
 	 * Edge to edge: the page draws under the status and navigation bars and pads itself by
 	 * their size (set from Android in main.ts). The padding takes the colour of the bar
 	 * beneath it, as Material's top app bar does.

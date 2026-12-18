@@ -25,11 +25,14 @@ final class SystemBars {
      * these too; setting them from the configuration keeps them right on every API level.
      */
     static void matchTheme(Window window, View root) {
-        int nightBits = root.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        boolean light = nightBits != Configuration.UI_MODE_NIGHT_YES;
+        boolean light = !isDark(root.getResources().getConfiguration());
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, root);
         controller.setAppearanceLightStatusBars(light);
         controller.setAppearanceLightNavigationBars(light);
+    }
+
+    static boolean isDark(Configuration configuration) {
+        return (configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 
     /** Native screens: keep every child clear of the bars, cutouts and keyboard. */
