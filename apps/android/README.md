@@ -41,7 +41,7 @@ The shell already has a phone layout (list, note, drawer). The viewer adds a thi
 - `bridge/android.css`: 64dp app bars with 48dp icon buttons, one-row list header, 16px reading text, and hides desktop-only chrome (status bar, banners, AI button, create and Git actions). Its rules sit in the cascade layer `android-viewer`, declared before Tailwind's, and every declaration is `!important`: for important rules the earliest layer wins, and that is the only way to beat Tailwind's `!` utilities from outside the shell. Biome flags each `!important`; that is the deliberate tradeoff.
 - Edge to edge: the native side reports the status and navigation bar heights (`systemInsets()`), and the page pads itself with `--android-inset-top/bottom`, so the bars take the color of the pane under them.
 - Always follows the system light or dark theme, also when it flips while the viewer is open: Android tells the page (`isDarkTheme()`, `__tolariaAndroidTheme`) and `systemTheme.ts` answers the shell's colour-scheme query from that, since WebView builds differ in whether they follow the app's night mode.
-- Note rows show no hover or keyboard highlight: Android leaves an emulated mouse where the last tap was, which made a second row look selected.
+- The note list shows no selection: no hover or keyboard highlight (Android leaves an emulated mouse where the last tap was), and not the desktop's raised card for the open note, which on a one-pane phone screen lingered on a note you had left, across restarts too.
 - `readOnlyKeyboard.ts` keeps the keyboard closed when you tap a note; `linkTaps.ts` makes a plain tap follow a link (the shell otherwise needs Ctrl/Cmd+click).
 
 ## Not there yet

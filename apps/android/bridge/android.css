@@ -48,6 +48,61 @@
 	}
 
 	/*
+	 * The list marks the open note because on desktop the note sits beside it. A phone shows one
+	 * pane at a time, so the mark lingered on a note you were no longer reading, and the shell
+	 * reopens the last note at launch, so it survived restarts. On a single-pane screen the list
+	 * carries no selection (Material list-detail), so the open note's row looks like the rest.
+	 */
+	html[data-phone-pane]
+		.app__note-list
+		[role="option"][data-note-path][aria-selected="true"] {
+		background-color: transparent !important;
+		/* The desktop lifts it into a card that merges with the editor beside it. */
+		background-image: none !important;
+		box-shadow: none !important;
+		clip-path: none !important;
+		z-index: auto !important;
+		border-left-width: 0 !important;
+		padding-left: 16px !important;
+		-webkit-tap-highlight-color: transparent !important;
+	}
+
+	/* The card also hid its own divider and the one above it. */
+	html[data-phone-pane]
+		.app__note-list
+		[role="option"][data-note-path][aria-selected="true"],
+	html[data-phone-pane]
+		.app__note-list
+		[data-item-index]:has(+ [data-item-index] [aria-selected="true"])
+		[role="option"][data-note-path] {
+		border-image-source: linear-gradient(
+			to right,
+			transparent,
+			var(--panel-divider, var(--border-default)) 35% 65%,
+			transparent
+		) !important;
+	}
+
+	html[data-phone-pane]
+		.app__note-list
+		[aria-selected="true"]
+		[data-testid="note-snippet"] {
+		color: var(--muted-foreground) !important;
+	}
+
+	/* The scroll shadow's cover took the card's colour when the first note was the open one. */
+	html[data-phone-pane] .app__note-list [data-virtuoso-scroller]::after {
+		background: var(--surface-note-list) !important;
+	}
+
+	html[data-phone-pane]
+		.app__note-list
+		[aria-selected="true"]
+		[data-testid="note-title-row"] {
+		font-weight: 500 !important;
+	}
+
+	/*
 	 * Edge to edge: the page draws under the status and navigation bars and pads itself by
 	 * their size (set from Android in main.ts). The padding takes the colour of the bar
 	 * beneath it, as Material's top app bar does.
