@@ -536,6 +536,12 @@ the shared lifecycle scheduler for foreground write-back, refresh, explicit
 retries and a bounded departure flush. iCloud delivery remains provider-owned.
 The status reports provider persistence, not cross-device delivery (ADR 0217).
 
+On Android, `TolariaLinkedFolders` (ADR 0341) provides the same functions:
+`LinkedSession` with `LinkedPlan`/`LinkedConflictPlan`, a `FileLinkedTree` working
+copy and a `DocumentLinkedTree` over the picked folder's SAF tree, plus
+`connectLinkedFolder` and `linkedWorkingCopy` for linking at import.
+`optionalLinkedFolderModule()` picks the iOS or Android module for JavaScript.
+
 `LinkedConflictPublication` marks successfully completed private resolution
 backups before retiring their journal. Best-effort cleanup retains the latest
 three and all completions within seven days. Pending, superseded, unmarked,

@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Zapisano w folderze",
   "mobile.vaults.folderLinked": "Podłączony folder. Zmiany są automatycznie zapisywane z powrotem, gdy Tolaria jest aktywna. Synchronizacją między urządzeniami zarządza iCloud lub Twój dostawca plików.",
   "mobile.vaults.folderOpenHint": "Połącz folder z aplikacji Pliki, w tym z iCloud Drive. Istniejące zaimportowane kopie pozostają lokalne; wybierz ponownie ich oryginalny folder, aby go połączyć.",
+  "mobile.vaults.folderOpenHintAndroid": "Połącz folder na tym urządzeniu. Zmiany wprowadzone w nim pojawią się tutaj, a Twoje zmiany tutaj zostaną w nim zapisane. Foldery dodane wcześniej pozostają kopiami lokalnymi; wybierz folder ponownie, aby go połączyć.",
   "mobile.vaults.folderUnavailable": "Podłączony folder jest niedostępny. Twoje zmiany są bezpieczne na tym urządzeniu. Przywróć dostęp w aplikacji Pliki, a następnie spróbuj ponownie zsynchronizować.",
   "mobile.vaults.folderPickerFailed": "Nie udało się otworzyć okna wyboru folderu. Sprawdź, czy aplikacja Pliki i Twój dostawca pamięci masowej są dostępne, a następnie spróbuj ponownie.",
   "mobile.vaults.folderReadFailed": "Nie udało się odczytać wybranego folderu. Sprawdź jego dostęp i status pobierania w aplikacji Pliki, a następnie spróbuj ponownie.",

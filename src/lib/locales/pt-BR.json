@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Salvo na pasta",
   "mobile.vaults.folderLinked": "Pasta vinculada. As alterações são salvas automaticamente enquanto o Tolaria estiver ativo. O iCloud ou o seu provedor de arquivos cuida da sincronização entre os dispositivos.",
   "mobile.vaults.folderOpenHint": "Vincule uma pasta do app Arquivos, incluindo o iCloud Drive. As cópias importadas existentes permanecem locais; selecione a pasta original delas novamente para vinculá-la.",
+  "mobile.vaults.folderOpenHintAndroid": "Vincule uma pasta deste dispositivo. As alterações feitas nela aparecem aqui, e suas edições aqui são salvas nela. Pastas adicionadas antes continuam como cópias locais; escolha a pasta de novo para vinculá-la.",
   "mobile.vaults.folderUnavailable": "A pasta vinculada está indisponível. Suas alterações estão seguras neste dispositivo. Restaure o acesso em Arquivos e tente sincronizar novamente.",
   "mobile.vaults.folderPickerFailed": "Não foi possível abrir o seletor de pastas. Verifique se o Files e seu provedor de armazenamento estão disponíveis e tente novamente.",
   "mobile.vaults.folderReadFailed": "Não foi possível ler a pasta selecionada. Verifique o status de acesso e de download dela em Arquivos e tente novamente.",

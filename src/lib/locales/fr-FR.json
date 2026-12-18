@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Enregistré dans le dossier",
   "mobile.vaults.folderLinked": "Dossier lié. Les modifications sont automatiquement réenregistrées lorsque Tolaria est actif. iCloud ou votre fournisseur de fichiers gère la synchronisation entre les appareils.",
   "mobile.vaults.folderOpenHint": "Associez un dossier depuis Fichiers, y compris iCloud Drive. Les copies importées existantes restent locales ; sélectionnez à nouveau leur dossier d'origine pour le lier.",
+  "mobile.vaults.folderOpenHintAndroid": "Liez un dossier de cet appareil. Les modifications faites dans le dossier apparaissent ici, et celles faites ici y sont enregistrées. Les dossiers ajoutés auparavant restent des copies locales ; choisissez à nouveau le dossier pour le lier.",
   "mobile.vaults.folderUnavailable": "Le dossier lié n'est pas disponible. Vos modifications sont en sécurité sur cet appareil. Rétablissez l'accès dans Fichiers, puis réessayez la synchronisation.",
   "mobile.vaults.folderPickerFailed": "Impossible d'ouvrir le sélecteur de dossiers. Vérifiez que l’application Fichiers et votre fournisseur de stockage sont disponibles, puis réessayez.",
   "mobile.vaults.folderReadFailed": "Impossible de lire le dossier sélectionné. Vérifiez son accès et son état de téléchargement dans Fichiers, puis réessayez.",

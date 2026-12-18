@@ -1,0 +1,8 @@
+{
+  "name": "tolaria-linked-folders",
+  "version": "0.1.0",
+  "description": "Tolaria Android linked-folder sync over the Storage Access Framework.",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "main": "index.js"
+}

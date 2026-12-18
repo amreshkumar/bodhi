@@ -1,13 +1,13 @@
 import { withLinkedWorkspaceSync } from "./git/workspaceOperationQueue";
 import { withSavedWorkspace } from "./git/workspaceWriteQueue";
 import {
-	type NativeWorkspaceAccessModule,
-	optionalNativeWorkspaceAccessModule,
-} from "./nativeWorkspaceAccess";
+	type LinkedFolderModule,
+	optionalLinkedFolderModule,
+} from "./linkedFolderModule";
 
 export function isWorkspaceLinked(
 	root: string | undefined,
-	native = optionalNativeWorkspaceAccessModule(),
+	native = optionalLinkedFolderModule(),
 ) {
 	if (!root) return false;
 	return native?.isWorkspaceLinked?.(root) ?? false;
@@ -15,7 +15,7 @@ export function isWorkspaceLinked(
 
 export async function syncLinkedWorkspace(
 	root: string,
-	native: NativeWorkspaceAccessModule | null = optionalNativeWorkspaceAccessModule(),
+	native: LinkedFolderModule | null = optionalLinkedFolderModule(),
 ) {
 	const sync = native?.syncLinkedWorkspace;
 	if (!sync) throw new Error("linkedFolderUnavailable");

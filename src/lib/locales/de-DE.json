@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Im Ordner gespeichert",
   "mobile.vaults.folderLinked": "Verknüpfter Ordner. Änderungen werden automatisch zurückgespeichert, während Tolaria aktiv ist. iCloud oder Ihr Dateianbieter übernimmt die Synchronisierung zwischen den Geräten.",
   "mobile.vaults.folderOpenHint": "Verknüpfen Sie einen Ordner aus „Dateien“, einschließlich iCloud Drive. Vorhandene importierte Kopien bleiben lokal gespeichert. Wählen Sie ihren ursprünglichen Ordner erneut aus, um ihn zu verknüpfen.",
+  "mobile.vaults.folderOpenHintAndroid": "Verknüpfen Sie einen Ordner auf diesem Gerät. Änderungen dort erscheinen hier, und Ihre Änderungen hier werden im Ordner gespeichert. Früher hinzugefügte Ordner bleiben lokale Kopien; wählen Sie den Ordner erneut aus, um ihn zu verknüpfen.",
   "mobile.vaults.folderUnavailable": "Der verknüpfte Ordner ist nicht verfügbar. Ihre Änderungen sind auf diesem Gerät sicher. Stellen Sie den Zugriff in „Dateien“ wieder her und versuchen Sie dann erneut, die Synchronisierung durchzuführen.",
   "mobile.vaults.folderPickerFailed": "Der Ordnerauswahl-Dialog konnte nicht geöffnet werden. Überprüfen Sie, ob „Dateien“ und Ihr Speicheranbieter verfügbar sind, und versuchen Sie es dann erneut.",
   "mobile.vaults.folderReadFailed": "Der ausgewählte Ordner konnte nicht gelesen werden. Überprüfen Sie den Zugriffs- und Downloadstatus in „Dateien“ und versuchen Sie es dann erneut.",

@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "已保存到文件夹",
   "mobile.vaults.folderLinked": "已关联的文件夹。当 Tolaria 处于活动状态时，更改会自动保存回原处。iCloud 或您的文件提供商负责处理设备之间的同步。",
   "mobile.vaults.folderOpenHint": "从“文件”中关联一个文件夹，包括 iCloud Drive。已导入的现有副本仍保留在本地；请再次选择其原始文件夹以关联该文件夹。",
+  "mobile.vaults.folderOpenHintAndroid": "关联此设备上的一个文件夹。在那里所做的更改会显示在这里，你在这里的编辑也会保存回该文件夹。之前添加的文件夹仍是本地副本；再次选择该文件夹即可关联。",
   "mobile.vaults.folderUnavailable": "关联的文件夹不可用。您的更改已安全保存在此设备上。在“文件”中恢复访问权限，然后重试同步。",
   "mobile.vaults.folderPickerFailed": "无法打开文件夹选择器。请检查“文件”和您的存储提供商是否可用，然后重试。",
   "mobile.vaults.folderReadFailed": "无法读取所选文件夹。请在“文件”中检查其访问权限和下载状态，然后重试。",

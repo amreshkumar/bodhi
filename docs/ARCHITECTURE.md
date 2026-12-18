@@ -97,6 +97,11 @@ resolution. This is independent of Git. Provider delivery, including iCloud's
 cross-device upload, remains the provider's responsibility. Existing copy-only
 vaults are never silently attached to an original folder.
 
+Android links new folder selections the same way (ADR 0341): the Android-only
+`TolariaLinkedFolders` module keeps the persisted Storage Access Framework grant
+and runs a Kotlin port of the same reconciliation. In-app saves keep their
+existing JavaScript path; only sync, conflict review and resolution are native.
+
 Examples:
 - ✅ Vault: `_pinned_properties` in a Type note (every device should show the same pinned properties)
 - ✅ Vault: `_icon: shapes` in a Type note (icon is part of the type's identity)

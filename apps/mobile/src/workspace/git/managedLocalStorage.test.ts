@@ -7,6 +7,15 @@ const disk = vi.hoisted(() => ({
   catalog: { vaults: [], activeId: null } as ManagedGitVaultCatalog,
   directories: new Set<string>(), copies: [] as string[], counter: 0, legacy: true,
 }))
+const linkedFolders = vi.hoisted(() => ({
+  module: null as null | {
+    connectLinkedFolder: (folder: string, root: string) => Promise<void>
+    linkedWorkingCopy: (folder: string) => Promise<string | null>
+    syncLinkedWorkspace: () => Promise<{ linked: boolean; changed: boolean; conflict: boolean }>
+  },
+  links: new Map<string, string>(),
+}))
+vi.mock('../linkedFolderModule', () => ({ optionalLinkedFolderModule: () => linkedFolders.module }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => `test-${++disk.counter}` }))
 vi.mock('./expoGitFileSystem', () => ({ createExpoGitFileSystem: () => ({}) }))
 vi.mock('./managedCatalogFile.native', () => ({
@@ -33,6 +42,44 @@ beforeEach(() => {
   disk.catalog = { vaults: [], activeId: null }
   disk.directories = new Set(['file:///documents/Tolaria Vault'])
   disk.copies = []; disk.counter = 0; disk.legacy = true
+  linkedFolders.module = null
+  linkedFolders.links = new Map()
+})
+
+function androidLinkedFolders() {
+  const connect = vi.fn(async (folder: string, root: string) => {
+    const directory = decodeURIComponent(root.slice('file:///documents/'.length))
+    linkedFolders.links.set(folder, directory)
+    disk.directories.add(root)
+  })
+  linkedFolders.module = {
+    connectLinkedFolder: connect,
+    linkedWorkingCopy: async folder => linkedFolders.links.get(folder) ?? null,
+    syncLinkedWorkspace: async () => ({ linked: true, changed: false, conflict: false }),
+  }
+  return connect
+}
+
+it('links a picked Android folder instead of copying it once', async () => {
+  const connect = androidLinkedFolders()
+  await initializeLocalVaultCatalog()
+  const folder = 'content://com.android.externalstorage.documents/tree/primary%3ANotes'
+  const linked = await rememberLocalVault({ vaultAlias: null, vaultLabel: 'Notes', vaultRootUri: folder })
+  expect(linked.directory).toBe('Local Vaults/local-test-1')
+  expect(connect).toHaveBeenCalledWith(folder, 'file:///documents/Local Vaults/local-test-1')
+  expect(disk.copies).toEqual([])
+})
+
+it('reopens the linked copy when the same Android folder is chosen again', async () => {
+  const connect = androidLinkedFolders()
+  await initializeLocalVaultCatalog()
+  const folder = 'content://com.android.externalstorage.documents/tree/primary%3ANotes'
+  const first = await rememberLocalVault({ vaultAlias: null, vaultLabel: 'Notes', vaultRootUri: folder })
+  const again = await rememberLocalVault({ vaultAlias: null, vaultLabel: 'Notes', vaultRootUri: folder })
+  expect(again).toEqual(first)
+  expect(connect).toHaveBeenCalledTimes(1)
+  expect(disk.catalog.localVaults?.filter(vault => vault.directory === first.directory)).toHaveLength(1)
+  expect(disk.catalog.activeLocalId).toBe(first.id)
 })
 
 it('registers the legacy import in place once and does not resurrect a forgotten vault', async () => {

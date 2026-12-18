@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Guardado na pasta",
   "mobile.vaults.folderLinked": "Pasta associada. As alterações são guardadas automaticamente enquanto o Tolaria estiver ativo. O iCloud ou o seu fornecedor de ficheiros trata da sincronização entre dispositivos.",
   "mobile.vaults.folderOpenHint": "Associe uma pasta a partir de Ficheiros, incluindo o iCloud Drive. As cópias importadas existentes permanecem locais; selecione novamente a respetiva pasta original para a vincular.",
+  "mobile.vaults.folderOpenHintAndroid": "Associe uma pasta deste dispositivo. As alterações feitas nela aparecem aqui e as suas edições aqui são guardadas nela. As pastas adicionadas antes continuam a ser cópias locais; escolha novamente a pasta para a associar.",
   "mobile.vaults.folderUnavailable": "A pasta associada não está disponível. As suas alterações estão seguras neste dispositivo. Restaure o acesso em Ficheiros e, em seguida, tente sincronizar novamente.",
   "mobile.vaults.folderPickerFailed": "Não foi possível abrir o seletor de pastas. Verifique se a aplicação Ficheiros e o seu fornecedor de armazenamento estão disponíveis e tente novamente.",
   "mobile.vaults.folderReadFailed": "Não foi possível ler a pasta selecionada. Verifique o respetivo estado de acesso e de transferência em Ficheiros e tente novamente.",

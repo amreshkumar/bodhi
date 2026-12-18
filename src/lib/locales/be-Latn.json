@@ -1230,6 +1230,7 @@
   "mobile.vaults.folderSaved": "Zachavana ŭ papku",
   "mobile.vaults.folderLinked": "Zviazanaja tečka. Zmieny aŭtamatyčna zachoŭvajucca, pakuĺ Tolaria aktyŭnaja. iCloud abo vaš pastaŭščyk fajlaŭ ažycciaŭliaje sinchranizacyju pamiž pryładami.",
   "mobile.vaults.folderOpenHint": "Zviazać papku z «Fajłaŭ», uklučajučy iCloud Drive. Isnujučyja impartavanyja kopii zastajucca lakaĺnymi; znoŭ vybierycie ich zychodnuju papku, kab zviazać jaje.",
+  "mobile.vaults.folderOpenHintAndroid": "Zviažycie papku na hetaj pryladzie. Zmieny ŭ joj zjaviacca tut, a vašy praŭki tut zachavajucca ŭ papku. Papki, dadadzienyja raniej, zastajucca lakaĺnymi kopijami; vybierycie papku znoŭ, kab zviazać jaje.",
   "mobile.vaults.folderUnavailable": "Zviazany katałoh niedastupny. Vašy zmieny zachavany na hetaj pryładzie. Adnavicie dostup u prahramie «Fajły», a zatym paŭtarycie sprobu sinchranizacyi.",
   "mobile.vaults.folderPickerFailed": "Nie ŭdałosia adkryć vybar tečak. Pierakanajciesia, što prahrama «Fajły» i vaš pastaŭščyk schovišča dastupnyja, a zatym pasprabujcie jašče raz.",
   "mobile.vaults.folderReadFailed": "Nie ŭdałosia pračytać vybranuju papku. Praviercie jaho status dostupu i zahruzki ŭ prahramie «Fajły», a zatym pasprabujcie jašče raz.",

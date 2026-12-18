@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Salvato nella cartella",
   "mobile.vaults.folderLinked": "Cartella collegata. Le modifiche vengono salvate automaticamente mentre Tolaria è attivo. iCloud o il tuo provider di file gestisce la sincronizzazione tra i dispositivi.",
   "mobile.vaults.folderOpenHint": "Collega una cartella da File, incluso iCloud Drive. Le copie importate esistenti rimangono locali; seleziona nuovamente la loro cartella originale per collegarla.",
+  "mobile.vaults.folderOpenHintAndroid": "Collega una cartella su questo dispositivo. Le modifiche fatte lì compaiono qui e quelle fatte qui vengono salvate nella cartella. Le cartelle aggiunte in precedenza restano copie locali; scegli di nuovo la cartella per collegarla.",
   "mobile.vaults.folderUnavailable": "La cartella collegata non è disponibile. Le tue modifiche sono al sicuro su questo dispositivo. Ripristina l'accesso in File, quindi riprova a eseguire la sincronizzazione.",
   "mobile.vaults.folderPickerFailed": "Impossibile aprire il selettore di cartelle. Verifica che File e il tuo provider di archiviazione siano disponibili, quindi riprova.",
   "mobile.vaults.folderReadFailed": "Impossibile leggere la cartella selezionata. Verifica il relativo stato di accesso e di download in File, quindi riprova.",

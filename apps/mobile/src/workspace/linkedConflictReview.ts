@@ -1,10 +1,10 @@
-import { optionalNativeWorkspaceAccessModule } from './nativeWorkspaceAccess'
+import { optionalLinkedFolderModule } from './linkedFolderModule'
 import type { SyncConflictChoices, SyncConflictFile } from './syncConflictModel'
 
 export type LinkedConflictReview = { snapshot: string; files: SyncConflictFile[] }
 
 export async function inspectLinkedConflicts(root: string): Promise<LinkedConflictReview> {
-  const native = optionalNativeWorkspaceAccessModule()
+  const native = optionalLinkedFolderModule()
   if (!native?.reviewLinkedConflicts) throw new Error('linkedFolderUnavailable')
   const snapshot = await native.reviewLinkedConflicts(root)
   const files = reviewFiles(JSON.parse(snapshot)).map((file: unknown) => {
@@ -20,7 +20,7 @@ function reviewFiles(value: unknown): unknown[] {
 }
 
 export async function resolveLinkedConflicts(root: string, review: LinkedConflictReview, choices: SyncConflictChoices) {
-  const native = optionalNativeWorkspaceAccessModule()
+  const native = optionalLinkedFolderModule()
   if (!native?.resolveLinkedConflicts) throw new Error('linkedFolderUnavailable')
   if (!await native.resolveLinkedConflicts(root, review.snapshot, choices)) throw new Error('syncConflictStale')
 }

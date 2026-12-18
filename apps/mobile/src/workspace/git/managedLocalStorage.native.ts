@@ -1,5 +1,9 @@
 import { randomUUID } from "expo-crypto";
 import { Directory, Paths } from "expo-file-system";
+import {
+	type LinkedFolderModule,
+	optionalLinkedFolderModule,
+} from "../linkedFolderModule";
 import { mobileWorkspaceAlias } from "../mobileWorkspaceAlias";
 import {
 	type NativeWorkspaceSelection,
@@ -117,6 +121,9 @@ async function importedVaultRecord(
 				"",
 			)
 		: "";
+	const linked = optionalLinkedFolderModule();
+	if (linked?.connectLinkedFolder && selection.vaultRootUri.startsWith("content:"))
+		return linkedVaultRecord(selection, linked);
 	const id = `local-${randomUUID()}`;
 	if (isManagedLocalDirectory(relative)) {
 		const catalog = await readManagedGitCatalog();
@@ -133,5 +140,27 @@ async function importedVaultRecord(
 	const destination = new Directory(Paths.document, directory);
 	destination.parentDirectory.create({ intermediates: true, idempotent: true });
 	await new Directory(selection.vaultRootUri).copy(destination);
+	return { id, label: selection.vaultLabel, directory };
+}
+
+/**
+ * Android (ADR 0341): the picked folder stays linked to its working copy, which syncs both ways.
+ * Choosing a folder that is already linked reopens its copy instead of adding a second one.
+ */
+async function linkedVaultRecord(
+	selection: NativeWorkspaceSelection,
+	linked: LinkedFolderModule,
+): Promise<ManagedLocalVault> {
+	const existing = await linked.linkedWorkingCopy?.(selection.vaultRootUri);
+	if (existing && isManagedLocalDirectory(existing)) {
+		const catalog = await readManagedGitCatalog();
+		const known = catalog.localVaults?.find((vault) => vault.directory === existing);
+		return known ?? { id: `local-${randomUUID()}`, label: selection.vaultLabel, directory: existing };
+	}
+	const id = `local-${randomUUID()}`;
+	const directory = `Local Vaults/${id}`;
+	const destination = new Directory(Paths.document, directory);
+	destination.parentDirectory.create({ intermediates: true, idempotent: true });
+	await linked.connectLinkedFolder?.(selection.vaultRootUri, destination.uri);
 	return { id, label: selection.vaultLabel, directory };
 }

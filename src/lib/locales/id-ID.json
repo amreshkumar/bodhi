@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Disimpan ke folder",
   "mobile.vaults.folderLinked": "Folder tertaut. Perubahan disimpan kembali secara otomatis saat Tolaria aktif. iCloud atau penyedia file Anda menangani sinkronisasi antarperangkat.",
   "mobile.vaults.folderOpenHint": "Tautkan folder dari File, termasuk iCloud Drive. Salinan yang sudah diimpor tetap tersimpan secara lokal; pilih kembali folder aslinya untuk menautkannya.",
+  "mobile.vaults.folderOpenHintAndroid": "Tautkan folder di perangkat ini. Perubahan di folder itu muncul di sini, dan suntingan Anda di sini disimpan kembali ke folder. Folder yang ditambahkan sebelumnya tetap menjadi salinan lokal; pilih folder itu lagi untuk menautkannya.",
   "mobile.vaults.folderUnavailable": "Folder yang ditautkan tidak tersedia. Perubahan Anda aman di perangkat ini. Pulihkan akses di Files, lalu coba sinkronkan lagi.",
   "mobile.vaults.folderPickerFailed": "Tidak dapat membuka pemilih folder. Pastikan Files dan penyedia penyimpanan Anda tersedia, lalu coba lagi.",
   "mobile.vaults.folderReadFailed": "Tidak dapat membaca folder yang dipilih. Periksa status akses dan unduhannya di Files, lalu coba lagi.",

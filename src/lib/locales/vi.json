@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Đã lưu vào thư mục",
   "mobile.vaults.folderLinked": "Thư mục được liên kết. Các thay đổi được tự động lưu lại khi Tolaria đang hoạt động. iCloud hoặc nhà cung cấp tệp của bạn sẽ xử lý việc đồng bộ hóa giữa các thiết bị.",
   "mobile.vaults.folderOpenHint": "Liên kết một thư mục từ ứng dụng Tệp, bao gồm cả iCloud Drive. Các bản sao đã nhập hiện có vẫn lưu cục bộ; hãy chọn lại thư mục gốc của chúng để liên kết.",
+  "mobile.vaults.folderOpenHintAndroid": "Liên kết một thư mục trên thiết bị này. Thay đổi trong thư mục sẽ hiện ở đây và các chỉnh sửa của bạn ở đây được lưu lại vào thư mục. Các thư mục đã thêm trước đó vẫn là bản sao cục bộ; hãy chọn lại thư mục để liên kết.",
   "mobile.vaults.folderUnavailable": "Thư mục được liên kết không khả dụng. Các thay đổi của bạn được lưu an toàn trên thiết bị này. Khôi phục quyền truy cập trong Files, sau đó thử đồng bộ lại.",
   "mobile.vaults.folderPickerFailed": "Không thể mở trình chọn thư mục. Kiểm tra xem ứng dụng Files và nhà cung cấp dịch vụ lưu trữ của bạn có khả dụng không, sau đó thử lại.",
   "mobile.vaults.folderReadFailed": "Không thể đọc thư mục đã chọn. Kiểm tra quyền truy cập và trạng thái tải xuống của thư mục trong Files, sau đó thử lại.",

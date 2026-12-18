@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Uložené do priečinka",
   "mobile.vaults.folderLinked": "Prepojený priečinok. Zmeny sa automaticky ukladajú späť, kým je Tolaria aktívna. Synchronizáciu medzi zariadeniami zabezpečuje iCloud alebo váš poskytovateľ súborov.",
   "mobile.vaults.folderOpenHint": "Prepojte priečinok z aplikácie Súbory vrátane iCloud Drive. Existujúce importované kópie zostávajú lokálne; ak ich chcete prepojiť, znova vyberte ich pôvodný priečinok.",
+  "mobile.vaults.folderOpenHintAndroid": "Prepojte priečinok v tomto zariadení. Zmeny v ňom sa zobrazia tu a vaše úpravy tu sa uložia späť doň. Priečinky pridané skôr zostávajú lokálnymi kópiami; ak ich chcete prepojiť, vyberte priečinok znova.",
   "mobile.vaults.folderUnavailable": "Prepojený priečinok nie je k dispozícii. Vaše zmeny sú na tomto zariadení v bezpečí. Obnovte prístup v aplikácii Súbory a potom skúste synchronizáciu znova.",
   "mobile.vaults.folderPickerFailed": "Nepodarilo sa otvoriť výber priečinkov. Skontrolujte, či sú aplikácia Súbory a váš poskytovateľ úložiska k dispozícii, a potom to skúste znova.",
   "mobile.vaults.folderReadFailed": "Nepodarilo sa prečítať vybraný priečinok. Skontrolujte jeho prístup a stav sťahovania v aplikácii Súbory a potom to skúste znova.",

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Platform, StyleSheet, View } from 'react-native'
 import { FolderOpen, GithubLogo, X } from 'phosphor-react-native'
 import { Text } from '../ui/text'
 import { MobileButton } from '../../ui/MobileButton'
@@ -8,7 +8,7 @@ import { mobileText } from '../../i18n/mobileText'
 import { useMobileColors, useMobileStyles } from '../../ui/theme/useMobileTheme'
 import type { useMobileVaults } from '../../workspace/git/useMobileVaults'
 import { createVaultManagerStyles } from './vaultManagerStyles'
-import { optionalNativeWorkspaceAccessModule } from '../../workspace/nativeWorkspaceAccess'
+import { optionalLinkedFolderModule } from '../../workspace/linkedFolderModule'
 import { MobileTextInput } from '../../ui/MobileTextInput'
 import { useMobileAnalytics } from '../../analytics/useMobileAnalytics'
 import { slugifyMobileWorkspaceAlias } from '../../workspace/mobileWorkspaceAlias'
@@ -34,7 +34,7 @@ export function MobileSavedVaults({ manager }: { manager: SavedVaultsManager }) 
       onRemove={() => setRemoving(vault)} />)}
     <MobileButton disabled={manager.busy} label={mobileText('status.vault.openLocal')}
       icon={<FolderOpen size={16} color={colors.text} />} onPress={() => { void manager.openFolder() }} testID="open-local-vault" />
-    <Text style={styles.detail}>{mobileText(optionalNativeWorkspaceAccessModule()?.syncLinkedWorkspace ? 'mobile.vaults.folderOpenHint' : 'mobile.vaults.localCopy')}</Text>
+    <Text style={styles.detail}>{mobileText(folderOpenHintKey())}</Text>
     {removing && <View style={styles.section} testID="forget-vault-confirmation">
       <Text style={styles.detail}>{mobileText('status.vault.removeConfirmMessage').replace('{label}', removing.label)}</Text>
       <View style={styles.row}>
@@ -85,3 +85,8 @@ const rowStyles = StyleSheet.create({
   vault: { gap: 8 },
   select: { flex: 1, minWidth: 0 },
 })
+
+function folderOpenHintKey() {
+  if (!optionalLinkedFolderModule()?.syncLinkedWorkspace) return 'mobile.vaults.localCopy'
+  return Platform.OS === 'android' ? 'mobile.vaults.folderOpenHintAndroid' : 'mobile.vaults.folderOpenHint'
+}

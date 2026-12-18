@@ -1422,6 +1422,7 @@
   "mobile.vaults.folderSaved": "Saved to folder",
   "mobile.vaults.folderLinked": "Linked folder. Changes are saved back automatically while Tolaria is active. iCloud or your file provider handles syncing between devices.",
   "mobile.vaults.folderOpenHint": "Link a folder from Files, including iCloud Drive. Existing imported copies stay local; select their original folder again to link it.",
+  "mobile.vaults.folderOpenHintAndroid": "Link a folder on this device. Changes made there show up here, and your edits here are saved back to it. Folders added earlier stay local copies; choose the folder again to link it.",
   "mobile.vaults.folderUnavailable": "The linked folder is unavailable. Your changes are safe on this device. Restore access in Files, then retry syncing.",
   "mobile.vaults.folderPickerFailed": "Could not open the folder picker. Check that Files and your storage provider are available, then try again.",
   "mobile.vaults.folderReadFailed": "Could not read the selected folder. Check its access and download status in Files, then try again.",
