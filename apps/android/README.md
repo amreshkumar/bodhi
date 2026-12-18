@@ -27,6 +27,12 @@ That runs two steps you can also run alone:
 | `ViewerActivity` | A WebView serving the shell from the APK at `https://appassets.androidplatform.net/`. |
 | `VaultBridge` (`window.TolariaAndroid`) | Lists every `.md` file in the vault, with its text, for the page. |
 | `bridge/` (TypeScript) | Loaded before the shell: indexes those files with `@tolaria/vault-index` and answers the shell's vault commands (`list_vault`, `get_note_content`, `search_vault`, ...) in place of the demo data. |
+| `VaultFiles` (`/vault/<path>`) | Serves the vault's other files to the page. `bridge/noteImages.ts` points a note's image links there: paths from the note's folder or the vault root, and `![[picture.png]]` embeds found by file name. |
+| `SingleFileVaultSource` | "Open with" (Markdown or plain text) and "Share" (Markdown) from other apps: the file opens as a vault of one note, shown at once. Not remembered as the vault. |
+
+## Refresh
+
+The viewer reads the folder at launch, again when you come back to the app after 5 seconds or more, and when you pull the note list down. Both run the shell's own "Reload Vault" command (`bridge/pullToRefresh.ts`); its desktop toast is hidden, the pull spinner is the feedback.
 
 ## Phone styling
 
@@ -40,4 +46,4 @@ The shell already has a phone layout (list, note, drawer). The viewer adds a thi
 
 ## Not there yet
 
-Editing (changes stay in memory until the app closes), images and other attachments from the vault, Git and sync, and incremental reads for very large vaults.
+Editing (changes stay in memory until the app closes), opening non-image attachments (PDFs and the like), Git and sync, and incremental reads for very large vaults (every refresh reads the whole folder again).

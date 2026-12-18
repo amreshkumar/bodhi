@@ -144,4 +144,45 @@ describe("vaultRootFor", () => {
 		expect(vaultRootFor("a/b")).toBe("/android-vault/a_b");
 		expect(vaultRootFor("")).toBe("/android-vault/Vault");
 	});
+
+	it("re-reads the folder on reload, and only then", () => {
+		const files = [...FILES];
+		const bridge = fakeBridge(files);
+		let requested = false;
+		let reloads = 0;
+		const handlers = createAndroidHandlers(bridge, {
+			takeRequest: () => {
+				const take = requested;
+				requested = false;
+				return take;
+			},
+			reloaded: () => {
+				reloads += 1;
+			},
+		});
+		handlers.list_vault();
+		handlers.list_vault();
+		expect(bridge.reads).toBe(1);
+		files.push({ ...FILES[0], path: "synced.md", content: "# Synced\n" });
+		const entries = handlers.reload_vault() as { path: string }[];
+		expect(bridge.reads).toBe(2);
+		expect(entries.map((entry) => entry.path)).toContain(`${ROOT}/synced.md`);
+		// The web build's "Reload Vault" lists the vault: a pending refresh makes that a fresh read.
+		requested = true;
+		handlers.list_vault();
+		handlers.list_vault();
+		expect(bridge.reads).toBe(3);
+		expect(reloads).toBe(2);
+	});
+
+	it("serves notes with their images pointed at the vault's files", () => {
+		const bridge = {
+			...fakeBridge([{ ...FILES[0], content: "![[cabin.png]]\n" }]),
+			listOtherFiles: () => JSON.stringify(["attachments/cabin.png"]),
+		};
+		const handlers = createAndroidHandlers(bridge);
+		expect(handlers.get_note_content({ path: `${ROOT}/welcome.md` })).toBe(
+			"![](/vault/attachments/cabin.png)\n",
+		);
+	});
 });

@@ -18,8 +18,10 @@ final class ShellAssets implements WebViewAssetLoader.PathHandler {
         assets = new WebViewAssetLoader.AssetsPathHandler(context);
     }
 
-    static WebViewAssetLoader loader(Context context) {
+    static WebViewAssetLoader loader(Context context, VaultSource vault) {
+        // The more specific path first: the loader asks the handlers in order.
         return new WebViewAssetLoader.Builder()
+            .addPathHandler(VaultFiles.PREFIX, new VaultFiles(vault))
             .addPathHandler("/", new ShellAssets(context))
             .build();
     }

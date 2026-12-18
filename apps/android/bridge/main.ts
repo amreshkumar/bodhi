@@ -3,10 +3,17 @@ import {
 	type NativeVaultBridge,
 	vaultRootFor,
 } from "./androidBridge";
+import { openNoteWhenListed } from "./initialNote";
 import { followLinksOnTap } from "./linkTaps";
+import {
+	createVaultRefresher,
+	exposeRefresh,
+	installPullToRefresh,
+} from "./pullToRefresh";
 import { keepKeyboardSuppressed } from "./readOnlyKeyboard";
 import { applySystemInsets, parseSystemInsets } from "./systemInsets";
 import { followNativeTheme } from "./systemTheme";
+import { absolutePath } from "./vaultEntries";
 
 type Handlers = Record<string, unknown>;
 type AndroidWindow = Window & {
@@ -83,15 +90,25 @@ function followSystemInsets(
 export function installAndroidBridge(win: AndroidWindow): boolean {
 	const bridge = win.TolariaAndroid;
 	if (!bridge) return false;
-	installHandlers(win, createAndroidHandlers(bridge));
+	const refresher = createVaultRefresher(win);
+	const refresh = () => refresher.refresh();
+	installHandlers(win, createAndroidHandlers(bridge, refresher));
+	exposeRefresh(win, refresh);
 	refuseDevApi(win);
 	skipDesktopOnboarding(win, vaultRootFor(bridge.vaultName()));
 	followSystemInsets(win, bridge);
 	followLinksOnTap(win);
 	if (bridge.isDarkTheme) followNativeTheme(win, bridge.isDarkTheme());
+	const vaultRoot = vaultRootFor(bridge.vaultName());
+	const initialNote = bridge.initialNotePath?.() ?? "";
 	win.addEventListener(
 		"DOMContentLoaded",
-		() => keepKeyboardSuppressed(win.document),
+		() => {
+			keepKeyboardSuppressed(win.document);
+			installPullToRefresh(win.document, refresh);
+			if (initialNote)
+				openNoteWhenListed(win, absolutePath(vaultRoot, initialNote));
+		},
 		{ once: true },
 	);
 	return true;

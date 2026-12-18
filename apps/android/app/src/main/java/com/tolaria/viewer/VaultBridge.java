@@ -37,6 +37,19 @@ final class VaultBridge {
         return source.name();
     }
 
+    /** Paths of the vault's other files (images), for resolving `![[picture.png]]` embeds. */
+    @JavascriptInterface
+    public String listOtherFiles() {
+        return source.otherFilesJson().toString();
+    }
+
+    /** The note to open at once (a file another app handed over), or "". */
+    @JavascriptInterface
+    public String initialNotePath() {
+        String path = source.initialNotePath();
+        return path == null ? "" : path;
+    }
+
     @JavascriptInterface
     public String listMarkdownFiles() {
         try {

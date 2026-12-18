@@ -27,7 +27,11 @@ public final class ViewerActivity extends ComponentActivity {
     /** After this many crashes in a row the viewer gives up rather than loop. */
     private static final int MAX_SHELL_RESTARTS = 2;
 
+    /** Coming back after this long re-reads the vault: it may have synced meanwhile. */
+    private static final long REFRESH_AFTER_MS = 5_000;
+
     private final SystemBars.PageInsets pageInsets = new SystemBars.PageInsets();
+    private long pausedAt;
     private VaultSource source;
     private int shellRestarts;
     private WebView webView;
@@ -83,7 +87,7 @@ public final class ViewerActivity extends ComponentActivity {
         bridge = new VaultBridge(source, pageInsets);
         bridge.setDarkTheme(SystemBars.isDark(getResources().getConfiguration()));
         view.addJavascriptInterface(bridge, VaultBridge.JS_NAME);
-        view.setWebViewClient(new ShellClient(ShellAssets.loader(this)));
+        view.setWebViewClient(new ShellClient(ShellAssets.loader(this, source)));
         return view;
     }
 
@@ -99,6 +103,19 @@ public final class ViewerActivity extends ComponentActivity {
         getWindow().getDecorView().setBackgroundColor(getColor(R.color.surface));
         webView.evaluateJavascript(
             "window.__tolariaAndroidTheme && window.__tolariaAndroidTheme(" + dark + ")", null);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        pausedAt = System.currentTimeMillis();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pausedAt == 0 || System.currentTimeMillis() - pausedAt < REFRESH_AFTER_MS) return;
+        webView.evaluateJavascript("window.__tolariaAndroidRefresh && window.__tolariaAndroidRefresh()", null);
     }
 
     @Override

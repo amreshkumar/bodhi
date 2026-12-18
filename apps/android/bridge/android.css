@@ -238,4 +238,89 @@
 	html[data-phone-pane] .bn-side-menu {
 		display: none !important;
 	}
+
+	/*
+	 * Reading only: no formatting toolbar, image resize handles or selected-block outline. On a
+	 * touchscreen they also popped up under Android's emulated mouse after a tap.
+	 */
+	html[data-phone-pane] .bn-formatting-toolbar,
+	html[data-phone-pane] .bn-resize-handle {
+		display: none !important;
+	}
+
+	html[data-phone-pane] .bn-file-block-content-wrapper {
+		outline: none !important;
+	}
+
+	/* Images in notes never run wider than the screen. */
+	html[data-phone-pane] .bn-editor img {
+		max-width: 100% !important;
+		height: auto !important;
+	}
+}
+
+/*
+ * Outside the layer on purpose: the pull indicator is the viewer's own element, and unlayered
+ * rules outrank every layer (Tailwind's reset included) without `!important`.
+ */
+/* Pull to refresh (pullToRefresh.ts): a Material-style circle under the app bar that follows
+ * the finger and spins while the vault is read again.
+ */
+.android-pull-indicator {
+	position: fixed;
+	top: calc(
+		var(--android-inset-top, 0px) +
+		var(--android-app-bar-height) -
+		40px
+	);
+	left: 50%;
+	z-index: 60;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--background);
+	box-shadow:
+		0 1px 3px rgb(0 0 0 / 0.3),
+		0 4px 8px 3px rgb(0 0 0 / 0.15);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transform: translate(-50%, 0);
+}
+
+.android-pull-indicator:not([data-state="pulling"]):not([data-state="armed"]) {
+	transition:
+		transform 200ms ease,
+		opacity 200ms ease;
+}
+
+.android-pull-spinner {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 2.5px solid var(--accent-blue);
+	border-right-color: transparent;
+	opacity: 0.55;
+}
+
+.android-pull-indicator[data-state="armed"] .android-pull-spinner,
+.android-pull-indicator[data-state="refreshing"] .android-pull-spinner {
+	opacity: 1;
+}
+
+.android-pull-indicator[data-state="refreshing"] {
+	opacity: 1;
+	transform: translate(-50%, 64px);
+}
+
+.android-pull-indicator[data-state="refreshing"] .android-pull-spinner {
+	animation: android-pull-spin 0.8s linear infinite;
+}
+
+@keyframes android-pull-spin {
+	to {
+		transform: rotate(360deg);
+	}
 }

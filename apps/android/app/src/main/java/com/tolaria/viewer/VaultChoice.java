@@ -53,12 +53,23 @@ final class VaultChoice {
     }
 
     static VaultSource sourceFor(Context context, Intent intent) {
+        Uri handedOver = handedOverFile(intent);
+        if (handedOver != null) return new SingleFileVaultSource(context.getContentResolver(), handedOver);
         String uri = intent.getStringExtra(EXTRA_URI);
         if (!KIND_TREE.equals(intent.getStringExtra(EXTRA_KIND)) || uri == null) {
             return new AssetVaultSource(context.getAssets());
         }
         Uri treeUri = Uri.parse(uri);
         return new TreeVaultSource(context.getContentResolver(), treeUri, folderName(treeUri));
+    }
+
+    /** The file another app opened ("Open with") or shared with the viewer, if any. */
+    @Nullable
+    @SuppressWarnings("deprecation") // getParcelableExtra(String, Class) needs API 33.
+    static Uri handedOverFile(Intent intent) {
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) return intent.getData();
+        if (Intent.ACTION_SEND.equals(intent.getAction())) return intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        return null;
     }
 
     /** "primary:Documents/Notes" becomes "Notes". */
