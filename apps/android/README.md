@@ -42,6 +42,7 @@ The shell already has a phone layout (list, note, drawer). The viewer adds a thi
 - Edge to edge: the native side reports the status and navigation bar heights (`systemInsets()`), and the page pads itself with `--android-inset-top/bottom`, so the bars take the color of the pane under them.
 - Always follows the system light or dark theme, also when it flips while the viewer is open: Android tells the page (`isDarkTheme()`, `__tolariaAndroidTheme`) and `systemTheme.ts` answers the shell's colour-scheme query from that, since WebView builds differ in whether they follow the app's night mode.
 - The note list shows no selection: no hover or keyboard highlight (Android leaves an emulated mouse where the last tap was), and not the desktop's raised card for the open note, which on a one-pane phone screen lingered on a note you had left, across restarts too.
+- Back follows the screens (`androidBack.ts`): it closes an open menu, dialog or the properties panel, then goes from a note or the drawer to the list, and from the list leaves the app. It never walks the WebView history, which holds an entry for every note opened, the one restored at launch included.
 - `readOnlyKeyboard.ts` keeps the keyboard closed when you tap a note; `linkTaps.ts` makes a plain tap follow a link (the shell otherwise needs Ctrl/Cmd+click).
 
 ## Not there yet

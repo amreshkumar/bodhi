@@ -46,8 +46,13 @@ public final class ViewerActivity extends ComponentActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack();
-                else finish();
+                // The page steps back between its screens (androidBack.ts) and says "false" on
+                // the list. Never the WebView's history: it holds every note opened so far.
+                webView.evaluateJavascript(
+                    "window.__tolariaAndroidBack ? window.__tolariaAndroidBack() : false",
+                    handled -> {
+                        if (!"true".equals(handled)) finish();
+                    });
             }
         });
     }

@@ -1,3 +1,4 @@
+import { exposeBack } from "./androidBack";
 import {
 	createAndroidHandlers,
 	type NativeVaultBridge,
@@ -94,6 +95,7 @@ export function installAndroidBridge(win: AndroidWindow): boolean {
 	const refresh = () => refresher.refresh();
 	installHandlers(win, createAndroidHandlers(bridge, refresher));
 	exposeRefresh(win, refresh);
+	exposeBack(win);
 	refuseDevApi(win);
 	skipDesktopOnboarding(win, vaultRootFor(bridge.vaultName()));
 	followSystemInsets(win, bridge);
